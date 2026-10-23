@@ -522,7 +522,7 @@ export function reecrireXml(xml, analyse, traiter) {
     if (!res.texte.trim()) continue;
     apercu.push({
       texte: res.texte,
-      spans: res.remplacements.map((r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace })),
+      spans: res.remplacements.map((r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace, origine: r.origine })),
       ambigus: res.ambigus ?? [],
     });
   }
@@ -540,7 +540,7 @@ export function reecrireXml(xml, analyse, traiter) {
     if (!res || res.texte === a.texte) continue;
     editions.push({ debut: a.debut, fin: a.fin, brut: encoderAttribut(res.texte) });
     if (res.texte.trim() && a.role !== 'auteur' && a.role !== 'initiales') {
-      apercu.push({ texte: res.texte, spans: res.remplacements.map((r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace })), ambigus: res.ambigus ?? [] });
+      apercu.push({ texte: res.texte, spans: res.remplacements.map((r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace, origine: r.origine })), ambigus: res.ambigus ?? [] });
     }
   }
   if (!editions.length) return { xml, modifie: false, apercu };
@@ -803,7 +803,7 @@ export async function traiterOffice(octets, { preparer, options = {}, libelles =
         const r = anonymiser(t);
         if (r.texte === t) return tout;
         modifie = true;
-        apercu.push({ texte: r.texte, spans: r.remplacements.map((s) => ({ sd: s.sd, sf: s.sf, type: s.type, jeton: s.remplace })), ambigus: r.ambigus ?? [] });
+        apercu.push({ texte: r.texte, spans: r.remplacements.map((s) => ({ sd: s.sd, sf: s.sf, type: s.type, jeton: s.remplace, origine: s.origine })), ambigus: r.ambigus ?? [] });
         return '>' + encoderTexte(r.texte) + '<';
       });
       sortie = { xml, modifie, apercu };

@@ -2,12 +2,12 @@
 <html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-feBPTq/hNuZB8vmR3aed7kih1/xzyGS4HBedew8Zn6I='; style-src 'sha256-qoLq0wGg064v/Ooj2NRP9N/BibavgD9Dn1xRzwt69kE='; img-src 'none'; font-src 'none'; connect-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0XFRbUvIi666tJ9K7gh/2JR16xx+YTz4/OgtSGDnbfA='; style-src 'sha256-j7krjE4a29uKgT8+6YJdH4+2WVzr9s3CcwSIAH8e4Yg='; img-src 'none'; font-src 'none'; connect-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="Anonymizer 1.0.3 — LB IT Cloud">
+<meta name="generator" content="Anonymizer 1.0.5 — LB IT Cloud">
 <title>Anonymizer</title>
 <style>
 /* ===== site.css ===== */
@@ -1207,7 +1207,7 @@ label.tbtn { display: inline-block; cursor: pointer; }
 .an-area::placeholder { color: var(--ink-3); opacity: .85; }
 #anText { min-height: 380px; }
 /* On a phone the two cards stack: each keeps room to read, not a whole screen. */
-@media (max-width: 900px) { #anText, .an-preview, .an-placeholder, .an-officecard { min-height: 240px; } }
+@media (max-width: 900px) { #anText, .an-preview, .an-review, .an-placeholder, .an-officecard { min-height: 240px; } }
 
 /* The file input is visually replaced by its label, but stays in the page and in the tab
    order: a hidden input cannot be reached from the keyboard. */
@@ -1270,6 +1270,10 @@ label.tbtn { display: inline-block; cursor: pointer; }
   font-weight: 700; cursor: pointer;
 }
 .an-doubt:focus-visible, .an-doubt.on { outline: 2px solid var(--warn); outline-offset: 1px; }
+/* A hidden word is clickable too: its bubble offers to unhide it (23/10/2026). */
+.an-preview .an-rep, .an-preview .an-num { cursor: pointer; }
+.an-preview .an-rep:focus-visible, .an-preview .an-rep.on { outline: 2px solid var(--a2); outline-offset: 1px; }
+.an-preview .an-num:focus-visible, .an-preview .an-num.on { outline: 2px solid var(--a3); outline-offset: 1px; }
 .an-legend > span:not(.an-small) { padding: 2px 8px; }
 .an-restored { background: var(--ok-bg); color: var(--ok); padding: 0 3px; }
 
@@ -1301,6 +1305,28 @@ a.an-get { display: inline-block; text-decoration: none; }
 
 .an-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
 .an-pending { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.an-pending[aria-expanded="true"] { background: var(--warn-bg); }
+
+/* EVERYTHING TO CHECK, IN ONE LIST (23/10/2026). It takes the preview's place and size, so the
+   card does not jump; its bar of group decisions stays at the bottom while the list scrolls. */
+.an-review {
+  display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--ground-2);
+  min-height: 380px; max-height: 560px; overflow: auto; padding: 10px 14px 0;
+}
+.an-reviewhead { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.an-reviewhead .an-small { flex: 1 1 220px; }
+#anDoubtList { flex: 1 0 auto; padding-bottom: 10px; }
+.an-reviewbar {
+  position: sticky; bottom: 0; margin: 0 -14px; padding: 10px 14px; flex-wrap: wrap;
+  background: var(--ground-2); border-top: 1px solid var(--line);
+}
+.an-term {
+  border: 0; background: none; padding: 0; color: var(--warn); font-weight: 700; text-align: left;
+  cursor: pointer; overflow-wrap: anywhere; min-width: 0;
+}
+.an-term:hover { text-decoration: underline; }
+.an-term:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+.an-itembtn { padding: 4px 9px; font-size: 11px; flex: none; }
 .an-resultcard > .an-small { margin-top: 10px; }
 
 /* ---- what folds away ---- */
@@ -1342,6 +1368,12 @@ a.an-get { display: inline-block; text-decoration: none; }
   font-size: 15px; line-height: 1; cursor: pointer; flex: none;
 }
 .an-chipx:hover { background: var(--danger-bg); color: var(--danger); }
+/* What is left as it is: the same chip, in the ink of plain text — it is neither hidden nor in doubt. */
+.an-keptchip { background: var(--ground-2); box-shadow: inset 3px 0 0 var(--ink-3); }
+.an-subtitle {
+  display: flex; align-items: center; gap: 8px; margin-top: 16px;
+  font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
+}
 .an-addname { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .an-addinput { padding: 7px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); width: min(280px, 60vw); }
 .an-addinput:focus { outline: none; border-color: var(--brand); }
@@ -1372,8 +1404,8 @@ a.an-get { display: inline-block; text-decoration: none; }
 
 .an-group { margin-top: 14px; }
 .an-group h4 { font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
-.an-item { display: flex; gap: 8px; align-items: center; font-size: 13px; padding: 4px 0; border-bottom: 1px solid var(--line); }
-.an-item input { accent-color: var(--warn); }
+.an-item { display: flex; gap: 8px; align-items: center; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.an-item input { accent-color: var(--warn); flex: none; }
 .an-item .an-mono { overflow-wrap: anywhere; }
 .an-item .an-small { margin-left: auto; white-space: nowrap; }
 
@@ -1411,7 +1443,7 @@ a.an-get { display: inline-block; text-decoration: none; }
 </head>
 <body>
 <div class="an-offbar"><div class="wrap">
-  <b>Anonymizer</b> <span class="an-small">1.0.3 · <span id="anOffSub"></span></span>
+  <b>Anonymizer</b> <span class="an-small">1.0.5 · <span id="anOffSub"></span></span>
   <span class="an-sep"></span>
   <button class="tbtn" type="button" id="anLangBtn"></button>
   <button class="tbtn" type="button" id="anThemeBtn"></button>
@@ -1419,162 +1451,182 @@ a.an-get { display: inline-block; text-decoration: none; }
 <main>
   <section class="pagehero an-hero">
     <div class="wrap">
-      <p class="kicker" data-i="kicker"></p>
-      <h1 data-i="h1"></h1>
-      <p class="tagline" data-i="tagline"></p>
-      <p class="sub" data-i="lead"></p>
+      <p class="kicker" data-i="kicker">Outil gratuit</p>
+      <h1 data-i="h1">Anonymizer</h1>
+      <p class="tagline" data-i="tagline">Avant de confier un texte à une IA.</p>
+      <p class="sub" data-i="lead">Collez un texte ou glissez un fichier : noms, e-mails, adresses IP, secrets et identifiants sont remplacés par des jetons comme [PERSONNE_1]. La réponse de l'IA retrouve ensuite les vrais noms.</p>
     </div>
   </section>
 
   <section class="an-section">
     <div class="wrap">
-      <p class="an-local"><span data-i="local"></span> <a href="#verifier" data-i="localLink"></a></p>
-      <div class="notice an-compat" id="anCompat" hidden><b data-i="compatT"></b><p data-i="compatP"></p></div>
+      <p class="an-local"><span data-i="local">Rien ne quitte votre navigateur : ni le texte, ni les noms, ni le fichier de correspondance, et rien n'est conservé à la fermeture de l'onglet.</span> <a href="#verifier" data-i="localLink">Comment le vérifier</a></p>
+      <div class="notice an-compat" id="anCompat" hidden=""><b data-i="compatT">Navigateur trop ancien pour cet outil</b><p data-i="compatP">L'Anonymizer a besoin au minimum de Chrome ou Edge 103, Firefox 114 ou Safari 16.4. Rien n'a été traité.</p></div>
 
       <div class="an-work">
         <div class="an-card" id="anSource">
           <div class="an-cardhead">
-            <h2 class="an-cardtitle" data-i="srcT"></h2>
+            <h2 class="an-cardtitle" data-i="srcT">Votre texte</h2>
             <div class="an-cardtools">
-              <label class="tbtn" for="anFile" data-i="pick"></label>
+              <label class="tbtn" for="anFile" data-i="pick">Choisir un fichier</label>
               <input class="an-file" type="file" id="anFile">
-              <button class="tbtn" type="button" id="anClearSrc" data-i="clearSrc"></button>
+              <button class="tbtn" type="button" id="anClearSrc" data-i="clearSrc">Effacer</button>
             </div>
           </div>
           <div class="an-drop" id="anDrop">
-            <textarea class="an-area an-mono" id="anText" rows="16" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="pastePh" aria-labelledby="anSrcLabel"></textarea>
-            <div class="an-officecard" id="anOfficeCard" hidden>
+            <textarea class="an-area an-mono" id="anText" rows="16" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="pastePh" aria-labelledby="anSrcLabel" placeholder="Collez ici un transcript, un script, un journal, un e-mail…
+
+Ou glissez un fichier : .txt, .ps1, .cmd, .log, .csv, .vtt, .docx, .pptx, .xlsx…"></textarea>
+            <div class="an-officecard" id="anOfficeCard" hidden="">
               <p class="an-mono" id="anFileName" translate="no"></p>
               <p class="an-small" id="anFileMeta"></p>
-              <button class="tbtn" type="button" id="anFileRemove" data-i="fileRemove"></button>
+              <button class="tbtn" type="button" id="anFileRemove" data-i="fileRemove">Retirer le fichier</button>
             </div>
-            <p class="an-dropover" data-i="dropOver"></p>
+            <p class="an-dropover" data-i="dropOver">Déposez le fichier ici</p>
           </div>
           <p class="an-small an-fileinfo an-mono" id="anFileInfo" translate="no"></p>
-          <p class="an-small" id="anSrcLabel" data-i="srcHint"></p>
-          <div class="an-warn" id="anSrcWarn" hidden></div>
+          <p class="an-small" id="anSrcLabel" data-i="srcHint">Tout fichier texte, et les .docx, .pptx, .xlsx. Les anciens .doc, .ppt, .xls : enregistrez-les d'abord au format actuel.</p>
+          <div class="an-warn" id="anSrcWarn" hidden=""></div>
         </div>
 
         <div class="an-card an-resultcard" id="anResult">
           <div class="an-cardhead">
-            <h2 class="an-cardtitle" data-i="resT"></h2>
+            <h2 class="an-cardtitle" data-i="resT">Résultat</h2>
             <span class="an-small" id="anStatus" role="status" aria-live="polite"></span>
           </div>
           <div class="an-resultbox">
-            <pre class="an-preview an-mono" id="anPreview" tabindex="0" translate="no"></pre>
-            <p class="an-placeholder" id="anEmpty" data-i="resEmpty"></p>
-            <div class="an-bubble" id="anBubble" role="dialog" aria-labelledby="anBubbleText" hidden>
+            <pre class="an-preview an-mono" id="anPreview" tabindex="0" translate="no" hidden=""></pre>
+            <div class="an-review" id="anReview" hidden="">
+              <div class="an-reviewhead">
+                <p class="an-small" data-i="doubtsLead">Tout ce qui est en orange, terme par terme. Cliquez un terme pour le voir dans le texte, ou cochez-en plusieurs pour décider d'un coup.</p>
+                <button class="tbtn" type="button" id="anReviewBack" data-i="reviewBack">Revenir au texte</button>
+              </div>
+              <div id="anDoubtList" translate="no"></div>
+              <div class="toolbar an-bar an-reviewbar">
+                <select id="anListKind" aria-label="Type"><option value="personne">une personne</option><option value="societe">une société</option><option value="lieu">un lieu</option><option value="machine">une machine, un serveur</option><option value="logiciel">un logiciel</option><option value="service">un service</option><option value="autre">autre chose</option></select>
+                <span class="an-mono an-small" id="anListToken"></span>
+                <button class="tbtn" type="button" id="anListAnon" data-i="listAnon">Masquer la sélection</button>
+                <button class="tbtn" type="button" id="anListIgnore" data-i="listIgnore">Laisser la sélection</button>
+              </div>
+            </div>
+            <p class="an-placeholder" id="anEmpty" data-i="resEmpty">Le résultat apparaît ici dès que vous collez un texte ou déposez un fichier.</p>
+            <div class="an-bubble" id="anBubble" role="dialog" aria-labelledby="anBubbleText" hidden="">
               <p><b class="an-mono" id="anBubbleText" translate="no"></b> <span class="an-small" id="anBubbleWhy"></span></p>
-              <div class="an-bubblerow">
-                <label class="an-inline" for="anBubbleKind"><span data-i="kindL"></span>
+              <div class="an-bubblerow" id="anBubbleKindRow">
+                <label class="an-inline" for="anBubbleKind"><span data-i="kindL">Masquer comme</span>
                   <select id="anBubbleKind"></select>
                 </label>
                 <span class="an-small an-mono" id="anBubbleToken"></span>
               </div>
               <div class="an-bubblerow">
-                <button class="an-go an-small-go" type="button" id="anBubbleAnon" data-i="bubbleAnon"></button>
-                <button class="tbtn" type="button" id="anBubbleIgnore" data-i="bubbleIgnore"></button>
-                <button class="tbtn" type="button" id="anBubbleClose" data-i="bubbleClose"></button>
+                <button class="an-go an-small-go" type="button" id="anBubbleAnon" data-i="bubbleAnon">Masquer partout</button>
+                <button class="an-go an-small-go" type="button" id="anBubbleUnmask" data-i="bubbleUnmask" hidden="">Démasquer partout</button>
+                <button class="tbtn" type="button" id="anBubbleIgnore" data-i="bubbleIgnore">Laisser</button>
+                <button class="tbtn" type="button" id="anBubbleClose" data-i="bubbleClose">Fermer</button>
               </div>
             </div>
-            <progress id="anProgress" hidden></progress>
-            <div class="notice an-error" id="anError" hidden role="alert"><b data-i="errT"></b><p id="anErrorText"></p></div>
+            <progress id="anProgress" hidden=""></progress>
+            <div class="notice an-error" id="anError" hidden="" role="alert"><b data-i="errT">Rien n'a été anonymisé</b><p id="anErrorText"></p></div>
           </div>
-          <p class="an-legend">
-            <span class="an-rep" data-i="legRep"></span>
-            <span class="an-num" data-i="legNum"></span>
-            <span class="an-doubt" data-i="legDoubt"></span>
-            <span class="an-small" data-i="legHint"></span>
+          <p class="an-legend" hidden="">
+            <span class="an-rep" data-i="legRep">remplacé</span>
+            <span class="an-num" data-i="legNum">arrondi</span>
+            <span class="an-doubt" data-i="legDoubt">à vérifier</span>
+            <span class="an-small" data-i="legHint">Cliquez un mot orange pour décider, un mot masqué pour le démasquer, ou sélectionnez n'importe quel texte pour le masquer.</span>
           </p>
-          <div class="an-actions">
+          <div class="an-actions" hidden="">
             <button class="an-go" type="button" id="anDownload"></button>
-            <button class="tbtn" type="button" id="anCopy" data-i="copy"></button>
-            <button class="tbtn" type="button" id="anDownloadMap" data-i="downloadMap"></button>
-            <button class="tbtn an-pending" type="button" id="anPending" hidden></button>
-            <button class="tbtn danger" type="button" id="anCancel" data-i="cancel" hidden></button>
+            <button class="tbtn" type="button" id="anCopy" data-i="copy">Copier</button>
+            <button class="tbtn" type="button" id="anDownloadMap" data-i="downloadMap">Correspondance</button>
+            <button class="tbtn an-pending" type="button" id="anPending" aria-controls="anReview" aria-expanded="false" hidden=""></button>
+            <button class="tbtn danger" type="button" id="anCancel" data-i="cancel" hidden="">Annuler</button>
           </div>
-          <p class="an-small" data-i="resWarn"></p>
+          <p class="an-small" data-i="resWarn">L'outil ne détecte pas tout : relisez le résultat avant de le partager.</p>
         </div>
       </div>
 
       <div class="an-folds">
         <details class="an-fold" id="anFoldNames">
-          <summary><span data-i="namesT"></span> <span class="an-count" id="anNamesCount"></span></summary>
+          <summary><span data-i="namesT">Noms masqués</span> <span class="an-count" id="anNamesCount"></span></summary>
           <div class="an-foldbody">
-            <p class="an-small" data-i="namesLead"></p>
-            <ul class="an-chips" id="anChips" translate="no"></ul>
+            <p class="an-small" data-i="namesLead">Ce que vous avez choisi de masquer. La liste se remplit avec vos clics ; vous pouvez aussi ajouter un nom ici, ou en retirer un.</p>
+            <ul class="an-chips" id="anChips" translate="no"><li class="an-empty">Aucun nom masqué pour l'instant : cliquez un mot orange dans le résultat, ou ajoutez-en un ci-dessous.</li></ul>
             <div class="an-addname">
-              <label class="an-inline" for="anAddText"><span data-i="addL"></span>
-                <input class="an-mono an-addinput" id="anAddText" spellcheck="false" autocomplete="off" data-i-ph="addPh">
+              <label class="an-inline" for="anAddText"><span data-i="addL">Ajouter</span>
+                <input class="an-mono an-addinput" id="anAddText" spellcheck="false" autocomplete="off" data-i-ph="addPh" placeholder="Prénom Nom, société, serveur…">
               </label>
-              <select id="anAddKind" aria-label="Type"></select>
-              <button class="tbtn" type="button" id="anAddBtn" data-i="addBtn"></button>
+              <select id="anAddKind" aria-label="Type"><option value="personne">une personne</option><option value="societe">une société</option><option value="lieu">un lieu</option><option value="machine">une machine, un serveur</option><option value="logiciel">un logiciel</option><option value="service">un service</option><option value="autre">autre chose</option></select>
+              <button class="tbtn" type="button" id="anAddBtn" data-i="addBtn">Masquer</button>
             </div>
+            <p class="an-subtitle"><span data-i="keptT">Laissés tels quels</span> <span class="an-count" id="anKeptCount"></span></p>
+            <p class="an-small" data-i="keptLead">Ce que vous avez choisi de laisser : ces termes ne sont plus signalés, ni masqués. Ils sont enregistrés avec la liste.</p>
+            <ul class="an-chips" id="anKept" translate="no"><li class="an-empty">Rien pour l'instant : « Laisser » sur un mot orange, ou « Démasquer » sur un mot masqué, l'ajoute ici.</li></ul>
             <div class="toolbar an-bar">
-              <label class="tbtn" for="anDicoFile" data-i="dicoLoad"></label>
+              <label class="tbtn" for="anDicoFile" data-i="dicoLoad">Charger une liste</label>
               <input class="an-file" type="file" id="anDicoFile" accept=".txt,text/plain">
-              <button class="tbtn" type="button" id="anDicoSave" data-i="dicoSave"></button>
-              <button class="tbtn" type="button" id="anDicoExample" data-i="dicoExample"></button>
+              <button class="tbtn" type="button" id="anDicoSave" data-i="dicoSave">Enregistrer la liste</button>
+              <button class="tbtn" type="button" id="anDicoExample" data-i="dicoExample">Voir un exemple</button>
             </div>
             <details class="an-subfold">
-              <summary data-i="rawT"></summary>
-              <textarea class="an-area an-dico an-mono" id="anDico" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="dicoPh" aria-labelledby="anRawHelp"></textarea>
-              <p class="an-small" id="anRawHelp" data-i="syntaxBody"></p>
-              <ul class="an-warnlist" id="anDicoWarns" hidden></ul>
+              <summary data-i="rawT">Écrire la liste à la main</summary>
+              <textarea class="an-area an-dico an-mono" id="anDico" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="dicoPh" aria-labelledby="anRawHelp" placeholder="[CLIENT] = nom du client ; autre graphie
+[PERSONNE_1] = Prénom Nom ; Prénom"></textarea>
+              <p class="an-small" id="anRawHelp" data-i="syntaxBody">Une règle par ligne : <code>[JETON] = variante ; autre variante</code>. La comparaison ignore la casse, les accents et les retours à la ligne, et ne prend que des mots entiers. La première variante est celle que la restauration remet. Une expression régulière : <code>regex: PRÉFIXE = motif</code>. Ce qu'il faut laisser tel quel : <code>laisser: terme ; autre terme</code>. Une ligne qui commence par <code>#</code> est un commentaire.</p>
+              <ul class="an-warnlist" id="anDicoWarns" hidden=""></ul>
             </details>
           </div>
         </details>
 
         <details class="an-fold">
-          <summary data-i="optT"></summary>
+          <summary data-i="optT">Réglages</summary>
           <div class="an-foldbody an-cols">
             <div class="an-col">
               <fieldset class="an-set">
-                <legend data-i="autoT"></legend>
-                <label class="an-check"><input type="checkbox" id="anGAdresses" checked> <span data-i="gAdresses"></span></label>
-                <label class="an-check"><input type="checkbox" id="anGReseau" checked> <span data-i="gReseau"></span></label>
-                <label class="an-check"><input type="checkbox" id="anGTelephones" checked> <span data-i="gTelephones"></span></label>
-                <label class="an-check"><input type="checkbox" id="anGIdentifiants" checked> <span data-i="gIdentifiants"></span></label>
-                <label class="an-check"><input type="checkbox" id="anGChemins" checked> <span data-i="gChemins"></span></label>
-                <label class="an-check"><input type="checkbox" id="anGSecrets" checked> <span data-i="gSecrets"></span></label>
+                <legend data-i="autoT">Reconnu sans liste de noms</legend>
+                <label class="an-check"><input type="checkbox" id="anGAdresses" checked=""> <span data-i="gAdresses">E-mails, adresses web et noms de domaine (sauf les sites publics de Microsoft et GitHub)</span></label>
+                <label class="an-check"><input type="checkbox" id="anGReseau" checked=""> <span data-i="gReseau">Adresses IP et MAC</span></label>
+                <label class="an-check"><input type="checkbox" id="anGTelephones" checked=""> <span data-i="gTelephones">Numéros de téléphone</span></label>
+                <label class="an-check"><input type="checkbox" id="anGIdentifiants" checked=""> <span data-i="gIdentifiants">Comptes DOMAINE\utilisateur, GUID, SID, chemins LDAP</span></label>
+                <label class="an-check"><input type="checkbox" id="anGChemins" checked=""> <span data-i="gChemins">Chemins réseau et noms d'utilisateur dans C:\Users\…</span></label>
+                <label class="an-check"><input type="checkbox" id="anGSecrets" checked=""> <span data-i="gSecrets">Mots de passe, clés et jetons</span></label>
               </fieldset>
               <fieldset class="an-set">
-                <legend data-i="capsT"></legend>
-                <label class="an-check"><input type="radio" name="anCaps" value="signaler" checked> <span data-i="capsSignal"></span></label>
-                <label class="an-check"><input type="radio" name="anCaps" value="anonymiser"> <span data-i="capsAnon"></span></label>
-                <label class="an-check"><input type="radio" name="anCaps" value="ignorer"> <span data-i="capsIgnore"></span></label>
+                <legend data-i="capsT">Mots en MAJUSCULES (« DUPONT », « ACME »)</legend>
+                <label class="an-check"><input type="radio" name="anCaps" value="signaler" checked=""> <span data-i="capsSignal">Les signaler en orange</span></label>
+                <label class="an-check"><input type="radio" name="anCaps" value="anonymiser"> <span data-i="capsAnon">Les masquer d'office (hors sigles comme SCCM ou VPN)</span></label>
+                <label class="an-check"><input type="radio" name="anCaps" value="ignorer"> <span data-i="capsIgnore">Les laisser</span></label>
               </fieldset>
             </div>
             <div class="an-col">
               <fieldset class="an-set">
-                <legend data-i="numT"></legend>
-                <label class="an-check"><input type="checkbox" id="anRound"> <span data-i="numRound"></span></label>
-                <label class="an-inline" for="anDigits"><span data-i="numDigits"></span>
+                <legend data-i="numT">Nombres</legend>
+                <label class="an-check"><input type="checkbox" id="anRound"> <span data-i="numRound">Arrondir les quantités (montants, %, nombres de postes…)</span></label>
+                <label class="an-inline" for="anDigits"><span data-i="numDigits">Chiffres significatifs</span>
                   <select id="anDigits">
                     <option value="1">1</option>
-                    <option value="2" selected>2</option>
+                    <option value="2" selected="">2</option>
                     <option value="3">3</option>
                   </select>
                 </label>
-                <p class="an-small" data-i="numNote"></p>
+                <p class="an-small" data-i="numNote">Jamais les années, dates, heures, versions, ports ni codes d'erreur. « 1 247 postes » devient « ~1 200 postes ».</p>
               </fieldset>
               <fieldset class="an-set">
-                <legend data-i="officeT"></legend>
-                <label class="an-check"><input type="checkbox" id="anMeta" checked> <span data-i="officeMeta"></span></label>
-                <label class="an-check"><input type="checkbox" id="anImages" checked> <span data-i="officeImages"></span></label>
-                <p class="an-small" data-i="officeNote"></p>
+                <legend data-i="officeT">Fichiers Word, PowerPoint, Excel</legend>
+                <label class="an-check"><input type="checkbox" id="anMeta" checked=""> <span data-i="officeMeta">Vider les métadonnées (auteur, société, titre…) ; les auteurs des commentaires deviennent « Auteur 1 », « Auteur 2 »</span></label>
+                <label class="an-check"><input type="checkbox" id="anImages" checked=""> <span data-i="officeImages">Remplacer les images par un aplat gris — l'outil ne lit pas le texte d'une capture</span></label>
+                <p class="an-small" data-i="officeNote">La miniature d'aperçu du fichier est toujours retirée.</p>
               </fieldset>
               <fieldset class="an-set">
-                <legend data-i="readT"></legend>
-                <label class="an-check"><input type="checkbox" id="anCode"> <span data-i="readCode"></span></label>
+                <legend data-i="readT">Lecture</legend>
+                <label class="an-check"><input type="checkbox" id="anCode"> <span data-i="readCode">C'est du code : « Copy-Item » ou « System.Net » ne sont pas des noms (reconnu tout seul la plupart du temps)</span></label>
               </fieldset>
               <fieldset class="an-set">
-                <legend data-i="mapT"></legend>
-                <p class="an-small" data-i="mapIn"></p>
+                <legend data-i="mapT">Reprendre un atelier précédent</legend>
+                <p class="an-small" data-i="mapIn">Rechargez la correspondance d'un atelier précédent : les mêmes noms reprennent les mêmes jetons. Une correspondance par client.</p>
                 <div class="toolbar an-bar">
-                  <label class="tbtn" for="anMapIn" data-i="mapLoad"></label>
+                  <label class="tbtn" for="anMapIn" data-i="mapLoad">Charger une correspondance (JSON)</label>
                   <input class="an-file" type="file" id="anMapIn" accept=".json,application/json">
-                  <button class="tbtn" type="button" id="anMapForget" data-i="mapForget" hidden></button>
+                  <button class="tbtn" type="button" id="anMapForget" data-i="mapForget" hidden="">Ne plus l'utiliser</button>
                   <span class="an-small an-mono" id="anMapStatus" translate="no"></span>
                 </div>
               </fieldset>
@@ -1583,106 +1635,95 @@ a.an-get { display: inline-block; text-decoration: none; }
         </details>
 
         <details class="an-fold" id="anFoldRestore">
-          <summary data-i="restT"></summary>
+          <summary data-i="restT">Remettre les vrais noms dans la réponse de l'IA</summary>
           <div class="an-foldbody">
-            <p class="an-small" data-i="restLead"></p>
-            <textarea class="an-area an-mono" id="anRestIn" rows="7" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="restPh" aria-labelledby="anRestLabel"></textarea>
-            <p class="an-small" id="anRestLabel" data-i="restLabel"></p>
+            <p class="an-small" data-i="restLead">Collez la réponse de l'IA — ou chargez-la depuis un fichier — et chaque jeton reprend sa valeur.</p>
+            <textarea class="an-area an-mono" id="anRestIn" rows="7" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="restPh" aria-labelledby="anRestLabel" placeholder="Collez ici la réponse de l'IA, avec ses jetons [PERSONNE_1]…"></textarea>
+            <p class="an-small" id="anRestLabel" data-i="restLabel">Les noms reviennent tels que vous les avez masqués la première fois (« Marie » redevient « Marie Dupont » si c'est ainsi qu'il a été ajouté).</p>
             <div class="toolbar an-bar">
-              <label class="tbtn" for="anRestFile" data-i="restLoad"></label>
+              <label class="tbtn" for="anRestFile" data-i="restLoad">Charger un fichier</label>
               <input class="an-file" type="file" id="anRestFile">
-              <label class="an-check"><input type="radio" name="anRestMap" value="session" checked> <span data-i="restSession"></span></label>
-              <label class="an-check"><input type="radio" name="anRestMap" value="file"> <span data-i="restFileMap"></span></label>
-              <label class="tbtn" for="anRestMapFile" data-i="mapLoad"></label>
+              <label class="an-check"><input type="radio" name="anRestMap" value="session" checked=""> <span data-i="restSession">Correspondance de cette session</span></label>
+              <label class="an-check"><input type="radio" name="anRestMap" value="file"> <span data-i="restFileMap">Une autre correspondance :</span></label>
+              <label class="tbtn" for="anRestMapFile" data-i="mapLoad">Charger une correspondance (JSON)</label>
               <input class="an-file" type="file" id="anRestMapFile" accept=".json,application/json">
               <span class="an-small an-mono" id="anRestMapStatus" translate="no"></span>
             </div>
             <div class="an-run">
-              <button class="an-go" type="button" id="anRestGo" data-i="restGo"></button>
+              <button class="an-go" type="button" id="anRestGo" data-i="restGo">Remettre les vrais noms</button>
               <span class="an-small" id="anRestStatus" role="status" aria-live="polite"></span>
             </div>
-            <div id="anRestOut" hidden>
-              <p class="an-small" data-i="restNote"></p>
+            <div id="anRestOut" hidden="">
+              <p class="an-small" data-i="restNote">En vert, les valeurs remises ; en orange, les jetons inconnus, laissés tels quels, et ceux que l'IA a mal recopiés (« personne_1 », sans crochets), remis mais à relire.</p>
               <pre class="an-preview an-mono" id="anRestPreview" tabindex="0" translate="no"></pre>
               <div class="toolbar">
-                <button class="tbtn" type="button" id="anRestCopy" data-i="copy"></button>
-                <button class="tbtn" type="button" id="anRestDownload" data-i="restDownload"></button>
+                <button class="tbtn" type="button" id="anRestCopy" data-i="copy">Copier</button>
+                <button class="tbtn" type="button" id="anRestDownload" data-i="restDownload">Télécharger le texte</button>
               </div>
             </div>
-            <p class="disclaim" data-i="mapWarn"></p>
+            <p class="disclaim" data-i="mapWarn">La correspondance permet de retrouver les vrais noms : gardez-la chez vous, et ne la partagez jamais avec le texte anonymisé.</p>
           </div>
         </details>
 
         <details class="an-fold" id="anFoldDetails">
-          <summary data-i="detT"></summary>
+          <summary data-i="detT">Détails</summary>
           <div class="an-foldbody">
             <div class="an-tabs" role="tablist">
-              <button class="an-tab" type="button" role="tab" id="anTabReps" aria-controls="anPaneReps" aria-selected="true" data-i="tabReps"></button>
-              <button class="an-tab" type="button" role="tab" id="anTabDoubts" aria-controls="anPaneDoubts" aria-selected="false"><span data-i="tabDoubts"></span> <span class="an-count" id="anDoubtCount"></span></button>
-              <button class="an-tab" type="button" role="tab" id="anTabReport" aria-controls="anPaneReport" aria-selected="false" data-i="tabReport" hidden></button>
+              <button class="an-tab" type="button" role="tab" id="anTabReps" aria-controls="anPaneReps" aria-selected="true" data-i="tabReps" tabindex="0">Remplacements</button>
+              <button class="an-tab" type="button" role="tab" id="anTabReport" aria-controls="anPaneReport" aria-selected="false" data-i="tabReport" hidden="" tabindex="-1">Rapport du fichier</button>
             </div>
             <div class="an-pane" id="anPaneReps" role="tabpanel" aria-labelledby="anTabReps">
-              <label class="an-check"><input type="checkbox" id="anReveal"> <span data-i="reveal"></span></label>
+              <label class="an-check"><input type="checkbox" id="anReveal"> <span data-i="reveal">Afficher les valeurs d'origine (attention si vous partagez votre écran)</span></label>
               <div class="tablewrap"><table class="reftable an-table" id="anRepTable" translate="no"></table></div>
-              <div class="tablewrap"><table class="reftable an-table" id="anNumTable" translate="no" hidden></table></div>
+              <div class="tablewrap"><table class="reftable an-table" id="anNumTable" translate="no" hidden=""></table></div>
             </div>
-            <div class="an-pane" id="anPaneDoubts" role="tabpanel" aria-labelledby="anTabDoubts" hidden>
-              <p class="an-small" data-i="doubtsLead"></p>
-              <div id="anDoubtList" translate="no"></div>
-              <div class="toolbar an-bar">
-                <select id="anListKind" aria-label="Type"></select>
-                <span class="an-mono an-small" id="anListToken"></span>
-                <button class="tbtn" type="button" id="anListAnon" data-i="listAnon"></button>
-                <button class="tbtn" type="button" id="anListIgnore" data-i="listIgnore"></button>
-              </div>
-            </div>
-            <div class="an-pane" id="anPaneReport" role="tabpanel" aria-labelledby="anTabReport" hidden>
+            <div class="an-pane" id="anPaneReport" role="tabpanel" aria-labelledby="anTabReport" hidden="">
               <ul class="an-report" id="anReport"></ul>
-              <button class="tbtn" type="button" id="anDownloadText" data-i="downloadText"></button>
+              <button class="tbtn" type="button" id="anDownloadText" data-i="downloadText">Télécharger le texte extrait (.txt)</button>
             </div>
           </div>
         </details>
       </div>
 
       <div class="an-wipe">
-        <button class="tbtn danger" type="button" id="anWipe" data-i="wipe"></button>
-        <span class="an-small" data-i="wipeNote"></span>
+        <button class="tbtn danger" type="button" id="anWipe" data-i="wipe">Tout effacer</button>
+        <span class="an-small" data-i="wipeNote">Vide tout et oublie les noms masqués. Fermer l'onglet fait la même chose.</span>
       </div>
     </div>
   </section>
 
   <section class="alt" id="verifier">
     <div class="wrap">
-      <p class="kicker" data-i="vKicker"></p>
-      <h2 class="title" data-i="vTitle"></h2>
-      <p class="lead" data-i="vLead"></p>
+      <p class="kicker" data-i="vKicker">Ne nous croyez pas sur parole</p>
+      <h2 class="title" data-i="vTitle">Comment vérifier que rien n'est envoyé</h2>
+      <p class="lead" data-i="vLead">Une page qui affirme d'elle-même qu'elle n'envoie rien ne l'a pas prouvé. Votre navigateur, lui, peut le montrer.</p>
       <ol class="an-steps">
-        <li data-i="v1"></li>
-        <li data-i="v2"></li>
-        <li><span data-i="v3"></span>
+        <li data-i="v1"><b>L'onglet Réseau.</b> Ouvrez les outils de développement (F12), onglet <b>Réseau</b>, cochez « Conserver le journal », puis anonymisez un texte ou un fichier : aucune requête n'apparaît après le chargement de la page.</li>
+        <li data-i="v2"><b>Le mode avion.</b> Chargez la page, coupez le Wi-Fi ou passez en mode avion, puis utilisez l'outil : il fonctionne, puisqu'il n'a besoin de rien qu'il n'ait déjà.</li>
+        <li><span data-i="v3"><b>Le refus du navigateur.</b> Dans l'onglet <b>Console</b> des outils de développement, collez cette commande, qui tente de joindre www.lbitcloud.com :</span>
           <code class="an-cmd an-mono" id="anProbe" translate="no">fetch("https://www.lbitcloud.com/")</code>
-          <button class="tbtn" type="button" id="anProbeCopy" data-i="copyCmd"></button>
+          <button class="tbtn" type="button" id="anProbeCopy" data-i="copyCmd">Copier la commande</button>
           <span class="an-small" id="anProbeStatus" role="status" aria-live="polite"></span>
-          <p class="an-note" data-i="v3b"></p>
+          <p class="an-note" data-i="v3b">Le navigateur la refuse avant qu'elle parte, avec un message qui cite la règle <code>connect-src 'none'</code> : sur cette page, il interdit toute connexion lancée par un script, vers n'importe quel serveur, le nôtre compris. C'est lui qui l'impose, pas le code de la page.</p>
         </li>
-        <li data-i="v4off"></li>
-        <li data-i="v5off"></li>
+        <li data-i="v4off"><b>Les en-têtes.</b> Dans l'onglet Réseau, cliquez sur la page elle-même puis sur « En-têtes de réponse » : la règle <code>Content-Security-Policy</code> y figure, avec <code>connect-src 'none'</code>.</li>
+        <li data-i="v5off"><b>Le stockage.</b> Onglet <b>Application</b> (Chrome, Edge) ou <b>Stockage</b> (Firefox) : ni cookie, ni base de données, et rien de ce que vous avez saisi. Au plus, le choix de langue et de thème qu'une autre page du site a mémorisé — celle-ci n'écrit rien.</li>
       </ol>
 
-      <h3 class="an-h3" data-i="limT"></h3>
+      <h3 class="an-h3" data-i="limT">Ce qui reste hors de portée</h3>
       <ul class="an-limits">
-        <li data-i="lim1"></li>
-        <li data-i="lim2"></li>
-        <li data-i="lim3"></li>
-        <li data-i="lim4off"></li>
-        <li data-i="lim5"></li>
+        <li data-i="lim1"><b>L'outil ne détecte pas tout.</b> Il remplace ce que vous masquez et ce que ses motifs reconnaissent ; un nom oublié passe. Relisez, et regardez les mots en orange.</li>
+        <li data-i="lim2"><b>Les extensions de votre navigateur</b> peuvent lire le contenu d'une page, celle-ci comprise. Sur un poste partagé, fermez l'onglet après usage.</li>
+        <li data-i="lim3"><b>Les images ne sont pas lues.</b> Une capture d'écran dans un document garde ce qu'elle montre, sauf si vous la faites remplacer par un aplat gris — c'est le réglage par défaut.</li>
+        <li data-i="lim4off"><b>La page servie demain peut différer de celle d'aujourd'hui.</b> La politique de sécurité vaut pour la page que vous avez sous les yeux. C'est pour cela qu'existe la version hors ligne ci-dessus : un fichier que vous gardez, qui ne change pas, et dont l'empreinte est publiée ici et sur GitHub, avec le code source.</li>
+        <li data-i="lim5"><b>Aucune promesse de conformité.</b> L'outil réduit le risque de partager une donnée confidentielle ; il ne rend pas un document anonyme au sens du RGPD, et la décision de partager reste la vôtre.</li>
       </ul>
     </div>
   </section>
 </main>
 <footer class="an-offfoot"><div class="wrap">© 2026 LB IT Cloud SAS · <span id="anOffFoot"></span></div></footer>
 <script type="module">
-/* Anonymizer 1.0.3, offline version — built by scripts/build-anonymizer-offline.mjs from the sources
+/* Anonymizer 1.0.5, offline version — built by scripts/build-anonymizer-offline.mjs from the sources
    published at https://github.com/LB-IT-Cloud/anonymizer. Rebuild it there and compare the SHA-256. */
 
 /* ===== scripts/anonymizer-offline-shim.js ===== */
@@ -1767,9 +1808,775 @@ a.an-get { display: inline-block; text-decoration: none; }
   peindre();
 })();
 
+/* ===== anonymizer-words.js ===== */
+const __mots = (() => {
+
+// Copyright (c) 2026 LB IT Cloud SAS. All rights reserved.
+// Proprietary source of the LB IT Cloud website. See LICENSE.
+
+/* ---------------------------------------------------------------------------
+   LE VOCABULAIRE COURANT DE L'ANONYMIZER — des mots, et rien d'autre.
+
+   Julien, 23/10/2026 : « sur un objet computer AD, computer, il y a une majuscule à computer,
+   du coup, il le voit comme un nom propre […] Internet […] Radius […] Ping, Chine, Connect,
+   Sync, Mailboxes […] il y a quand même tout un tas de mots du dictionnaire qui ne sont pas
+   forcément des noms ». La règle des doutes ne connaissait qu'une chose : une majuscule, et le
+   même mot jamais écrit en minuscules ailleurs. Un compte rendu d'informatique écrit en
+   français met des majuscules à des mots anglais, et en ouvre ses lignes : sur un texte
+   d'essai, douze doutes sur dix-sept étaient faux.
+
+   CE FICHIER DONNE AU MOTEUR CE QUI LUI MANQUAIT : savoir qu'un mot est un mot. Deux listes
+   écrites ici même — pas de dictionnaire tiers, donc pas de licence à porter, et un fichier
+   hors ligne qui reste léger : le français et l'anglais d'un texte d'informatique, de bureau et
+   de réunion, en formes de base. motCourant() retrouve le reste : pluriels, participes,
+   féminins, adverbes. Les pays viennent du navigateur lui-même (Intl.DisplayNames), dans les
+   deux langues : rien à tenir à jour.
+
+   ET CE QUI NE DOIT PAS SE TAIRE. Un mot courant est aussi, parfois, un prénom ou un nom de
+   famille : Petit, Blanc, Berger, Pierre, Olivier, Rose ; Baker, Smith, Will, Hope. Ceux-là
+   sont dans NOMS_GARDES et restent des doutes, quoi qu'en disent les listes. Le moteur garde
+   aussi, de lui-même, le mot courant qui suit un prénom (« Bill Gates ») et la raison sociale
+   faite de mots français (« Crédit Agricole ») : voir doutes() dans anonymizer-engine.js.
+
+   Le prix, dit à Julien le 23/10/2026 : un client dont le nom est un mot ordinaire, écrit
+   seul (« Orange », « Total »), n'est plus en orange. Sa place est dans « Noms masqués ».
+
+   Un module de données, pur comme le moteur : ni page, ni réseau, ni stockage, ni import.
+   --------------------------------------------------------------------------- */
+
+/** Clé de comparaison : sans accents, en minuscules (la même que norm() du moteur, sans espaces). */
+const cle = (mot) => mot.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const liste = (texte) => new Set(texte.trim().split(/\s+/).map(cle));
+
+/* ---------------------------------------------------------------------------
+   L'ANGLAIS — celui d'un texte d'informatique, d'un e-mail, d'un compte rendu.
+   --------------------------------------------------------------------------- */
+const EN = liste(`
+about above across after again against ago ahead all almost alone along already also although always among amount
+another answer any anybody anyone anything anyway anywhere apart around aside away back bad badly because before
+behind below beneath beside besides best better between beyond big both bottom but can cannot certain certainly
+clear clearly close common could course despite down during each early easy either else elsewhere end enough
+even ever every everybody everyone everything everywhere except far few fine first following for forth forward
+from front full further furthermore general good great half hardly hence her here hers herself high him himself
+his how however if inside instead into its itself just last late lately later least less like likely little long
+low main many maybe mean meanwhile might mine more moreover most mostly much must myself near nearly neither never
+nevertheless new next nice nobody none nor not nothing now nowhere off often old once one only onto open other
+others otherwise ought our ours ourselves out outside over overall own particularly past per perhaps plus pretty
+quite rather really right same several shall she should since some somebody somehow someone something sometimes
+somewhat somewhere soon still such than that the thee their theirs them themselves then there thereby therefore
+these they thing things this thorough those though through throughout thus till today together too toward towards
+under underneath unless unlike until unto up upon upward very via was well were what whatever when whenever where
+whereas wherever whether which while who whoever whole whom whose why with within without yes yet you your yours
+yourself yourselves
+
+ability absence abuse academy accent acceptance accident accommodation accord accountant accuracy achievement acid
+acquisition addition adjustment adoption adult advance advantage adventure advertising advice advisor affair
+afternoon age agency agenda agreement aid aim air aircraft airline airport alarm album alcohol alliance allowance
+alternative ambition ambulance amendment analyst anchor angle animal anniversary announcement anxiety apartment
+apology appeal appearance appetite applause apple appointment appreciation approach area argument arm army
+arrangement arrival arrow art article artist aspect assembly assertion assistance association assumption
+atmosphere attempt attendance attitude attorney audience autumn average award awareness baby background bag
+ball band bank banner bargain barrier basket bath battle bay beach beam bean bear beat beauty bed bedroom beer
+beginning behalf behavior behaviour belief bell belt benefit bicycle bike bird birth birthday biscuit bite blade
+blame blanket blood blow board boat body bomb bone bonus book booking boom boost border boss bottle boundary bow
+bowl box boy brain brake bread breakdown breakfast breath brick brief brother brush building bulk bullet bunch
+burden business butter buyer cabinet cake calculation camp campaign campus cancer candidate cap captain car carbon
+care career cargo carpet cart cartoon castle cat cattle caution ceiling celebration cent century ceremony chair
+chairman chamber champion championship chance chapter character charity charter cheese chemistry chest chicken
+chief child childhood chocolate choice church cigarette cinema circle circumstance citizen city civilian claim
+clause clerk climate clinic clothes clothing club clue coach coal coast coat coffee coin collapse colleague
+college colony color colour comedy comfort commander commerce commission commitment committee commodity company
+comparison competition competitor complaint completion complexity composition compromise concept concern concert
+conclusion conduct conference confidence confirmation confusion congress consciousness consensus consent
+consequence conservation consideration consistency constraint construction consultant consultation consumption
+contest continent contribution convention conversion conviction cook cooperation coordinator copper corner
+corporation correction correspondent corridor cottage cotton council counsel country county couple courage court
+cousin cow crack craft crash cream creation creature credibility crew crime criminal crisis criterion critic
+criticism crop cross crowd crown cruise cup cure currency curriculum curtain curve cushion custody dad damage dance
+danger darkness daughter dawn day dealer death debate debt decade decision deck declaration decline decrease deer
+defeat defence defense deficit degree delight demand democracy demonstration density departure deposit depression
+depth deputy desert desire desk destruction detective determination diagram diamond diary diet difference
+difficulty dimension dinner diploma direction director dirt disaster discipline discount discovery discussion
+disease dish dismissal disorder dispute distance distinction district division divorce doctor doctrine dog dollar
+donation door dose doubt dozen drama drawing dream dress drink duty dust ear earth ease east economy education
+effect efficiency effort egg election electricity elephant elite emergency emotion emphasis empire employee
+employer employment encounter encouragement enemy energy engagement engineer engineering enquiry entertainment
+enthusiasm entrance envelope episode equipment equity era essay essence establishment estate estimate ethics
+evaluation evening evidence evolution exam examination excellence excess excitement excuse executive exercise
+exhibition existence expansion expectation expedition expenditure expense experience experiment expert expertise
+explanation explosion exposure expression eye fabric face facility fact factor factory faculty failure faith fall
+fame family fan fantasy farm farmer fashion father fault favor favour fear fee feeling fellow female fence festival
+fever fiction fight figure film finance finding finger fire firm fish fishing fitness flavor flavour fleet flesh
+flight flood floor flower fly focus fog food fool foot football forecast foreigner forest fortune forum foundation
+fraction fragment freedom friend friendship fruit fuel fun fund funding funeral furniture future gain gallery game
+gang gap garage garden gas gear gender gene generation genre gentleman gesture gift girl glance goal god golf
+government governor grade graduate grain grandfather grandmother grass gravity greeting ground growth guarantee
+guard guest guidance guideline guilt guitar gun habit hair hall harbour harbor hardship harm harmony hat hate
+headline headquarters healthcare heart heat heaven height hell helicopter hero highlight highway hint hip historian
+hobby hole holiday honey honour honor hook horizon horror horse hospital hostage hotel hour house household housing
+human humour humor hunger husband ice ideal idea illness illusion illustration imagination impact implementation
+implication importance impression improvement incentive inch income increase independence indication individual
+industry inflation influence initiative injury innovation inquiry insect inspection inspector inspiration
+institute institution instruction instrument insurance intelligence intensity intention interest interpretation
+intervention interview introduction invasion investigation investment investor invitation iron island isolation
+jacket jail jewel joint joke journalist journey joy judge judgment judgement juice jump jungle jury justice
+justification kid kill kingdom kitchen knee knife knowledge lab laboratory labour labor lack lady lake lamp land
+landscape lap laugh law lawyer leader leadership leaf league leather lecture leg legend legislation leisure lemon
+lender length lesson letter liability liberty lie lift limitation lip literature litigation loan lobby logic loss
+luck lunch luxury magazine magic magnitude maid majority makeup male mall manner manufacturer manuscript marble
+margin market marketing marriage mask mass material math mathematics maximum mayor meal meaning measure measurement
+meat mechanism medal medicine medium memorial mention merchant mercy merit mess metal meter metre middle midnight
+milk million mineral minimum minister ministry minority minute miracle mirror mission mistake mixture mobility mom
+moment money monkey month mood morning mortgage mother motion motivation motor mountain mouth movement movie mud
+murder muscle museum music musician myth nail narrative nation nationality nature navy neck negotiation neighbour
+neighbor neighbourhood neighborhood nerve nest newspaper night noise nomination nonsense norm north nose novel nut
+objection obligation observation obstacle occasion occupation ocean odds offence offense officer official oil
+opening opera opinion opponent opportunity opposition orange orchestra organ origin outcome outfit outlet outline
+outlook oven ownership oxygen pace pain paint painting pair palace pan paper parade paragraph parent parliament
+participant participation particle partnership party passage passenger passion pasta patent patience patient
+patrol pause payment peace pen penalty pencil pension pepper percentage perception period person personality
+perspective pet petrol phase phenomenon philosophy photo photograph photographer phrase physician physics piano
+picture pie piece pig pile pill pitch pity plane planet plant plastic plate player pleasure pledge plenty plot
+pocket poem poet poetry police politician politics poll pollution pond population portion portrait position
+possession possibility pot potato pound poverty powder practice practise practitioner praise prayer precision
+prediction pregnancy premise preparation prescription presence presentation preservation president press pressure
+prevention pride priest principal principle prison prisoner prize producer profession professor profit programme
+promise promotion proof proportion proposal prosecution prospect prosperity protest province psychology pub
+publication pupil purchase purpose puzzle quality quantity quarter queen quest quote race racing radio rail railway
+rain rank ratio reaction reader reality realm rear reasoning rebel receipt reception recession recipe recognition
+recommendation reduction referee reference reflection reform refugee refusal regime regulation rejection relation
+relationship relative relaxation reliability relief religion rent repair replacement reporter representation
+representative republic reputation rescue research researcher reservation resident residence resignation
+resistance respect responsibility rest restaurant retirement revenue revolution reward rhythm rice rider rifle
+rise ritual rival road rocket romance roof rope royalty rubber rugby rumour rumor sake salad salary sale sample
+sanction sand satellite satisfaction sauce scandal scenario scene scheme scholar scholarship school science
+scientist score sea season seat secretary sector seed seminar senate senator sense sentence sentiment servant
+settlement shade shadow shame shareholder sheep shelf shelter ship shirt shock shoe shop shopping shore shot
+shoulder shower sight silence silk singer sir sister situation skill skin sky sleep slice slope smell smile smoke
+snake soap soccer society sock soil soldier son song soul soup south speaker speech spending sphere spirit sport
+spouse spy squad stability stadium staff stake stance statement statue stomach stranger strategy straw strength
+stretch struggle student studio study stuff style subject substance success sugar suggestion suicide suit sum
+summer sun supermarket supplier supporter surface surgeon surgery surprise surrender survey survival survivor
+suspect suspicion symptom sympathy tactic tail tale talent tank tape taxi tea teacher teaching tear technician
+technique technology teen teenager telephone television temperature tendency tennis tension tent territory terror
+terrorism testimony textbook theatre theater theft theory therapy thesis thought throat throne thumb tide tie
+timber tobacco toe toilet tomato ton tongue tooth tour tourism tourist tournament tower town toy tradition tragedy
+trail trainer trait transition translation transportation trap treasure treatment treaty trend trial triangle
+tribe tribute trick trip troop trouble truck truth tube tune turnover tutor twin uncle understanding uniform
+universe university vacation valley van variation variety vegetable vehicle venture venue verdict verse vessel
+veteran victim victory village violence virtue visit visitor voice vote voter wage war warehouse warrior waste
+water wave wealth weapon weather wedding week weekend weight welfare west wheel whisky wife wildlife wind wine
+winner wire wisdom witness woman wonder wool worker workshop worry wound yard year youth
+
+ask become begin believe bring call come consider continue could create die do expect feel find follow get give go
+happen have hear help hold include keep know lead learn leave let lie like live look lose make may meet move need
+offer pay play provide put reach read remain remember report run say see seem sell send serve set show sit speak
+spend stand start stay suggest take talk tell think try turn understand use wait walk want watch win work would
+write
+abandon absorb accept accompany accomplish accuse achieve acknowledge acquire adapt adjust admire admit adopt
+advertise advise advocate afford agree alter amend analyse analyze announce annoy anticipate apologise apologize
+appear apply appoint appreciate argue arise arrange arrest arrive assess assist assume assure attach attain
+attend attract avoid bake bang beg behave belong bend bind bless boil bore borrow bother bounce breathe breed
+broadcast burn burst bury buy calculate cancel carry cast catch celebrate challenge charge cheat cheer chew choose
+cite classify climb cling collect combine command comment commit communicate compare compete compile complain
+complete comply compose comprise concentrate conceive conclude condemn confess confine confirm confront
+congratulate consist constitute construct consult consume contain contemplate contribute convey convince
+cooperate coordinate correct correspond cost count cover crawl creep criticise criticize crush cry dare deal
+debate decide declare decorate dedicate defend define delay deliver demonstrate denounce depart depend depict
+deprive derive descend describe deserve destroy determine develop devote dig direct disagree disappear discover
+discuss dismiss dispose distinguish distribute disturb dive divide donate drag draw drift drive drown dry earn eat
+educate elect eliminate embrace emerge emphasise emphasize employ encourage endorse endure engage enhance enjoy
+ensure enter entertain equip escape establish evaluate evolve exaggerate examine exceed excite exclude exhibit
+exist expand explain explode exploit explore expose express extend fail fancy feed fill finish fit fix flee float
+fold forbid forget forgive found freeze frighten fry fulfil fulfill gather gaze generate govern grab greet grin
+grip grow guess hang harm heal hesitate hide hire hit hug hunt hurry hurt identify ignore illustrate imagine
+implement imply impose impress improve incorporate indicate induce inform inherit inject injure insert insist
+inspect inspire instal instruct intend interpret interrupt introduce invent invest investigate involve isolate jog
+justify kick kiss knock label land lay lean leap lend listen lock maintain manufacture marry master measure mind
+miss mix modify motivate mount negotiate nod nominate notice obey object oblige observe obtain occupy occur offend
+operate oppose organise organize originate overcome owe pack paint participate pass perceive perform permit
+persuade pick place plead please plunge polish possess pour pray predict prefer prepare preserve presume pretend
+prevail prevent proceed proclaim produce prohibit promote pronounce propose prosecute protect prove provoke
+publish punch punish pursue qualify quit raise realise realize recall receive reckon recognise recognize
+recommend reconcile recover recruit reduce refer reflect refuse regain regard regret reinforce reject relate relax
+rely remark remind render renew repeat reply represent reproduce request resemble resign resist resolve respond
+restrict retain retire retreat reveal reverse revise ride rip roll rub ruin rule satisfy scream secure seek seize
+separate settle shake shed shine shoot shout shrug sigh sing sink ski slide slip smash solve speak specify spell
+spill spin spit spoil spread squeeze stab stare steal steer stimulate sting stir strengthen stress strike strip
+strive submit succeed suck suffer supervise suppose suppress surround survive suspend sustain swallow swear sweep
+swim swing tackle taste teach tempt tend terminate thank threaten throw tolerate touch trace transform translate
+travel treat tremble trust undergo undermine undertake unite urge utilise utilize vary violate wake wander warn
+wash weaken wear weigh welcome whisper wipe wish withdraw worry wrap yield
+am are been began begun bent bit bitten blew blown bore born bought brought broke broken built burnt came caught
+chose chosen clung crept dealt did does done drank drawn drew driven drove drunk dug eaten fallen fed felt fled
+flew flown forbade forgot forgotten forgave forgiven fought froze frozen gave given gone got gotten grew grown had
+has heard held hid hidden hung kept knew known laid lain led lent lit lost made meant met mistook paid ran rang
+risen rode sang sank sat saw seen sent shaken shone shook shot shown slept slid sold sought spent spoke spoken
+sprang stood stole stolen stuck struck stung sung sunk swept swore sworn swum swung taken taught threw thrown told
+took tore torn understood undertook went woke woken won wore worn written wrote children men women people feet
+teeth mice geese
+
+able absent absolute abstract academic acceptable accessible accurate actual acute additional adequate adjacent
+administrative adverse affordable afraid aged aggressive agricultural alive allied amazing ambitious ancient angry
+annual anonymous anxious apparent appropriate approximate arbitrary architectural armed artificial artistic asleep
+athletic atomic attractive authentic autonomous awful awkward bare beautiful beneficial biological bitter bizarre
+blind blonde blue bold boring brave bright brilliant broad brutal busy calm capable careful casual cautious central
+cheap chronic civil classic classical clever clinical coastal cold collective colonial comfortable commercial
+comparable compatible competitive comprehensive compulsory conceptual concrete confident confidential conscious
+consecutive conservative considerable consistent constant constitutional constructive contemporary content
+continental continuous contrary controversial convenient conventional cool corporate costly countless crazy creative
+crucial cruel cultural curious cute daily damp dangerous dark dead deaf dear decent decisive deep defensive
+definite deliberate delicate delicious democratic dense dependent depressed desirable desperate detailed different
+difficult distant distinct diverse divine domestic dominant dramatic dull dumb eager eastern economic educational
+effective efficient elaborate elderly electoral electric electrical electronic elegant eligible embarrassing
+emotional empirical empty endless enormous entire environmental equal equivalent essential eternal ethical ethnic
+eventual everyday evident evil exact excellent exceptional excessive exciting exclusive exotic expensive
+experienced experimental explicit extensive extra extraordinary extreme fair false familiar famous fantastic fast
+fat fatal favourable favorable favourite favorite federal feminine fierce financial fiscal flat flexible fluid fond
+foolish foreign formal former forthcoming fortunate fragile frequent fresh friendly frightened frozen functional
+fundamental funny furious generous gentle genuine giant glad glorious gorgeous gradual grand grateful grave grim
+gross guilty handsome happy hard harsh healthy heavy helpful historic historical holy honest horizontal horrible
+hostile hot huge humble hungry identical ill illegal immediate immense imperial implicit important impossible
+impressive inadequate incredible independent indirect industrial inevitable infinite influential informal inherent
+inner innocent instant institutional integral intellectual intelligent intense intensive interactive interested
+interesting intermediate international intimate invisible irrelevant isolated keen known large latest lazy leading
+legal legislative legitimate lengthy liberal linear literary lively living logical lonely loose loud lovely loyal
+lucky mad magnetic mandatory marginal married massive mature meaningful medical medieval mental mere mild minimal
+minor missing mixed moderate modern molecular monetary monthly moral mortal multiple municipal musical mutual naked
+narrow nasty national natural naval neat necessary negative neighbouring nervous neutral noisy normal northern
+notable nuclear numerous obscure obvious occasional odd offensive okay olympic operational opposite optimistic
+optional oral ordinary organic original outdoor outer outstanding overseas painful pale parallel parental
+parliamentary partial particular passive peaceful peculiar perfect permanent persistent personal physical plain
+pleasant poetic polite political poor popular portable positive possible potential powerful practical precious
+precise predictable pregnant preliminary prepared presidential previous prime prior probable productive
+professional profitable profound progressive prominent promising proper proposed prospective protective proud
+provincial psychological pure purple quick quiet radical rapid rare rational raw ready realistic reasonable recent
+red redundant regional regular regulatory related relaxed relevant reliable religious reluctant remarkable
+renewable repeated republican residential respective responsible rigid romantic rough round rude rural sacred sad
+safe satisfactory scared scientific seasonal secondary selected senior sensible sensitive serious severe shallow
+sheer shy sick significant silent silly similar sincere single skilled slight slim slow smart smooth social soft
+solar sole solid sophisticated sorry southern spare spatial special specific spectacular spiritual splendid
+spontaneous stable statistical steady steep sticky stiff straight strange strategic strict striking structural
+stupid subjective subsequent substantial subtle successful successive sudden sufficient suitable sunny superb
+superior supreme surprising suspicious sustainable symbolic sympathetic systematic tall technical teenage
+temporary tender terrible terrific theoretical thick thin thirsty tight tiny tired tough toxic traditional tragic
+tremendous tropical true typical ugly ultimate unable uncertain unclear underlying unemployed unexpected unfair
+unfortunate unique united universal unknown unlikely unusual upper upset urban urgent useful useless usual vague
+valid valuable various vast verbal vertical viable vibrant violent visible visual vital vivid vocal voluntary
+vulnerable warm weak wealthy weekly weird western wet wicked wide widespread wise wonderful wooden worried worse
+worst worthy wrong yellow young
+
+zero two three four five six seven eight nine ten eleven twelve thirteen fifteen twenty thirty forty fifty sixty
+hundred thousand billion trillion second third fourth fifth sixth seventh eighth ninth tenth twice noon tonight
+yearly daytime nighttime
+english french german spanish italian chinese japanese indian american british european african asian canadian
+australian russian dutch belgian swiss portuguese polish swedish norwegian danish finnish greek turkish arabic
+hebrew korean brazilian mexican irish scottish welsh austrian
+europe africa asia america oceania antarctica emea apac latam
+
+access account action activate activation active activity adapter address admin administrator advanced agent
+alert alias allocate allocation allow analysis analytics antivirus app appliance application approval approve
+architecture archive array assessment asset assign assignment attachment attack attribute audit auth authenticate
+authentication authenticator authority authorization authorize auto automate automatic automatically automation
+availability available backend backlog backup bandwidth bar base baseline basic batch benchmark beta binary bit
+blob block board boot bootstrap bot bounce branch breach bridge broker browser bucket buffer bug build builder
+bundle bus button byte cable cache calendar camera capacity capture card carrier catalog catalogue category cell
+center centre certificate certify chain change channel chart chat check checkbox checklist checkout checkpoint
+checksum child chip cipher circuit class clean cleanup clear click client clipboard clock clone close cloud
+cluster code collection column command commit communication community compatibility compile compiler component
+compress compression compute computer computing condition config configuration configure conflict connect
+connected connection connectivity connector console consumer contact container content context contract control
+controller conversation convert cookie copy core count counter credential credit criteria critical cron cursor
+custom customer customize customise cutover cycle daemon dashboard data database dataset date deadline debug
+decommission decrypt decryption default define definition delegate delegation delete deletion delivery demo deny
+dependency deploy deployment deprecated description design desktop destination detail detect detection developer
+development device diagnose diagnostic diagnostics dial dialog dialogue digital directory disable disabled
+disconnect disk dispatch display distribution dock docking document documentation domain download downtime draft
+drive driver drop dump duplicate dynamic edge edit edition editor element email embedded emulator enable enabled
+encrypt encrypted encryption endpoint engine enroll enrol enrollment enrolment enterprise entity entry environment
+error escalate escalation event exception exchange exclude exclusion execute execution exit expiration expire
+expiry explorer export extension external extract factory fail failover failure fallback farm feature feed feedback
+fetch field file filter firewall firmware flag flash flow folder font fork form format frame framework function
+gateway generate generic global governance grant graph grid group guest guide handler handset hardware hash header
+health heap help history hit home homepage host hostname hosting hotfix hotline hub hybrid icon identifier identity
+image import inbox incident index info information infrastructure inherit inheritance initial input insight
+install installation installed installer instance integrate integration integrity interface internal internet
+interval intranet inventory invite invoice issue item job join journal kernel key keyboard keyword kickoff kiosk
+label language laptop latency launch launcher layer layout lease legacy level library licence license licensing
+lifecycle limit line link list listener load local locate lock log login logon logout lookup loop machine mail
+mailbox maintenance malware manage managed management manager manifest manual map mapping master match media
+member membership memory menu merge message metadata method metric migrate migration milestone mirror mobile mode
+model modem module monitor monitoring mount mouse multi native navigation network networking node notification
+notify object office offline onboarding offboarding online operation operator option orchestration order
+organisation organization outage outbound output owner package packet page pane panel parameter parent parse
+parser partition partner password patch path pattern payload peer pending performance permission persistent phone
+pilot pin ping pipeline pixel platform plugin pointer policy pool popup port portal post power preference prefix
+premium preview primary print printer printing priority privacy private privilege procedure process processing
+processor product production profile program programming progress project prompt property protection protocol
+provider provision provisioning proxy public publish publisher pull purge push query queue quota radius random
+range rate reboot recipient record recovery redirect redundancy refresh region register registry release remote
+remove rename render replica replicate replication report repository request require requirement reset resolution
+resolve resource response restart restore restriction result retention retry revoke ring role rollback rollout
+root route router routing rule runtime sandbox save scale scan scanner schedule scheduler schema scope screen
+screenshot script search secret section secure security segment select selection sender sensor sequence serial
+server service session setting settings setup share shared sharing shell shortcut sign signal signature signing
+signin signout site size slot smartphone snapshot socket software solution source space spam spec specification
+speed split spool sprint stack stage staging standard standby start startup state static station status storage
+store stream string subnet subscription suite summary supervisor support switch symbol sync synchronisation
+synchronise synchronization synchronize syntax system table tablet tag target task team template tenant terminal
+test text theme thread threat threshold ticket ticketing tier timeout timer timestamp token tool toolbar topic
+trace track traffic transaction transfer transport tree trigger troubleshoot troubleshooting trust tunnel tutorial
+type unit unlock update upgrade upload uptime usage user utility validate validation value variable vault vendor
+verify version video view virtual visibility volume vulnerability wallet warning web webcam webhook webinar website
+widget wifi wiki window wireless wizard workflow workgroup workload workspace workstation wrapper write zone
+admins apps docs dev devs prod repo repos ops infra sec auth cert certs env temp tmp misc etc
+broadband cellular ethernet fiber fibre hotspot bluetooth wired uplink downlink trunk spanning throughput jitter
+hop traceroute lookup forwarder resolver relay mailflow outbox drafts junk quarantine phishing spoofing spoof
+hypervisor passkey passwordless biometric fingerprint captcha supplicant wallpaper screensaver taskbar
+deduplication dedup failback hotswap keystore truststore keychain keytab sharepoint onedrive
+
+and the a an of to in on at by is it be as or if so no not are do does did can could shall should may might must
+this that these those what who how all any both each more most other some own same than too very just also even
+still well way old high new big small great little good bad right left top real true false full empty free open
+closed current previous recent next last whole little enough
+return name number kind title step side risk word price present review add case term cut reason verb room short
+duration quote quotation decimal registration author remediation sheet replace collector orphan light modal
+break problem posture scroll tax stack strong mock head heads rotate federate federated deviate differ shape
+blocker accordion stroke legend speed pop undo globe marker inset handover variant lower blank markup
+completeness complete unlimited render renderer indicator executable reachable transparent interruption issuance
+conform conformant wording basis stamp chip coverage cadence bound tile spot cumulative inverse helper intrusion
+warranty severity diagnosis deferral verbose flaw nearest numeric spreadsheet filename digit transcript
+packager gigabyte megabyte kilobyte terabyte saturation hand tech toggle generator literal decoder encoder
+constrain supersede supersedence generalise generalize contradict transitional runner mute elevation algorithm
+compact reproduction timeline handshake capital viewer redirection responsive rewrite compass sensitivity canvas
+offset manageable granularity handful conceivable heterogeneous topology designate downloader immune tight shrink
+roaming overview undone unassigned enforce risky replay prioritise prioritize blend entitle preload chassis
+thumbprint peripheral shutdown persistence truly resize freely reusable scatter decode typeface erase resume
+clickable antialias monospace leftover hexadecimal subsystem interaction retrieval caller length width height row
+tab front bottom stop pause halt resume abort cancel skip proceed submit approve reject accept decline
+read readable readonly write writable stale idle outdated maximal mitigate mitigation supply denominator newest
+sidecar pulse harden hardening unmeasured vector weak weaker headcount classification amber elevated forbidden
+easy easier timed being undefined null none true false yes okay matter matters reason reasons logistics penetration
+residual eligibility defensible disclaimer disclaim encoding encode anonymize anonymise anonymized anonymised
+invalid safety arbitrate deviation foreground background alternate conditional uninstall issuer copyright
+oldest fourteen indicative suitability transmit verbatim unmanaged example digits rebuild rebuilt saturation
+handing flip recreate overlap telemetry unavailable gauge configurable lockout egress ingress ingestion inbound
+outbound obsolete enumeration enumerate differential intent dual compliant exportable rotation roadmap blocker
+presented alongside cookieless customisation customization usable unreachable deadlock afterwards earlier
+incomplete fewer rationalisation rationalization unwanted parallelism beforehand organisational organizational
+zoom simply protector underline tabular ellipsis currently encoded contractual warrant simulation delta heading
+contradicts helpers pricing dictionary presenting returned stopped added skipped marked handled
+problem problems question questions object objects subject issue issues answer answers ticket tickets
+area areas mail mails email emails news story stories plan plans paper papers story fact facts
+white black green grey gray brown pink red blue yellow purple violet dark
+occurrence compliance revocation price uppercase lowercase worth applicable toast prerequisite coercion
+progression frequency battery opacity said swap continue trash larger going prose pastel divergent divergence
+major trade fully tick veto handling detector removal gutter diverge vanish canon tomorrow super changelog brand
+marking helpdesk servicedesk became doing compilation elapsed especially reliably fictitious intercept wildcard
+bastion joker chevron omission federation rollup ineligible extraction inference sound square reflex probably
+ladder combination thumbnail recurring shortened reuse accumulate affect deduce widening extent confused handout
+vision revision validity bookmark caption placeholder worthwhile retrieve curated precedence emit skew sixteen
+writer halves omitted cramped stylesheet defer available unavailable dropdown checkbox radio slider tooltip
+`);
+
+/* ---------------------------------------------------------------------------
+   LE FRANÇAIS — celui d'un compte rendu, d'un e-mail, d'une procédure.
+   --------------------------------------------------------------------------- */
+const FR = liste(`
+afin ailleurs ainsi alors après assez aucun aucune aujourd auparavant auprès aussi aussitôt autant autour autre
+autrefois autrement avant avec beaucoup bien bientôt car ceci cela celle celui cependant certes cet cette ceux
+chacun chacune chaque chez comme comment contre dans dedans dehors déjà demain depuis derrière désormais dessous
+dessus devant donc dont durant elle elles encore enfin ensemble ensuite entre envers environ étant eux face fois
+guère hélas hier hors ici jadis jamais jusque lequel laquelle lesquels leur leurs loin lors lorsque lui maintenant
+mais malgré même moins néanmoins notamment nous parce parfois parmi partout pendant peu plusieurs plutôt pour
+pourquoi pourtant près presque puis puisque quand quant quel quelle quelque quelquefois quoi quoique sans selon
+seul seule seulement sinon soit sous souvent sur surtout tandis tant tard tel telle tôt toujours tous tout toute
+toutes toutefois très trop vers voici voilà vous également ensemble davantage dorénavant aussitôt volontiers
+
+abonnement abord absence accent acceptation accès accident accompagnement accord accroissement accueil achat
+acheteur acquisition acte acteur action actionnaire activation activité actualité adaptation addition adhérent
+adhésion administrateur administration adresse adulte affaire affichage affiche âge agence agenda agent
+agglomération agriculteur agriculture aide aile aire ajout ajustement alerte algorithme alimentation alinéa allée
+alliance allocation allure alternance alternative amélioration amende ami amitié amont aval ampleur analyse
+anciennement animal animateur animation année anniversaire annonce annuaire annulation anomalie antenne antivirus
+août apparition appartement appel application apport apprentissage approbation approche appui argent argument arme
+armée armoire arrêt arrêté arrivée arrondissement art article artiste ascenseur aspect assemblée assiette
+assistance assistant associé association assurance atelier atout attaque attente attention attestation attitude
+attribut attribution audit auditeur augmentation auteur authentification auto automatisation automne autonomie
+autorisation autorité autoroute avance avancement avantage avenant avenir aventure avenue avion avis avocat axe
+bagage baie bail baisse balance balise banc bande banlieue banque barre barrière base bataille bateau bâtiment
+batterie besoin bibliothèque bilan billet blessure bloc blocage bois boisson boîte bonheur bord bouche boucle
+boulevard bout bouteille bouton branche bras bruit budget bulletin bureau cabinet câble cadre café cahier caisse
+calcul calendrier camion campagne canal candidat candidature capacité capitale capteur caractère carburant carnet
+carrière carte catalogue catastrophe catégorie cause cellule centaine centre cercle certificat certification
+chaîne chaise chambre champ chance changement chanson chant chantier chapitre charge chargement charte château chef
+chemin chemise chèque cheval cheveu chien chiffre chiffrement chimie choix chose ciel cinéma circonstance circuit
+circulation citation cité citoyen clarté classe classement clavier clé clef client clientèle climat clinique clôture
+club code cœur coffre collaborateur collaboration collectivité collège collègue colonne combat comité commande
+commencement commentaire commerce commerçant commissaire commission commune communauté communication compagnie
+comparaison compétence compétition complément comportement composant composition compréhension compromis
+comptabilité comptable compte compteur concept conception concert concours concurrence concurrent condition
+conducteur conduite conférence confiance confidentialité configuration confirmation conflit conformité confort
+congé connaissance connexion conseil conseiller consentement conséquence conservation considération consigne
+consommateur consommation constat construction consultant consultation contact contenu contexte continent
+contrainte contrat contribution contrôle contrôleur convention conversation coordination copie corps correction
+correctif correspondance correspondant cotisation côté couche couleur coup coupure cour courant courriel courrier
+cours course coût coutume couverture création crédit crise critère critique croissance cuisine culture cycle dame
+date débat débit début décembre décès décision déclaration décret défaut défense définition degré délai délégation
+délégué demande démarche démarrage déménagement démission démonstration département dépannage départ dépendance
+dépense déploiement dépôt député dérogation dessin destinataire destination détail détection développement devis
+devise diagnostic dialogue dictionnaire difficulté dimension diplôme directeur direction dirigeant discours
+discussion disponibilité disposition dispositif disque distance distribution doigt domaine domicile dommage don
+donnée dos dossier douane doute droit durée eau écart échange échantillon échec échelle école économie écoute
+écran écriture édifice édition éducation effet efficacité effort égalité église élection électricité élément élève
+émetteur émission emploi employé employeur emplacement enfant engagement enjeu enquête enregistrement enseignant
+enseignement entité entrée entreprise entretien envie environnement envoi époque équilibre équipe équipement
+erreur escalier espace espèce espoir esprit essai essence établissement étage étape état été étoile étranger étude
+étudiant euro événement évolution examen exception exécution exemple exercice exigence existence expérience expert
+expertise explication exploitation exportation exposition expression extension extérieur extrait fabricant
+fabrication facteur facture faculté faiblesse faille faim famille fatigue faute fauteuil faveur femme fenêtre ferme
+fête feu feuille février fibre fichier figure fil filiale fille film fils filtre finance financement flotte flux
+foi fonction fonctionnaire fonctionnement fond fondation fonds force forêt forfait formalité format formation forme
+formulaire foule fournisseur fourniture fraction frais frère frontière fruit fuite fusion gain garantie garçon gare
+gauche gendarme génération genre gens geste gestion gestionnaire gouvernement goût grâce grade graphique grève
+groupe guerre guichet guide habitant habitude hausse haut hauteur hébergement hébergeur héritage heure histoire
+historique hiver homme honneur hôpital horaire hôte hôtel huile humeur hypothèse identifiant identité île image
+immeuble impact implantation importance impôt impression imprimante incendie incident inconvénient indemnité
+indicateur indice industrie infection information informatique infrastructure ingénieur inscription insertion
+installation instance institut institution instruction instrument intégration intelligence intention interdiction
+intérêt intérieur interface interlocuteur intermédiaire interprétation intervalle intervenant intervention
+introduction inventaire investissement invitation jambe janvier jeu jeudi jeunesse joie joueur jour journal
+journaliste journée juge jugement juillet juin juridiction justice justificatif kilomètre laboratoire lac lait
+langage langue lecteur lecture légende législation lendemain lettre levée libellé liberté librairie licence
+licenciement lien lieu ligne limite liquidation liste lit litige livraison livre local localisation locataire
+logement logiciel loi loisir longueur lot lumière lundi lycée magasin main maintenance mairie maison majorité mal
+malade maladie manche mandat manière manifestation manque marchandise marché marge mariage marque masse match
+matériel matière matin mécanisme médecin médecine média membre mémoire menace ménage mensualité mention mer
+mercredi mère messagerie mesure métier mètre métropole meuble midi migration milieu militaire millier million
+ministre ministère minute mission mobilier mobilité mode modèle modification module moitié moment monde monnaie
+montagne montant morceau mort mot moteur motif mouvement moyen moyenne municipalité mur musée musique naissance
+nation nationalité nature navigateur navire nécessité négociation neige niveau nœud noeud nom nombre norme note
+notification nouveauté novembre nuit numéro objectif obligation observation obstacle occasion octobre odeur œil
+œuvre office offre oiseau ombre onglet opérateur opération opinion option orage ordinateur ordonnance organisation
+organisme orientation origine outil ouverture ouvrage ouvrier page paiement pain paix palais panne panneau papier
+paquet paragraphe parc parcours parent parking parole part partage partenaire partenariat parti participant
+participation partie passage passager passé passeport passerelle passion patient patrimoine patron pays paysage
+peau peine peinture pensée pension pente période périmètre périphérique permis permission personnage personnel
+perspective perte pétrole peuple peur pharmacie phase phénomène photo phrase physique pièce pied piste pivot place
+plafond plage plaine plainte plaisir plan planète plante plateau plateforme plein pluie plupart poche poids point
+pointe poisson police politique pompier pont population port porte portée portefeuille portail portable porteur
+position possibilité poste pouvoir pratique précision préfecture préférence préjudice prélèvement prénom
+préparation présence présentation président presse pression prestataire prestation preuve prévention prévision
+principe printemps priorité prise prison prix procédure procès processus production produit professeur profession
+professionnel profil profit programme progrès projet promenade promesse promotion propos proposition propriétaire
+propriété protection protocole province provision publication public publicité qualité quantité quart quartier
+queue quotidien racine raison rang rapport rapprochement rattachement réaction réalisation réalité rebord récepteur
+réception recette recherche récit réclamation recommandation reconnaissance recours recrutement rédaction
+redémarrage redevance réduction référence référent référentiel réflexion réforme refus regard région registre
+règle règlement réglage regret relance relation relevé religion remarque remboursement remise remplacement
+rémunération rencontre rendement renfort renouvellement renseignement rentrée réparation repas répertoire repos
+représentant reprise république réseau réservation réserve résidence résiliation résistance résolution respect
+responsabilité ressource restaurant reste résultat retard retour retrait retraite réussite rêve revenu revue rideau
+risque robe rôle roman rond route rubrique rue rupture saison salaire salarié salle salon sanction santé sauvegarde
+savoir scène science secours secret secrétaire secteur section sécurité séjour sel semaine sens sentiment
+séparation septembre série serveur service session seuil siècle siège signal signalement signature situation
+société sœur soin soir sol soldat solde soleil solution somme sommeil sommet son sondage sort sortie souci souhait
+source sourire souris soutien souvenir spécialiste spectacle sport stade stage stagiaire standard station
+stationnement statistique statut stock stockage stratégie structure style succès succursale sujet supervision
+supplément support suppression surface surveillance syndicat synthèse système tableau tâche taille tarif taux taxe
+technicien technique technologie téléphone télévision témoin température temps tendance tension tentative terme
+terrain terre territoire tête texte thème théorie tiers timbre tiroir titre titulaire toit tolérance tombe ton
+total touche tourisme tournée tradition traduction train traitement trajet tranche transaction transfert
+transformation transmission transport travail travaux trésorerie tribunal trimestre trou troupe tutelle type unité
+univers université urgence usage usager usine utilisateur utilisation vacances valeur validation validité vendeur
+vendredi vente ventre vérification vérité verre veille vie vieillesse ville vin violence visage visite vitesse vitre
+voie voisin voiture voix vol volet volonté volume vote voyage vue zone
+
+accéder accepter accompagner accorder acheter achever acquérir activer adapter adhérer administrer admettre
+adopter adresser affecter afficher agir aider aimer ajouter ajuster alerter aller allumer améliorer amener analyser
+annoncer annuler apercevoir apparaître appartenir appeler appliquer apporter apprendre approuver appuyer archiver
+arrêter arriver assister associer assurer attacher atteindre attendre attribuer augmenter authentifier autoriser
+avancer avertir avoir baisser bâtir battre bénéficier bloquer boire bouger brancher briser brûler cacher calculer
+casser céder changer charger chercher chiffrer choisir citer classer cliquer clore clôturer coller combattre
+commander commencer communiquer comparer compléter comporter composer comprendre compter concevoir conclure
+conduire configurer confirmer connaître connecter conserver considérer consister constater constituer construire
+consulter contacter contenir continuer contribuer contrôler convaincre convenir convertir copier correspondre
+corriger couper courir coûter couvrir craindre créer croire cuire danser débloquer débrancher décider déclarer
+décrire défendre définir déléguer demander démarrer démontrer dépanner dépasser dépendre déplacer déployer déposer
+désactiver descendre désigner désinstaller dessiner détecter déterminer détruire devenir deviner devoir
+diagnostiquer diffuser diminuer dire diriger discuter disparaître disposer distinguer distribuer diviser
+documenter dominer donner dormir doubler douter durer échanger échapper échouer éclairer écouter écrire effacer
+effectuer égarer élever éliminer embaucher emmener empêcher employer emporter emprunter encourager enlever
+enregistrer enrôler entendre entraîner entrer entretenir envisager envoyer espérer essayer estimer établir
+éteindre étendre être étudier évaluer éviter évoluer évoquer exagérer examiner exclure exécuter exercer exiger
+exister expliquer exploiter exporter exposer exprimer fabriquer facturer faciliter faire falloir fermer figurer
+filtrer finir fixer fonctionner fonder former fournir franchir frapper fuir gagner garantir garder gérer glisser
+grandir guérir habiter hésiter ignorer imaginer importer imposer imprimer inclure indiquer informer initialiser
+inscrire insister installer intégrer interdire intéresser interroger intervenir introduire inventer inviter jeter
+joindre jouer juger laver lever libérer lier limiter lire livrer loger louer maintenir manger manquer marcher
+marquer menacer mener mentionner mesurer mettre migrer modifier monter montrer mourir naître négliger nettoyer
+nommer noter nourrir obéir obliger observer obtenir occuper offrir omettre opérer opposer ordonner organiser oser
+oublier ouvrir paraître paramétrer pardonner parler partager participer partir parvenir passer payer peindre
+pencher pénétrer penser percevoir perdre permettre persuader peser placer plaindre plaire planifier pleurer porter
+poser posséder pousser pratiquer précéder préciser préférer prendre préparer présenter préserver prêter prévenir
+prévoir prier procéder produire profiter programmer progresser projeter promettre proposer protéger prouver
+provoquer publier quitter raconter ralentir ramener ranger rappeler rapporter rassembler rater recevoir rechercher
+réclamer recommander recommencer reconnaître récupérer rédiger redémarrer réduire réfléchir refuser regarder régler
+regretter réinitialiser rejeter rejoindre relancer relever remarquer rembourser remercier remettre remonter
+remplacer remplir rencontrer rendre renforcer renommer renoncer renouveler rentrer renvoyer réparer répartir
+répéter répondre reporter reposer reprendre représenter réserver résilier résister résoudre respecter ressembler
+rester restaurer restreindre retenir retirer retourner retrouver réunir réussir révéler revenir rêver revoir rire
+risquer rouler saisir satisfaire sauter sauvegarder sauver sécuriser sembler sentir séparer servir signaler signer
+simplifier situer soigner sortir souffrir souhaiter soulever soumettre soutenir subir succéder suffire suggérer
+suivre superviser supporter supposer supprimer surgir surprendre surveiller suspendre synchroniser taire
+télécharger témoigner tendre tenir tenter terminer tester tirer tomber toucher tourner traduire trahir traiter
+transférer transformer transmettre travailler traverser trembler tromper trouver tuer unir utiliser vaincre valider
+valoir vendre venir vérifier verrouiller verser vider viser visiter vivre voir voler vouloir voyager
+fait faite dit dite pris prise mis mise écrit écrite ouvert ouverte offert couvert permis admis compris produit
+construit conduit détruit traduit inscrit décrit reçu reçue vu vue su pu dû lu cru bu venu venue tenu obtenu devenu
+revenu maintenu prévu voulu connu paru disparu résolu dissous inclus exclu conclu éteint atteint peint joint
+rejoint plaint craint né assis acquis requis suivi fini choisi réussi rempli eu fallu été est sont était étaient
+sera seront serait fut ont avait avaient aura auront aurait va vont allait ira font faisait peut peuvent pouvait
+pourra doit doivent devait devra veut veulent voulait voudra sait savent savait saura vient viennent venait
+viendra prend prennent prenait prendra met mettent mettait disent disait voit voient voyait verra
+
+ancien ancienne actuel annuel automatique autonome bas basse beau belle bon bonne bref brève calme capable central
+certain chaud cher chère clair commun complet complète compatible complexe confidentiel conforme connu correct
+court critique cruel dangereux définitif dernier dernière différent difficile direct disponible distant divers
+double doux douce dur économique efficace égal électrique électronique énorme entier entière épais épaisse
+essentiel étranger étrangère étroit évident exact excellent exceptionnel extérieur facile faible faux fausse
+favorable fermé fier fière final financier fixe fort fou folle fragile frais fraîche franc franche froid futur
+général gentil gentille global grave gros grosse habituel haut heureux heureuse historique humain identique
+immédiat important impossible incorrect indépendant individuel industriel inférieur initial inquiet inquiète
+intérieur interne international inutile jeune joli juridique large léger légère lent libre local logique long
+longue lourd majeur malheureux manuel mauvais méchant meilleur mensuel mineur mobile moderne moindre moyen
+national naturel naturelle nécessaire négatif net neuf neuve nombreux nombreuse normal nouveau nouvel nouvelle
+nouveaux obligatoire officiel opérationnel ordinaire original pareil pareille particulier passif pauvre permanent
+personnel petit petite physique plein politique populaire positif possible potentiel pratique précédent précis
+premier première principal privé prochain proche profond propre provisoire public publique rapide rare récent
+réel régional régulier relatif rouge sain sale sauf scolaire second secondaire secret secrète sensible sérieux
+sérieuse seul simple social solide sombre spécial spécifique stable strict sûr supérieur supplémentaire tardif
+technique temporaire total triste unique urgent utile valable varié vaste vert vide vieux vieille vieil vif vive
+virtuel visible vrai actif active disponible accessible activé désactivé partagé synchronisé chiffré connecté
+déconnecté bloqué verrouillé géré inscrit enrôlé hybride natif distant dédié mutualisé redondant prioritaire
+bleu blanc blanche noir noire jaune violet orange gris grise marron brun rose clair foncé
+zéro deux trois quatre cinq sept huit neuf onze douze treize quatorze quinze seize vingt trente quarante cinquante
+soixante cent mille milliard deuxième troisième quatrième cinquième dixième centième quotidien hebdomadaire
+mensuel trimestriel semestriel matinée après-midi soirée nuit week-end
+français française anglais anglaise allemand allemande espagnol espagnole italien italienne chinois chinoise
+japonais japonaise américain américaine britannique européen européenne africain africaine asiatique canadien
+canadienne russe belge suisse portugais polonais suédois néerlandais hollandais grec grecque turc turque arabe
+indien indienne marocain algérien tunisien
+europe afrique asie amérique océanie antarctique
+
+accueil administrateur annuaire antivirus application assistance astreinte authentification autorisation
+basculement bascule bureautique câblage certificat chiffrement clavier commutateur compte configuration connecteur
+console conteneur contrôleur correctif courriel cybersécurité déchiffrement déconnexion déploiement désinstallation
+domaine enrôlement environnement équipement exploitation filaire flotte forêt habilitation hébergement hyperviseur
+identifiant imprimante infogérance infogéreur informatique infrastructure inscription intégration interconnexion
+journalisation licence locataire logiciel maquette matériel messagerie micrologiciel migration mise navigateur
+ordinateur paramétrage paramètre parc pare-feu passerelle périphérique pilote plateforme portable poste
+prestataire production progiciel raccourci recette redémarrage registre réplication réseau restauration routeur
+ruche sans-fil sauvegarde script serveur session sous-réseau stockage stratégie supervision support surveillance
+synchronisation tablette télécharger téléchargement téléphonie tenant ticket utilisateur verrouillage veille
+virtualisation visioconférence webcam webinaire wifi chiffrer sécuriser authentifier superviser héberger
+virtualiser automatiser externaliser internaliser mutualiser
+
+le la les un une des du de au aux ce ces cet sa ses son ton tes ta mon mes ma nos notre vos votre leur qui que
+quoi dont où ils elles nous vous on se lui y en par pas plus non oui ni ne rien tout tous faut avez avons
+problème question objet sujet thème réponse demande remarque appareil mois fin éditeur durcissement jeton cible
+ordre empreinte repli socle fiche fonctionnalité visibilité prérequis façon cas clic endroit avertissement requête
+affectation fréquence duplication horloge masque trafic collecteur constructeur coercition relais personnalisation
+logistique interrupteur pourcentage rythme gouvernance piège regroupement tuile estimation étiquette variante aplat
+interruption réinstallation lancement découverte maître métadonnée exactitude exhaustivité éligibilité formule
+grandeur provisionnement dizaine usure nettoyage optionnel bulle anneau appartenance nommage profondeur
+transcription remédiation attaquant octet intégrité connectivité vigueur adéquation simulation filet diapositive
+dette rationalisation fuseau présentateur protecteur planification visiteur résumé saisie étiquette minuscule
+majuscule miniature encodage arbitrage bandeau renvoi comparatif chronologie cohérence puissance verbe outremer
+binaire chiffrage recouvrement échéance bénéfice télémétrie récupération remplissage rentabilité dénominateur
+plaque affirmation enchaînement nuance empoisonnement terminaison classification mécanique palette répartition
+recoupement ciblage détecteur viabilité désactivation grille complexité marqueur balisage sélecteur
+reproduction actualisation provenance utilitaire littérature investisseur réflexe doublon largeur arithmétique
+cogestion généralisation fourchette ennui préalable reconfiguration parallélisation recréation contrepartie
+granularité oubli reconstruction topologie encadrement interactif élévation hiérarchique coordonnées expéditeur
+verrou interlocuteur tableur douzaine curseur intégralité friction randomisation stabilité noyau persistance
+barrette chassis châssis suspension installeur anonymiseur jonction revendeur octets mégaoctet gigaoctet
+kilooctet téraoctet clé cible point aperçu arrondi aléatoire bloquant cogéré contractuel décimal décisionnel
+défendable différentiel dynamique effectif exhaustif externe fautif fiable gérable gratuit hétérogène illimité
+imminent inconnu indésirable injoignable joignable inactif inchangé interrogeable isolé journalier lisible
+légitime muet nominatif obsolète optionnel partiel périmé privilégié quasi restreint scriptable silencieux
+sortant entrant stratégique tiers tierce transitoire transparent vierge cliquable absolu approfondi applicatif
+anonyme brut clair concerné contraint centralisé différé durci encodé envisageable étendu exploitable
+documentaire administratif hexadécimal indicatif ouvré présent prêt
+suffire valoir tenir servir couvrir répondre apparaître recevoir garantir renvoyer reprendre revenir compter
+justifier apprendre exiger échouer contredire sortir apparaître survivre déployer obtenir fournir montrer
+remettre relire reconnaître résoudre choisir parler circuler rattacher croiser détailler détenir trouver découler
+travailler expirer personnaliser dater finir laisser remonter désigner anonymiser déposer remplir disparaître
+répondre lâcher écarter contraindre viser cibler basculer abandonner pointer établir naviguer annoncer revalider
+déclencher collecter détailler éparpiller redistribuer vieillir repartir aboutir regrouper restreindre recompter
+étiqueter corriger mémoriser masquer démasquer guillemet paralléliser varier bouger tomber alimenter centraliser
+maîtriser isoler soumettre planter piloter composer atterrir fusionner déchiffrer renseigner trancher confier
+dimensionner découper procurer republier empoisonner tendre fermer porter auditer engager déplier relancer
+cogérer arrondir encoder dupliquer randomiser saturer stocker croiser surcharger prioriser hériter
+pouvez peux puis puisse puissent pourrait pourraient pourrez sais sait savez voulez voudrais devez devrait
+devraient ferait feraient fera ferez feront seraient serons serez sois soient soyez dira dirait faisons faites
+venez viens connaissez connaît reconnaît reconnaissent apparaît disparaît apparaîtra paraît suffit suffisent
+permet permettent promet remet transmet sert servent lus lue lues relu relues vus mis remis soumis transmis émis
+couvre couvrent couvrant ouvre ouvrent ouvrait lisent lisez relisez écrivez écrivent décrivant produisent reçoit
+reçoivent apprend survit sortent partent repartent déduit contredit contredisent résout tenait valent vaut rend
+cesse signifie contenant nettoie négocie préconise prévenez finissez transmet ouvrez sélectionnez choisissez
+obtenez répondez tomberez venait croit vient crois atteignent prolongent perçoit lancent cessent attendait
+gouverne mentir parcourt
+occurrence conditionnel explicite explicitement directement exactement localement gratuitement volontairement
+différemment régulièrement nettement typiquement formellement silencieusement manifestement instantanément
+indépendamment actuellement mieux pire jusqu quelqu combien dix ans arrière interdit suivant suivante suivants
+ambigu confondu continu progression réunion réduit déroulant économisé classique revanche liaison fédération
+facultatif ultérieur malveillant littéral cadrage optimisation extraction idée modifiable aligné illisible drapeau
+insensible sigle significatif séparateur virgule normalisé crochet cumul fermeture incorporé diapo vocabulaire
+volumineux arbitrer intercepter raffinement additionnel brèche satisfait levier gêner simulé rafraîchissement
+licencié révocation inutilisé puce courbe cumulatif aligner vision restant obtention révision représentatif
+vignette rivet cohérent totalité incomplet dispersé générateur raisonnable générique fictif atteignable
+fonctionnel infructueux pertinent insuffisant restitution pilotage inférence compilation décodage rectification
+souscription annexé résiduel compromission restrictif joker chevron omission investiguer forcer durcir
+blanc noir vert gris rouge bleu jaune
+`);
+
+/* ---------------------------------------------------------------------------
+   LES PRÉNOMS ET NOMS QUI SONT AUSSI DES MOTS — toujours des doutes.
+
+   Ce n'est pas la liste des prénoms et des noms : c'est celle des collisions. Un prénom qui
+   n'est pas un mot (« Karim ») n'en a pas besoin, il n'est dans aucun vocabulaire. Sont ici les
+   prénoms et les noms de famille courants qu'un vocabulaire, ou l'une de ses formes, ferait
+   taire : « Marie » (marié, marier), « Claire » (clair), « Clément » (clé + -ment), « Lance »
+   (lancer), « James » (jam + -es), « Gates » (gate + -s), « Jordan » et « Chad » (des pays).
+   Un nom absent d'ici n'est pas perdu pour autant s'il suit un prénom : voir doutes().
+   --------------------------------------------------------------------------- */
+const NOMS_GARDES = liste(`
+marie marié claire clément clémence pierre olivier olive rose rosa violette marguerite capucine jade ambre perle
+ange angèle angélique victoire constance prudence patience espérance aurore marine marin céleste désiré désirée
+aimé aimée modeste honoré juste félicité germain sylvain martial fortuné sauveur pascal pascale noël noëlle
+valentin valentine bienvenu prosper dominique gaël colombe blanche reine gaston océane rémi fabrice lance josé
+gilles jean jeanne paul paule louis louise denis denise simon martin martine laurent laurence florence vincent
+bernard richard thomas lucas nicolas mathieu matthieu julien thibault grégoire hilaire firmin
+
+will bill mark grant rich jack frank gene guy art pat sue ray rob bob don dean drew earl hope faith grace joy iris
+ivy holly daisy lily ruby pearl amber crystal dawn stone hunter miles victor sterling penny sandy rusty willow
+cliff glen heath clay reed wade cole mason carter cooper tucker taylor parker porter ryder nick harry carol jay
+robin jordan chad georgia brook brooke sage destiny harmony melody trinity charity mercy verity honor liberty
+justice precious angel bliss blossom poppy violet hazel jasmine heather laurel myrtle fern flora ginger candy
+brandy cherry honey raven wren jasper ash rowan archer fletcher james charles pete peter matt max lee joyce
+
+petit petite blanc leblanc brun lebrun roux leroux lenoir berger boucher boulanger marchand charpentier meunier
+mercier fontaine chevalier moulin roche rocher renard baron breton cousin léger leger bonnet poulain gay
+carré colin lefort lebon picard normand lombard bourgeois poirier pommier vallée rivière collet duc leduc comte
+lecomte maréchal cordier tisserand pelletier couturier pasteur gaillard champion chauvin clerc cuisinier
+forestier rossignol sauvage vacher verdier vigneron bouvier granger jardinier bonhomme lamour fournier garnier
+legrand legros joly lebeau ledoux lesage lefranc hardy lallemand langlois chartier charbonnier potier tailleur
+moine lemoine ferrier marchal lacroix fleury rousseau lemaire boyer guerrier mallet bailly prévost caron dupuis
+carpentier vasseur lefèvre lefebvre faure fabre royer roy rey morel dumont dufour dumas vidal perrin colette laine pons
+
+smith baker miller cook wood woods hill hills young bell ward turner price lane fisher walker webb wells hall
+wright clark clarke ford lord marsh moss nash payne rice shaw banks bishop bond brooks burns chambers church
+gardner knight marshall mills newman noble palmer rivers sands spencer steele summers thorn waters gates butler
+carpenter chandler curry dyer fuller graves hart hayes hood horn hunt mann marks monk moore oliver pierce pope
+potter powers savage sharpe shepherd slater stewart stokes stout tanner thatcher tyler underwood warren weaver
+webster wheeler whitehead wilde winters wolfe abbott bacon bailey barber barker barnes bates beck booth bowman
+bush coleman collier freeman goodman holland kidd locke lovell meadows merchant moody paine parrish pitt poole
+prior proctor rowe skinner spicer squire steward warner watt watts browning harding manning fleming golding
+hastings jennings billings cummings brown white green gray black long west peters sanders morales frances
+`);
+
+/* Les pays, dans les deux langues, tels que le navigateur les nomme. Un seul mot : « Chine »,
+   « Allemagne », « Canada ». Les noms en plusieurs mots (« United States », « Royaume-Uni ») sont
+   faits de mots courants, et le reste des listes s'en charge. */
+const PAYS = (() => {
+  const pays = new Set();
+  let langues;
+  try {
+    langues = ['fr', 'en'].map((l) => new Intl.DisplayNames([l], { type: 'region', fallback: 'none' }));
+  } catch {
+    return pays;
+  }
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (const a of A) {
+    for (const b of A) {
+      for (const n of langues) {
+        let nom;
+        try { nom = n.of(a + b); } catch { continue; }
+        if (nom && /^[\p{L}\p{M}]{3,}$/u.test(nom)) pays.add(cle(nom));
+      }
+    }
+  }
+  return pays;
+})();
+
+/* LES FORMES D'UN MOT AUTOUR DE SA FORME DE BASE : [terminaison, ce qui la remplace]. Chacune
+   s'essaie sur le mot, puis sur le mot privé de son s ou de son x final, avec et sans son
+   préfixe ; une base de moins de trois lettres ne compte pas — « Inès » ne devient pas « in ».
+   Chaque règle peut faire taire un nom qui lui ressemble (« Peter » → « pet ») : c'est à cela
+   que sert NOMS_GARDES, et tests/anonymizer.test.ts en garde une liste. */
+const FORMES = [
+  // les pluriels
+  [/ies$/, 'y'], [/es$/, ''], [/aux$/, 'al'], [/aux$/, 'ail'],
+  // l'anglais : participes, gérondifs, comparatifs, adverbes — « mapped », « logging », « newest »
+  [/ied$/, 'y'], [/ed$/, ''], [/ed$/, 'e'], [/([^aeiou])\1(?:ed|ing|er|est)$/, '$1'], [/ing$/, ''], [/ing$/, 'e'],
+  [/ier$/, 'y'], [/iest$/, 'y'], [/er$/, ''], [/est$/, ''], [/ically$/, 'ic'], [/ily$/, 'y'], [/ly$/, ''],
+  [/ness$/, ''], [/able$/, ''], [/able$/, 'e'], [/less$/, ''], [/ful$/, ''],
+  // « location » s'écrit ici « locate » : tests/anonymizer.test.ts refuse ce mot dans le code de l'outil
+  [/ation$/, 'ate'],
+  // le français : participes, féminins, adverbes — « synchronisées », « générale », « première »
+  [/ees?$/, 'er'], [/es$/, 'er'], [/e$/, 'er'], [/e$/, ''], [/eres?$/, 'er'], [/ment$/, ''], [/ement$/, 'er'],
+  [/trices?$/, 'teur'], [/euses?$/, 'eur'], [/euses?$/, 'eux'], [/ives?$/, 'if'], [/elles?$/, 'el'],
+  [/ennes?$/, 'en'], [/onnes?$/, 'on'], [/ettes?$/, 'et'], [/i(?:e|s|es)?$/, 'ir'], [/u(?:e|s|es)?$/, 're'],
+  [/ement$/, ''],
+  // le français : ce que les verbes deviennent conjugués — « contient », « vérifiez », « laissait »
+  [/ent$/, 'er'], [/ent$/, 're'], [/iennent$/, 'enir'], [/ient$/, 'enir'], [/issent$/, 'ir'], [/it$/, 'ir'],
+  [/ez$/, 'er'], [/ons$/, 'er'], [/(?:ait|aient|ais)$/, 'er'], [/(?:era|erait|eront|eraient)$/, 'er'],
+  [/(?:ira|irait|iront)$/, 'ir'], [/ant$/, 'er'], [/issant$/, 'ir'],
+];
+/* Un préfixe devant au moins quatre lettres : « uninstall », « rebuild », « désinstaller ». */
+const PREFIXE = /^(?:un|re|pre|de|des|dis|non|sub|sous|sur|co|auto|multi|inter|over|under|mis|out)(?=[a-z]{4,})/;
+
+/** Les langues d'un mot (déjà passé par cle()) : { fr, en }, ou null s'il n'est d'aucune. */
+function langues(w) {
+  const bases = new Set([w]);
+  const racines = new Set([w, w.replace(PREFIXE, '')]);
+  for (const b of new Set([...racines].flatMap((r) => [r, r.replace(/[sx]$/, '')]))) {
+    if (b.length >= 3) bases.add(b);
+    for (const [rx, rep] of FORMES) {
+      if (!rx.test(b)) continue;
+      const c = b.replace(rx, rep);
+      if (c.length >= 3) bases.add(c);
+    }
+  }
+  let fr = false;
+  let en = false;
+  for (const b of bases) {
+    if (FR.has(b)) fr = true;
+    if (EN.has(b)) en = true;
+  }
+  return fr || en ? { fr, en } : null;
+}
+
+/**
+ * Un mot du vocabulaire courant ? 'fr' (français seulement), 'en' (anglais seulement), 'fr+en',
+ * 'pays' — ou null : un mot inconnu, ou un prénom ou un nom de famille qui reste un doute.
+ * La casse et les accents ne comptent pas : « Problème », « PROBLEME » et « probleme » se valent.
+ */
+function motCourant(mot) {
+  const w = cle(mot);
+  if (NOMS_GARDES.has(w)) return null;
+  if (PAYS.has(w)) return 'pays';
+  const l = langues(w);
+  if (!l) return null;
+  return l.fr && l.en ? 'fr+en' : l.fr ? 'fr' : 'en';
+}
+return { motCourant };
+})();
+
 /* ===== anonymizer-engine.js ===== */
 const __moteur = (() => {
-
+const { motCourant } = __mots;
 // Copyright (c) 2026 LB IT Cloud SAS. All rights reserved.
 // Proprietary source of the LB IT Cloud website. See LICENSE.
 
@@ -1798,15 +2605,26 @@ const __moteur = (() => {
    Les caractères U+E000 et U+E001 de masquerVtt étaient INVISIBLES dans le cahier des
    charges, et une copie à l'œil les aurait perdus : sans eux, la restauration remplace
    chaque nombre du texte par une ligne de minutage. Ils sont écrits ici en \u, exprès.
+
+   Son seul import, anonymizer-words.js, est un module de données aussi pur que lui : le
+   vocabulaire courant qui dit aux doutes qu'un mot est un mot (1.0.5).
    --------------------------------------------------------------------------- */
+
+
 
 /* 1.0.1 (09/10/2026) : la même mécanique, dans le modèle « Signalétique » et les palettes du site —
    une version de plus parce que le fichier hors ligne, qui embarque les styles, a changé d'empreinte.
    1.0.2 (11/10/2026) : la même mécanique encore, pour la même raison — le design d'origine remis
    par Clément, puis sans l'étiquette à code-barres ni le tirage des couleurs au hasard.
    1.0.3 (12/10/2026) : la même mécanique toujours — le bleu outremer seul et l'orange vif de
-   Le Corbusier à la place des palettes WGSN, et quatre usages de police au lieu de neuf. */
-const VERSION = '1.0.3';
+   Le Corbusier à la place des palettes WGSN, et quatre usages de police au lieu de neuf.
+   1.0.4 (18/10/2026) : le moteur change enfin — un mot de passe écrit en phrase (« Le mot de passe
+   est … », « password for svc-backup: … ») est masqué, et les mots qui ouvrent une phrase d'e-mail
+   (« Depuis », « Répondez ») ne sont plus des doutes.
+   1.0.5 (23/10/2026) : un mot courant n'est plus un doute pour sa seule majuscule (« Computer »,
+   « Internet », « Problème », « Chine ») — anonymizer-words.js —, et la liste dit ce qu'il faut
+   laisser tel quel (« laisser: … »), que ce soit un doute ou une valeur qu'un motif masquait. */
+const VERSION = '1.0.5';
 
 const DOMAINES_PUBLICS = [
   'microsoft.com', 'windows.net', 'office.com', 'office365.com',
@@ -1853,9 +2671,34 @@ const NAMESPACES = new Set(['system', 'microsoft', 'mscorlib', 'newtonsoft']);
    secrets, mais « bypass= » ou « OAuth= » n'en sont pas — les mots courts ne prennent rien devant eux. */
 const SECRETS_LONGS = String.raw`password|passwd|pwd|passphrase|secret|api_?key|access_?key|secret_?key|account_?key|private_?key|token|sas_?token`;
 const SECRETS_COURTS = String.raw`pass|auth|authorization|mdp|mot\s+de\s+passe`;
+/* Une valeur s'arrête à l'espace ; elle ne finit pas sur un point, deux-points ou une parenthèse
+   fermante, qui terminent la phrase autour d'elle : « Mot de passe : X. » garde son point. */
+const VALEUR = String.raw`[^\s"'<>;,&«»“”]`;
+const VALEUR_FIN = String.raw`[^\s"'<>;,&«»“”.:)]`;
+
+/* LES MOTS DE PASSE ÉCRITS EN PHRASE (1.0.4, 18/10/2026). Un e-mail n'écrit pas « password= » :
+   il écrit « Le mot de passe est … », « Mot de passe du compte de service : … », « The password
+   for svc-backup is … ». Le nom, jusqu'à six mots qui le précisent, puis « : » ou un verbe d'état
+   — et la valeur n'est prise que si elle a l'air d'un mot de passe : un chiffre, ou un symbole
+   qui n'est pas la ponctuation de la phrase. Sans cette condition, « le mot de passe est expiré »
+   ou « Mot de passe oublié : cliquez ici » perdraient un mot. Le prix : un mot de passe fait de
+   lettres seules, écrit en phrase, passe — la forme « Mot de passe : … » le prend toujours. Une
+   date n'est pas un mot de passe : « Password last set: 12/10/2026 » reste lisible. */
+const NOMS_PHRASE = String.raw`mot\s+de\s+passe|mdp|pass(?:word|wd|phrase)|pwd|secret`;
+const PRECISION = String.raw`[^\S\r\n]+\(?[\p{L}\p{N}_@$\\-]+(?:['’.\/][\p{L}\p{N}_@$\\-]+)*\)?`;
+const VERBE_ETAT = String.raw`est|sera|serait|était|reste|devient|c['’]est|is|was|will\s+be|would\s+be|remains|stays`
+  + String.raw`|(?:a\s+été\s+|has\s+been\s+)?(?:changé|modifié|réinitialisé|remplacé|défini|fixé|mis|set|changed|reset|updated)\s+(?:en|à|par|sur|to)`;
+const MOT_DE_PASSE_EN_PHRASE =
+  String.raw`(?<=[\s:=«“"'])(?![$(@{%])(?!\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,4}(?![\p{L}\p{N}]))`
+  + String.raw`(?=${VALEUR}*?(?:\p{N}|[#$%*+=@^_~|\\\/]|[!?]${VALEUR}))`
+  + String.raw`(?<=\b(?:${NOMS_PHRASE})(?:${PRECISION}){0,6}`
+  + String.raw`(?:[^\S\r\n]*[:=]\s*|[^\S\r\n]*,?[^\S\r\n]+(?:${VERBE_ETAT})(?:[^\S\r\n]+(?:désormais|maintenant|toujours|now|still))?[^\S\r\n]*:?[^\S\r\n]*)`
+  + String.raw`[«“"']?[^\S\r\n]*)${VALEUR}{3,}${VALEUR_FIN}`;
 const SECRET = [
   // une valeur après un nom sensible : password=…, "client_secret": "…", DbPwd=…;
-  String.raw`(?<=(?:\b[\w-]*?(?:${SECRETS_LONGS})|\b(?:${SECRETS_COURTS}))["']?\s*[:=]\s*["']?)(?![$(@{%])(?!(?:bearer|basic|negotiate|ntlm|digest)\b)[^\s"'<>;,&]{4,}`,
+  String.raw`(?<=(?:\b[\w-]*?(?:${SECRETS_LONGS})|\b(?:${SECRETS_COURTS}))["']?\s*[:=]\s*["']?)(?![$(@{%])(?!(?:bearer|basic|negotiate|ntlm|digest)\b)[^\s"'<>;,&]{3,}${VALEUR_FIN}`,
+  // le même, écrit en phrase : « Le mot de passe est … », « password for svc-backup: … »
+  MOT_DE_PASSE_EN_PHRASE,
   // PowerShell : ConvertTo-SecureString "…" -AsPlainText, -Password "…", $password = "…"
   String.raw`(?<=ConvertTo-SecureString\s+(?:-String\s+)?["'])[^"'\r\n]+(?=["'])`,
   String.raw`(?<=-(?:Password|Secret|ClientSecret|Token|ApiKey|AccessKey|Pwd)\s+["'])[^"'\r\n]+(?=["'])`,
@@ -1960,18 +2803,32 @@ function motifTerme(terme) {
     .join('\\s+');
 }
 
+/* CE QUI SE LAISSE TEL QUEL (1.0.5). Julien, 23/10/2026 : ce qu'on « laisse » dans la bulle doit
+   rester laissé au prochain atelier, et ce qu'on « démasque » aussi. La liste le dit d'une ligne :
+   « laisser: Computer ; Radius ; 10.0.0.1 » (« keep: » sur la page anglaise, les deux se lisent).
+   Ces termes ne sont plus des doutes, et aucun motif automatique ne les remplace — mais ce que le
+   dictionnaire nomme dedans part toujours. Une version antérieure de l'outil ignore la ligne, avec
+   un avertissement : elle n'a pas de « = ». */
+const LIGNE_LAISSER = /^(?:laisser|keep)\s*:\s*(.*)$/i;
+
 /** Lit le texte du dictionnaire. */
 function lireDico(contenu) {
   const termes = new Map(); // clé normalisée -> jeton
   const canon = new Map(); // jeton -> valeur remise par la restauration (1re variante de la 1re ligne)
   const variantes = [];
   const regexPerso = [];
+  const laisses = [];
   const avertissements = [];
   // La même chose, structurée, pour que l'interface la dise dans la langue de la page.
   const avertissementsDetail = [];
   contenu.split(/\r?\n/).forEach((ligne, i) => {
     const lg = ligne.trim();
     if (lg === '' || lg.startsWith('#')) return;
+    const ml = LIGNE_LAISSER.exec(lg);
+    if (ml) {
+      for (const v of ml[1].split(';')) if (v.trim()) laisses.push(v.trim().normalize('NFC'));
+      return;
+    }
     const eq = lg.indexOf('=');
     if (eq < 0) {
       avertissements.push(`ligne ${i + 1} ignorée (pas de « = ») : ${lg}`);
@@ -1997,7 +2854,7 @@ function lireDico(contenu) {
         if (k === 0 && !canon.has(jeton)) canon.set(jeton, t);
       });
   });
-  return { termes, canon, variantes, regexPerso, avertissements, avertissementsDetail };
+  return { termes, canon, variantes, regexPerso, laisses, avertissements, avertissementsDetail };
 }
 
 function hoteDe(valeur) {
@@ -2062,17 +2919,20 @@ const SIGLES = new Set((
   'NB PS OK KO FYI RAS RDV TTC HT CA PDG DG DRH DAF SAS SARL SA EURL SIRET SIREN TVA IBAN BIC RIB NIR URSSAF'
 ).split(/\s+/).map((s) => s.toUpperCase()));
 
-/** Les mots tout en majuscules d'un texte, hors sigles techniques et hors mots vus en minuscules. */
+/** Les mots tout en majuscules d'un texte, hors sigles techniques, mots vus en minuscules et mots
+    courants (1.0.5 : « ERROR », « FAILED » ou « COMPUTER » ne nomment personne — « PETIT », si). */
 function motsEnMajuscules(texte) {
   const t = texte.replace(/\[[A-Z0-9_]+\]/g, ' ');
   const rx = /(?<![\p{L}\p{M}\p{N}_\-.\\\/$@])[\p{L}][\p{L}\p{M}]{2,}(?![\p{L}\p{M}\p{N}_]|[-.][\p{L}\p{N}])/gu;
   const mots = t.match(rx) ?? [];
   const bas = new Set(mots.filter((w) => w === w.toLowerCase()).map((w) => norm(w)));
   const vus = new Set();
+  const courants = new Set();
   for (const w of mots) {
-    if (w !== w.toUpperCase() || w === w.toLowerCase()) continue;
+    if (w !== w.toUpperCase() || w === w.toLowerCase() || vus.has(w) || courants.has(w)) continue;
     if (SIGLES.has(w) || bas.has(norm(w))) continue;
-    vus.add(w);
+    if (motCourant(w)) courants.add(w);
+    else vus.add(w);
   }
   return [...vus];
 }
@@ -2216,6 +3076,8 @@ function creerAnonymiseur(dicoTexte, options = {}) {
   // Les jetons que le dictionnaire écrit lui-même : la numérotation automatique part après eux,
   // sinon un [EMAIL_1] écrit à la main et un [EMAIL_1] attribué par le moteur se mélangeraient.
   const jetonsDuDico = [...new Set(dico.termes.values())];
+  // Ce que la liste dit de laisser tel quel : aucun motif ne le remplace, le dictionnaire si.
+  const laisses = new Set(dico.laisses.map(norm));
 
   function executer(texte, correspondance = {}, { avecSuspects = true } = {}) {
     texte = texte.normalize('NFC');
@@ -2258,8 +3120,28 @@ function creerAnonymiseur(dicoTexte, options = {}) {
     let out = '';
     let pos = 0;
     const pousser = (debut, fin, rep, type) => {
-      remplacements.push({ debut, fin, remplace: rep, type, sd: out.length, sf: out.length + rep.length });
+      remplacements.push({ debut, fin, remplace: rep, type, sd: out.length, sf: out.length + rep.length, origine: texte.slice(debut, fin) });
       out += rep;
+    };
+
+    /* UNE VALEUR GARDÉE N'EST PAS UNE ZONE FRANCHE : une URL publique, ou ce que la liste dit de
+       laisser. Le moteur de référence laissait une URL publique entière, et le dictionnaire n'y
+       entrait plus : « https://github.com/contoso/… » gardait le nom du client que le dictionnaire
+       venait de remplacer partout ailleurs. La valeur reste ; ce que le dictionnaire et les motifs
+       personnels trouvent dedans part — sauf ce qui est laissé, lui aussi. */
+    const garderTel = (valeur, debut) => {
+      if (!rxInterne) { out += valeur; return; }
+      let p = 0;
+      for (const s of valeur.matchAll(rxInterne)) {
+        if (s[0] === '') continue;
+        const g = nomsInternes.find((n) => s.groups[n] !== undefined);
+        if (g !== 'dico' && laisses.has(norm(s[0]))) continue;
+        out += valeur.slice(p, s.index);
+        const rep = g === 'dico' ? jetonDico(s[0]) : jetonAuto(prefixes.get(g), s[0]);
+        pousser(debut + s.index, debut + s.index + s[0].length, rep, 'jeton');
+        p = s.index + s[0].length;
+      }
+      out += valeur.slice(p);
     };
 
     for (const m of rx ? texte.matchAll(rx) : []) {
@@ -2271,6 +3153,10 @@ function creerAnonymiseur(dicoTexte, options = {}) {
       pos = fin;
       if (groupe === 'dico') {
         pousser(debut, fin, jetonDico(m[0]), 'jeton');
+        continue;
+      }
+      if (laisses.has(norm(m[0]))) {
+        garderTel(m[0], debut);
         continue;
       }
       if (groupe === 'num') {
@@ -2285,26 +3171,8 @@ function creerAnonymiseur(dicoTexte, options = {}) {
         continue;
       }
       const pfx = prefixes.get(groupe);
-      const laisser = (pfx === 'URL' || pfx === 'DOMAINE') && estPublic(m[0]);
-      if (!laisser) {
-        pousser(debut, fin, jetonAuto(pfx, m[0]), 'jeton');
-        continue;
-      }
-      /* UNE URL PUBLIQUE N'EST PAS UNE ZONE FRANCHE. Le moteur de référence la laissait
-         entière, et le dictionnaire n'y entrait plus : « https://github.com/contoso/… »
-         gardait le nom du client que le dictionnaire venait de remplacer partout ailleurs.
-         L'hôte reste ; ce que le dictionnaire et les motifs personnels trouvent dedans part. */
-      if (!rxInterne) { out += m[0]; continue; }
-      let p = 0;
-      for (const s of m[0].matchAll(rxInterne)) {
-        if (s[0] === '') continue;
-        out += m[0].slice(p, s.index);
-        const g = nomsInternes.find((n) => s.groups[n] !== undefined);
-        const rep = g === 'dico' ? jetonDico(s[0]) : jetonAuto(prefixes.get(g), s[0]);
-        pousser(debut + s.index, debut + s.index + s[0].length, rep, 'jeton');
-        p = s.index + s[0].length;
-      }
-      out += m[0].slice(p);
+      if ((pfx === 'URL' || pfx === 'DOMAINE') && estPublic(m[0])) garderTel(m[0], debut);
+      else pousser(debut, fin, jetonAuto(pfx, m[0]), 'jeton');
     }
     out += texte.slice(pos);
 
@@ -2312,8 +3180,9 @@ function creerAnonymiseur(dicoTexte, options = {}) {
       texte: out,
       compte, // Map jeton -> nombre
       // Pour .docx/.pptx/.xlsx : positions [debut, fin[ dans le texte d'entrée normalisé en NFC, triées,
-      // sans chevauchement ; [sd, sf[ est la même chose dans le texte de sortie.
-      remplacements, // [{ debut, fin, remplace, type: 'jeton' | 'nombre', sd, sf }]
+      // sans chevauchement ; [sd, sf[ est la même chose dans le texte de sortie ; `origine`, ce qui
+      // était là (l'interface le montre quand on clique un jeton pour le démasquer).
+      remplacements, // [{ debut, fin, remplace, type: 'jeton' | 'nombre', sd, sf, origine }]
       ambigus, // [{ debut, fin, sd, sf, texte }]
       correspondance: corr, // à proposer en téléchargement (JSON), jamais stockée côté serveur
       suspects: avecSuspects ? suspects(out) : [],
@@ -2490,7 +3359,17 @@ const MOTS_COURANTS = new Set((
   // les mentions d'un document — et « Auteur », le nom que l'outil donne lui-même aux auteurs
   'Contact Contacts Responsable Responsables Ajouté Ajoutée Modifié Supprimé Préparé Rédigé Validé Relu Confidentiel Confidentielle Interne Brouillon ' +
   'Source Sources Postes Utilisateurs Auteur Auteurs Total Page Pages Tableau Figure Légende Sommaire Introduction Commentaire Commentaires Réponse ' +
-  'Author Authors Prepared Added Modified Deleted Confidential Internal Draft Table Contents Learn More Comment Comments Reply Version'
+  'Author Authors Prepared Added Modified Deleted Confidential Internal Draft Table Contents Learn More Comment Comments Reply Version ' +
+  /* ce qui ouvre une phrase d'e-mail (18/10/2026 : « Depuis ce matin… », « Répondez-moi sur… »).
+     Pas de règle sur la terminaison : « -ez » ferait taire Lopez ou Martinez. Ni Petit, ni Can,
+     ni Will, ni Per, ni Best, ni Hope : ce sont aussi des noms. */
+  'Depuis Pendant Malgré Concernant Afin Lors Dès Hier Demain Aujourd Maintenant Bientôt Ici Actuellement Désormais ' +
+  'Normalement Heureusement Malheureusement Également Notamment Pourtant Cependant Toutefois Néanmoins Sauf Bref Surtout ' +
+  'Vraiment Évidemment Justement Simplement Seulement Finalement Désolé Désolée Pouvez Pourriez Pourrais Pourrait Peux ' +
+  'Avez Êtes Sommes Suis Savez Sais Tenez Tiens Répondez Réponds Confirmez Indiquez Précisez Transmettez Rappelez Vérifiez ' +
+  'Utilisez Connectez Ouvrez Lancez Redémarrez Changez Saisissez Entrez Tapez Copiez Collez Supprimez Ajoutez Installez Essayez Patientez ' +
+  'Since During Hey Dear Regards Cheers Kind Could Would Should Let Respond Unfortunately Currently However Meanwhile Tonight ' +
+  'From With Without For About Regarding Following Attached Did Does Have Has Are Were Was Use Open Restart Reset Change Enter Type Copy Paste Try Wait Keep Make Sent'
 ).split(/\s+/));
 
 /* Produits, éditeurs et termes qu'un texte d'informatique écrit avec une capitale sans qu'ils
@@ -2512,6 +3391,13 @@ const MOTS_CONNUS = new Set((
 
 const EXCLUS_IDENTIFIANT = /^(?:KB\d+|CVE-\d+-\d+|MS\d{2}-\d+|RFC\d+|ISO\d+|SHA-?\d+|MD5|UTF-?(?:8|16|32)|x64|x86|ARM64|AMD64|Win(?:32|64)(?:_\w+)?|Windows(?:7|8|10|11|XP)|W1[01]|IPv[46]|TLS1\d*|HTTP\d|M365|O365|Office365|Microsoft365|Base64|U?Int\d+|Float\d+|H26[45]|MP[34]|Server20\d\d|SQL20\d\d|v\d.*|0x[0-9a-f]+|CIM_\w+|MSFT_\w+|Win32_\w+|ES20\d\d|ECMAScript\d*)$/i;
 const EXCLUS_COMPTE = /^(?:HK[A-Z_]+|NT|AUTHORITY|BUILTIN|SERVICE|APPPOOL|WINDOWS|SYSTEM32|PROGRAM|SOFTWARE|SYSTEM|HARDWARE|SAM|SECURITY|CONTROLSET\d*|CURRENTCONTROLSET|POLICIES|MICROSOFT|USERS|DEFAULT)$/;
+
+/** Un mot au milieu d'une phrase : ni en tête de ligne, ni après un point, deux-points ou une puce. */
+function auMilieu(texte, i) {
+  let k = i - 1;
+  while (k >= 0 && /[ \t ]/.test(texte[k])) k--;
+  return k >= 0 && !/[\n\r.!?:…•·*#>|–—)-]/.test(texte[k]);
+}
 
 /**
  * Les doutes du texte de sortie : [{ debut, fin, texte, type }], triés, sans chevauchement.
@@ -2567,13 +3453,54 @@ function doutes(texte, { majuscules = 'signaler', ignorer = [], exclure = [], am
       ajouter(m.index, m.index + m[0].length, type);
     }
   };
-  if (majuscules === 'signaler') chercherMots(motsEnMajuscules(texte), 'majuscules');
-  chercherMots(
-    suspects(texte, 1000)
-      .map((s) => s.mot)
-      .filter((w) => !MOTS_COURANTS.has(w) && !MOTS_CONNUS.has(w) && !(code && /^\p{Lu}\p{Ll}+\p{Lu}/u.test(w))),
-    'nom',
-  );
+  /* UNE ADRESSE EN CLAIR N'EST PAS UN MOT EN MINUSCULES (1.0.5). Un mot vu en minuscules ailleurs
+     n'est pas un doute — mais « karim.benali@contoso.com », qu'on peut désormais démasquer, faisait
+     taire « Karim Benali » partout. Les adresses, les URL et les noms à points ne témoignent plus. */
+  const sansAdresses = texte.replace(/[\p{L}\p{N}_.+-]+@[\p{L}\p{N}_.-]+|https?:\/\/[^\s<>"')\]]+|[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)+/gu, ' ');
+  if (majuscules === 'signaler') chercherMots(motsEnMajuscules(sansAdresses), 'majuscules');
+
+  /* LES MOTS COURANTS NE SONT PLUS DES NOMS (1.0.5). Julien, 23/10/2026 : « Computer », « Internet »,
+     « Radius », « Chine » étaient en orange pour leur seule majuscule. Un mot du vocabulaire
+     (anonymizer-words.js) n'est plus un doute — sauf là où il fait partie d'un nom :
+       - juste après un nom en doute, il en est la suite : « Karim Lumière », où Lumière est un nom
+         de famille ;
+       - au milieu d'une phrase, collé à un nom en doute, il en est une partie : « le Groupe Fabrikam » ;
+       - au milieu d'une phrase, deux mots courants qui se suivent dont l'un n'est que français ont
+         la forme d'une raison sociale : « la Société Générale ». Les suites anglaises (« Connect
+         Sync », « Shared Mailboxes ») sont la façon dont un texte d'informatique écrit les noms de
+         fonctions, et restent muettes. */
+  const nomsEnDoute = [];
+  const courants = [];
+  for (const { mot } of suspects(sansAdresses, 1000)) {
+    if (MOTS_COURANTS.has(mot) || MOTS_CONNUS.has(mot) || (code && /^\p{Lu}\p{Ll}+\p{Lu}/u.test(mot))) continue;
+    (motCourant(mot) ? courants : nomsEnDoute).push(mot);
+  }
+  chercherMots(nomsEnDoute, 'nom');
+  if (courants.length) {
+    const alt = [...new Set(courants)].sort((a, b) => b.length - a.length).map(echapper).join('|');
+    const elements = [
+      ...out.filter((d) => d.type === 'nom' || d.type === 'majuscules').map((d) => ({ debut: d.debut, fin: d.fin, nom: true })),
+      ...[...texte.matchAll(new RegExp(`${avant}(?:${alt})${apres}`, 'gu'))]
+        .map((m) => ({ debut: m.index, fin: m.index + m[0].length, mot: m[0], nom: false }))
+        .filter((e) => libre(e.debut, e.fin)),
+    ].sort((a, b) => a.debut - b.debut);
+    const garder = [];
+    for (let i = 0; i < elements.length; ) {
+      let j = i;
+      while (j + 1 < elements.length && elements[j + 1].debut === elements[j].fin + 1 && /[  ]/.test(texte[elements[j].fin])) j++;
+      const suite = elements.slice(i, j + 1);
+      i = j + 1;
+      if (suite.length < 2) continue;
+      const milieu = auMilieu(texte, suite[0].debut);
+      const avecNom = suite.some((e) => e.nom);
+      suite.forEach((e, k) => {
+        if (e.nom) return;
+        if ((k > 0 && suite[k - 1].nom) || (milieu && avecNom)) garder.push(e);
+      });
+      if (milieu && !avecNom && suite.some((e) => motCourant(e.mot) === 'fr')) garder.push(...suite);
+    }
+    for (const e of garder) ajouter(e.debut, e.fin, 'nom');
+  }
 
   out.sort((a, b) => a.debut - b.debut);
 
@@ -3123,7 +4050,7 @@ function reecrireXml(xml, analyse, traiter) {
     if (!res.texte.trim()) continue;
     apercu.push({
       texte: res.texte,
-      spans: res.remplacements.map((r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace })),
+      spans: res.remplacements.map((r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace, origine: r.origine })),
       ambigus: res.ambigus ?? [],
     });
   }
@@ -3141,7 +4068,7 @@ function reecrireXml(xml, analyse, traiter) {
     if (!res || res.texte === a.texte) continue;
     editions.push({ debut: a.debut, fin: a.fin, brut: encoderAttribut(res.texte) });
     if (res.texte.trim() && a.role !== 'auteur' && a.role !== 'initiales') {
-      apercu.push({ texte: res.texte, spans: res.remplacements.map((r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace })), ambigus: res.ambigus ?? [] });
+      apercu.push({ texte: res.texte, spans: res.remplacements.map((r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace, origine: r.origine })), ambigus: res.ambigus ?? [] });
     }
   }
   if (!editions.length) return { xml, modifie: false, apercu };
@@ -3404,7 +4331,7 @@ async function traiterOffice(octets, { preparer, options = {}, libelles = {}, pr
         const r = anonymiser(t);
         if (r.texte === t) return tout;
         modifie = true;
-        apercu.push({ texte: r.texte, spans: r.remplacements.map((s) => ({ sd: s.sd, sf: s.sf, type: s.type, jeton: s.remplace })), ambigus: r.ambigus ?? [] });
+        apercu.push({ texte: r.texte, spans: r.remplacements.map((s) => ({ sd: s.sd, sf: s.sf, type: s.type, jeton: s.remplace, origine: s.origine })), ambigus: r.ambigus ?? [] });
         return '>' + encoderTexte(r.texte) + '<';
       });
       sortie = { xml, modifie, apercu };
@@ -3518,7 +4445,7 @@ return { crc32, lireZip, decompresser, entreeModifiee, ecrireZip, analyserXml, r
 
 /* ===== anonymizer-process.js ===== */
 const __traitement = (() => {
-const { anonymiser, anonymiserVtt, creerAnonymiseur, doutes, motsEnMajuscules } = __moteur;
+const { anonymiser, anonymiserVtt, creerAnonymiseur, doutes, lireDico, motsEnMajuscules } = __moteur;
 const { traiterOffice } = __office;
 // Copyright (c) 2026 LB IT Cloud SAS. All rights reserved.
 // Proprietary source of the LB IT Cloud website. See LICENSE.
@@ -3536,8 +4463,12 @@ const { traiterOffice } = __office;
 
 
 
-/** Ce qu'il faut à l'interface pour montrer un remplacement : où, quoi, et de quel genre. */
-const versSpan = (r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace });
+/** Ce qu'il faut à l'interface pour montrer un remplacement : où, quoi, de quel genre, et ce qui était là. */
+const versSpan = (r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace, origine: r.origine });
+
+/* Les doutes ne retiennent ni ce que l'utilisateur vient de laisser dans la page, ni ce que la liste
+   dit de laisser (« laisser: … », 1.0.5) : une liste rechargée à l'atelier suivant les tait aussi. */
+const laisses = (d) => [...(d.ignorer ?? []), ...lireDico(d.dico).laisses];
 
 function traiterTexte(d) {
   const { texte, vtt, code } = d.source;
@@ -3553,7 +4484,7 @@ function traiterTexte(d) {
       office: false,
       texte: res.texte,
       spans: res.remplacements.map(versSpan),
-      doutes: doutes(res.texte, { majuscules: d.options.majuscules, ignorer: d.ignorer, ambigus: res.ambigus, code }),
+      doutes: doutes(res.texte, { majuscules: d.options.majuscules, ignorer: laisses(d), ambigus: res.ambigus, code }),
       correspondance: res.correspondance,
       compte: [...res.compte],
       arrondis,
@@ -3618,7 +4549,7 @@ async function traiterFichierOffice(d, progression) {
       texte,
       spans,
       titres: exclure,
-      doutes: doutes(texte, { majuscules: d.options.majuscules, ignorer: d.ignorer, exclure, ambigus }),
+      doutes: doutes(texte, { majuscules: d.options.majuscules, ignorer: laisses(d), exclure, ambigus }),
       rapport: r.rapport,
       correspondance: corr,
       compte: [...compte],
@@ -3712,7 +4643,7 @@ const D = {
   legRep:      ["remplacé", "replaced"],
   legNum:      ["arrondi", "rounded"],
   legDoubt:    ["à vérifier", "to check"],
-  legHint:     ["Cliquez un mot orange pour décider, ou sélectionnez n'importe quel texte pour le masquer.", "Click an orange word to decide, or select any text to hide it."],
+  legHint:     ["Cliquez un mot orange pour décider, un mot masqué pour le démasquer, ou sélectionnez n'importe quel texte pour le masquer.", "Click an orange word to decide, a hidden word to unhide it, or select any text to hide it."],
   copy:        ["Copier", "Copy"],
   downloadMap: ["Correspondance", "Mapping"],
   cancel:      ["Annuler", "Cancel"],
@@ -3721,7 +4652,9 @@ const D = {
   kindL:       ["Masquer comme", "Hide as"],
   bubbleAnon:  ["Masquer partout", "Hide everywhere"],
   bubbleIgnore: ["Laisser", "Leave it"],
+  bubbleUnmask: ["Démasquer partout", "Unhide everywhere"],
   bubbleClose: ["Fermer", "Close"],
+  reviewBack:  ["Revenir au texte", "Back to the text"],
 
   namesT:      ["Noms masqués", "Hidden names"],
   namesLead:   ["Ce que vous avez choisi de masquer. La liste se remplit avec vos clics ; vous pouvez aussi ajouter un nom ici, ou en retirer un.", "What you chose to hide. The list fills up as you click; you can also add a name here, or remove one."],
@@ -3731,10 +4664,12 @@ const D = {
   dicoLoad:    ["Charger une liste", "Load a list"],
   dicoSave:    ["Enregistrer la liste", "Save the list"],
   dicoExample: ["Voir un exemple", "See an example"],
+  keptT:       ["Laissés tels quels", "Left as they are"],
+  keptLead:    ["Ce que vous avez choisi de laisser : ces termes ne sont plus signalés, ni masqués. Ils sont enregistrés avec la liste.", "What you chose to leave: these terms are no longer flagged, nor hidden. They are saved with the list."],
   rawT:        ["Écrire la liste à la main", "Write the list by hand"],
   dicoPh:      ["[CLIENT] = nom du client ; autre graphie\n[PERSONNE_1] = Prénom Nom ; Prénom", "[CLIENT] = client name ; other spelling\n[PERSON_1] = First Last ; First"],
-  syntaxBody:  ["Une règle par ligne : <code>[JETON] = variante ; autre variante</code>. La comparaison ignore la casse, les accents et les retours à la ligne, et ne prend que des mots entiers. La première variante est celle que la restauration remet. Une expression régulière : <code>regex: PRÉFIXE = motif</code>. Une ligne qui commence par <code>#</code> est un commentaire.",
-                "One rule per line: <code>[TOKEN] = variant ; other variant</code>. Matching ignores case, accents and line breaks, and only takes whole words. The first variant is what restoring puts back. A regular expression: <code>regex: PREFIX = pattern</code>. A line starting with <code>#</code> is a comment."],
+  syntaxBody:  ["Une règle par ligne : <code>[JETON] = variante ; autre variante</code>. La comparaison ignore la casse, les accents et les retours à la ligne, et ne prend que des mots entiers. La première variante est celle que la restauration remet. Une expression régulière : <code>regex: PRÉFIXE = motif</code>. Ce qu'il faut laisser tel quel : <code>laisser: terme ; autre terme</code>. Une ligne qui commence par <code>#</code> est un commentaire.",
+                "One rule per line: <code>[TOKEN] = variant ; other variant</code>. Matching ignores case, accents and line breaks, and only takes whole words. The first variant is what restoring puts back. A regular expression: <code>regex: PREFIX = pattern</code>. What to leave as it is: <code>keep: term ; other term</code>. A line starting with <code>#</code> is a comment."],
 
   optT:          ["Réglages", "Settings"],
   autoT:         ["Reconnu sans liste de noms", "Recognised without a list of names"],
@@ -3778,10 +4713,9 @@ const D = {
 
   detT:        ["Détails", "Details"],
   tabReps:     ["Remplacements", "Replacements"],
-  tabDoubts:   ["À vérifier", "To check"],
   tabReport:   ["Rapport du fichier", "File report"],
   reveal:      ["Afficher les valeurs d'origine (attention si vous partagez votre écran)", "Show the original values (careful if you are sharing your screen)"],
-  doubtsLead:  ["Cochez plusieurs termes pour les masquer d'un coup sous le même jeton.", "Tick several terms to hide them at once under the same token."],
+  doubtsLead:  ["Tout ce qui est en orange, terme par terme. Cliquez un terme pour le voir dans le texte, ou cochez-en plusieurs pour décider d'un coup.", "Everything in orange, term by term. Click a term to see it in the text, or tick several to decide at once."],
   listAnon:    ["Masquer la sélection", "Hide the selection"],
   listIgnore:  ["Laisser la sélection", "Leave the selection"],
   downloadText: ["Télécharger le texte extrait (.txt)", "Download the extracted text (.txt)"],
@@ -3879,8 +4813,34 @@ const T = {
   dicoWarn:  ["Ligne {ligne} ignorée (pas de « = ») : {texte}", "Line {ligne} ignored (no « = »): {texte}"],
   dicoRegex: ["Ligne {ligne} : expression régulière invalide — {detail}", "Line {ligne}: invalid regular expression — {detail}"],
   dicoEmptyRx: ["Ligne {ligne} : l'expression correspond à du texte vide, elle remplacerait n'importe quoi", "Line {ligne}: the expression matches empty text, it would replace anything"],
-  already:   ["Déjà remplacé : sélectionnez un texte qui n'est pas encore masqué.", "Already replaced: select a text that is not hidden yet."],
-  tokenNext: ["→ {jeton}", "→ {jeton}"]
+  already:   ["Déjà remplacé : cliquez-le pour le démasquer, ou sélectionnez un texte qui n'est pas encore masqué.", "Already replaced: click it to unhide it, or select a text that is not hidden yet."],
+  tokenNext: ["→ {jeton}", "→ {jeton}"],
+  tokenRange: ["→ {de} … {a}, un par terme", "→ {de} … {a}, one per term"],
+  // ce qui est laissé tel quel, et le mot-clé de sa ligne dans la liste (les deux se lisent partout)
+  noKept:    ["Rien pour l'instant : « Laisser » sur un mot orange, ou « Démasquer » sur un mot masqué, l'ajoute ici.", "Nothing yet: « Leave it » on an orange word, or « Unhide » on a hidden word, adds it here."],
+  keepKw:    ["laisser", "keep"],
+  unkeep:    ["Ne plus laisser « {t} »", "Stop leaving « {t} »"],
+  // la liste « à vérifier », dans la carte du résultat
+  itemPick:  ["Choisir « {t} »", "Pick « {t} »"],
+  itemGo:    ["Voir « {t} » dans le texte", "Show « {t} » in the text"],
+  itemHide:  ["Masquer…", "Hide…"],
+  itemLeave: ["Laisser", "Leave it"],
+  // la bulle d'un mot masqué : d'où vient le masque
+  fromList:  ["masqué par votre liste", "hidden by your list"],
+  fromListV: ["masqué par votre liste, avec : {liste}", "hidden by your list, with: {liste}"],
+  fromAuto:  ["reconnu automatiquement : {quoi}", "recognised automatically: {quoi}"],
+  fromRegex: ["votre expression « {quoi} »", "your expression « {quoi} »"],
+  fromRound: ["arrondi", "rounded"]
+};
+
+/* Ce que chaque motif automatique reconnaît, dit à qui clique un jeton pour le démasquer. */
+const RECONNU = {
+  SECRET: ["mot de passe, clé ou jeton", "password, key or token"], URL: ["adresse web", "web address"],
+  EMAIL: ["adresse e-mail", "e-mail address"], UNC: ["chemin réseau", "network path"],
+  USER: ["nom d'utilisateur dans un chemin", "user name in a path"], DN: ["chemin LDAP", "LDAP path"],
+  COMPTE: ["compte", "account"], GUID: ["GUID", "GUID"], SID: ["SID", "SID"], IP: ["adresse IP", "IP address"],
+  IPV6: ["adresse IPv6", "IPv6 address"], MAC: ["adresse MAC", "MAC address"], TEL: ["numéro de téléphone", "phone number"],
+  DOMAINE: ["nom de domaine", "domain name"], CAPS: ["mot en majuscules", "word in capitals"]
 };
 
 const ERREURS = {
@@ -3907,12 +4867,15 @@ const ERREURS = {
 };
 
 /* CE QU'ON MASQUE, EN MOTS DE TOUS LES JOURS. Le préfixe du jeton s'en déduit ; personne n'a à
-   savoir ce qu'est un préfixe. */
+   savoir ce qu'est un préfixe. Un logiciel et un service depuis le 23/10/2026, à la demande de
+   Julien : l'outil maison d'un client, ou son service interne, n'est ni une machine ni une société. */
 const GENRES = [
   { k: "personne", l: ["une personne", "a person"], p: ["PERSONNE", "PERSON"] },
   { k: "societe", l: ["une société", "a company"], p: ["SOCIETE", "COMPANY"] },
   { k: "lieu", l: ["un lieu", "a place"], p: ["LIEU", "PLACE"] },
   { k: "machine", l: ["une machine, un serveur", "a machine, a server"], p: ["MACHINE", "MACHINE"] },
+  { k: "logiciel", l: ["un logiciel", "a piece of software"], p: ["LOGICIEL", "SOFTWARE"] },
+  { k: "service", l: ["un service", "a service"], p: ["SERVICE", "SERVICE"] },
   { k: "autre", l: ["autre chose", "something else"], p: ["AUTRE", "OTHER"] }
 ];
 
@@ -4017,11 +4980,10 @@ const etat = {
   office: null, // un fichier Office déposé : { nom, ext, taille, octets }
   enCours: null, // la source envoyée au traitement, figée au lancement
   resultat: null, // la dernière réponse
-  doutes: [], // ses doutes, moins ceux que l'utilisateur a laissés
-  ignores: new Set(),
+  doutes: [], // ses doutes, moins ceux que la liste dit de laisser
   correspondance: {}, // une correspondance rechargée d'un atelier précédent
   doute: -1,
-  bulle: null, // { texte, type } de ce qui est dans la bulle
+  bulle: null, // { texte, type } d'un doute ou d'une sélection, ou { masque } d'un mot masqué
   codeManuel: false, // la case « c'est du code » touchée à la main : on ne la devine plus
   restCorrespondance: null,
   restSource: null,
@@ -4165,13 +5127,56 @@ function remplirGenres(select, genre) {
   if (genre) select.value = genre;
 }
 
-/** Ajoute une ligne à la liste et recalcule : c'est ce qui évite de tout saisir à la main. */
+const propresTermes = (termes) => [...new Set(termes.map((t) => String(t).replace(/\s+/g, " ").trim()))].filter((t) => t && !/[;\r\n]/.test(t));
+
+/* Ajoute à la liste une ligne PAR TERME, et recalcule : c'est ce qui évite de tout saisir à la main.
+   Julien, 23/10/2026, après avoir coché deux noms dans la liste « à vérifier » et cliqué « Masquer » :
+   « il me les a nommés tous les deux personne 1. Il faut que chaque personne ait un identifiant
+   unique. » Deux graphies d'une même personne se regroupent dans la liste écrite à la main. */
 function masquer(genre, termes) {
-  const propres = [...new Set(termes.map((t) => t.replace(/\s+/g, " ").trim()))].filter((t) => t && !/[;\r\n]/.test(t));
+  const propres = propresTermes(termes);
   if (!propres.length) return;
-  const jeton = prochainJeton(prefixeDe(genre));
+  // Ce qu'on masque n'est plus laissé : la décision la plus récente l'emporte.
+  const masques = new Set(propres.map(norm));
+  ecrireLaisses(laissesDeLaListe().filter((t) => !masques.has(norm(t))));
   const dico = $("anDico");
-  dico.value = dico.value.replace(/\s*$/, "") + (dico.value.trim() ? "\n" : "") + `${jeton} = ${propres.join(" ; ")}\n`;
+  for (const t of propres) {
+    const jeton = prochainJeton(prefixeDe(genre));
+    dico.value = dico.value.replace(/\s*$/, "") + (dico.value.trim() ? "\n" : "") + `${jeton} = ${t}\n`;
+  }
+  apresListe();
+}
+
+/* CE QUI SE LAISSE TEL QUEL — une ligne de la liste (1.0.5). Julien, 23/10/2026 : ce qu'on laisse
+   doit l'être encore au prochain atelier. Un clic sur « Laisser », ou sur « Démasquer », l'écrit
+   dans la liste, qui s'enregistre avec le reste : « laisser: Computer ; Radius ». */
+const LIGNE_LAISSER = /^\s*(laisser|keep)\s*:/i;
+
+const laissesDeLaListe = () => lireDico($("anDico").value).laisses;
+
+/** Réécrit les termes laissés sur une seule ligne, à la place de la première, avec son mot-clé. */
+function ecrireLaisses(termes) {
+  const lignes = $("anDico").value.split(/\r?\n/);
+  const premiere = lignes.findIndex((l) => LIGNE_LAISSER.test(l));
+  const motCle = premiere >= 0 ? LIGNE_LAISSER.exec(lignes[premiere])[1].toLowerCase() : pick(T.keepKw);
+  const autres = lignes.filter((l) => !LIGNE_LAISSER.test(l));
+  const propres = propresTermes(termes);
+  if (propres.length) {
+    const ligne = `${motCle}: ${propres.join(" ; ")}`;
+    if (premiere >= 0) autres.splice(premiere, 0, ligne);
+    else {
+      while (autres.length && !autres[autres.length - 1].trim()) autres.pop();
+      autres.push(ligne, "");
+    }
+  }
+  $("anDico").value = autres.join("\n");
+}
+
+/** Laisse des termes tels quels — doutes ou valeurs démasquées — et recalcule. */
+function laisser(termes) {
+  const actuels = laissesDeLaListe();
+  const vus = new Set(actuels.map(norm));
+  ecrireLaisses([...actuels, ...propresTermes(termes).filter((t) => !vus.has(norm(t)))]);
   apresListe();
 }
 
@@ -4181,7 +5186,7 @@ function lignesDeLaListe() {
   const out = [];
   lignes.forEach((l, i) => {
     const t = l.trim();
-    if (!t || t.startsWith("#")) return;
+    if (!t || t.startsWith("#") || LIGNE_LAISSER.test(t)) return;
     const eq = t.indexOf("=");
     if (eq < 0) return;
     out.push({ i, gauche: t.slice(0, eq).trim(), droite: t.slice(eq + 1).trim() });
@@ -4189,11 +5194,22 @@ function lignesDeLaListe() {
   return out;
 }
 
-function retirerLigne(i) {
+function retirerLigne(i, recalculer = true) {
   const lignes = $("anDico").value.split(/\r?\n/);
   lignes.splice(i, 1);
   $("anDico").value = lignes.join("\n");
-  apresListe();
+  if (recalculer) apresListe();
+}
+
+function puce(cls, parties, libelle, retirer) {
+  const li = el("li", cls);
+  li.append(...parties);
+  const x = el("button", "an-chipx", "×");
+  x.type = "button";
+  x.setAttribute("aria-label", libelle);
+  x.addEventListener("click", retirer);
+  li.appendChild(x);
+  return li;
 }
 
 function afficherListe() {
@@ -4201,16 +5217,21 @@ function afficherListe() {
   ul.replaceChildren();
   const lignes = lignesDeLaListe();
   $("anNamesCount").textContent = lignes.length ? String(lignes.length) : "";
-  if (!lignes.length) { ul.appendChild(el("li", "an-empty", pick(T.noNames))); return; }
+  if (!lignes.length) ul.appendChild(el("li", "an-empty", pick(T.noNames)));
   for (const l of lignes) {
-    const li = el("li", "an-chip");
-    li.append(el("span", "an-mono an-chiptok", l.gauche), el("span", "an-mono", l.droite));
-    const x = el("button", "an-chipx", "×");
-    x.type = "button";
-    x.setAttribute("aria-label", fmt(pick(T.remove), { t: l.droite }));
-    x.addEventListener("click", () => retirerLigne(l.i));
-    li.appendChild(x);
-    ul.appendChild(li);
+    ul.appendChild(puce("an-chip", [el("span", "an-mono an-chiptok", l.gauche), el("span", "an-mono", l.droite)],
+      fmt(pick(T.remove), { t: l.droite }), () => retirerLigne(l.i)));
+  }
+  const laisses = laissesDeLaListe();
+  const ul2 = $("anKept");
+  ul2.replaceChildren();
+  $("anKeptCount").textContent = laisses.length ? String(laisses.length) : "";
+  if (!laisses.length) ul2.appendChild(el("li", "an-empty", pick(T.noKept)));
+  for (const t of laisses) {
+    ul2.appendChild(puce("an-chip an-keptchip", [el("span", "an-mono", t)], fmt(pick(T.unkeep), { t }), () => {
+      ecrireLaisses(laissesDeLaListe().filter((x) => norm(x) !== norm(t)));
+      apresListe();
+    }));
   }
 }
 
@@ -4315,7 +5336,6 @@ function lancer() {
     dico: $("anDico").value,
     correspondance: etat.correspondance,
     options: lireOptions(),
-    ignorer: [...etat.ignores],
     libelles: LIBELLES[L()]
   };
   message.source = src.type === "office"
@@ -4367,16 +5387,19 @@ function afficherErreur(e) {
    LE RÉSULTAT
    ========================================================================= */
 
+/* Les doutes du dernier calcul, moins ce que la liste dit de laisser : un clic sur « Laisser » les
+   retire tout de suite, sans attendre le calcul qu'il relance. */
 function doutesVisibles() {
   const r = etat.resultat;
-  etat.doutes = r ? r.doutes.filter((d) => !etat.ignores.has(norm(d.texte))) : [];
+  const laisses = new Set(laissesDeLaListe().map(norm));
+  etat.doutes = r ? r.doutes.filter((d) => !laisses.has(norm(d.texte))) : [];
   return etat.doutes;
 }
 
 function marques() {
   const r = etat.resultat;
   const toutes = [
-    ...r.spans.map((s) => ({ ...s, genre: s.type === "nombre" ? "num" : "rep" })),
+    ...r.spans.map((s, k) => ({ ...s, k, genre: s.type === "nombre" ? "num" : "rep" })),
     ...etat.doutes.map((d, i) => ({ sd: d.debut, sf: d.fin, genre: "doute", i, type: d.type })),
     ...(r.titres || []).map(([a, b]) => ({ sd: a, sf: b, genre: "titre" }))
   ].sort((a, b) => a.sd - b.sd);
@@ -4409,7 +5432,11 @@ function afficherApercu() {
     } else if (m.genre === "titre") {
       n = el("span", "an-title", texte);
     } else {
+      // Un mot masqué se clique aussi : sa bulle propose de le démasquer.
       n = el("span", m.genre === "num" ? "an-num" : "an-rep", texte);
+      n.tabIndex = 0;
+      n.setAttribute("role", "button");
+      n.dataset.r = String(m.k);
       const origine = m.genre === "num" ? arrondis.get(m.jeton) : corr[m.jeton];
       if (voir && origine) n.title = origine;
     }
@@ -4421,28 +5448,47 @@ function afficherApercu() {
   $("anPreview").replaceChildren(frag);
 }
 
+/* LA LISTE DE TOUT CE QUI EST À VÉRIFIER, dans la carte du résultat. Julien, 23/10/2026 : « est-ce
+   qu'on pourrait afficher quelque part la liste de tout ce qui est à vérifier ? Un truc centralisé,
+   comme ça on pourrait voir tout d'un coup et pas forcément dérouler tout le document. » Elle était
+   déjà là, au fond des « Détails » ; le bouton « N à vérifier » l'ouvre maintenant à la place du
+   texte. Une ligne par terme : le voir dans le texte, le masquer, le laisser — ou en cocher plusieurs. */
 function afficherListeDoutes() {
   const box = $("anDoubtList");
   box.replaceChildren();
+  $("anListToken").textContent = ""; // plus rien n'est coché
   if (!etat.doutes.length) { box.appendChild(el("p", "an-empty", pick(T.noDoubt))); return; }
   const groupes = new Map();
-  for (const d of etat.doutes) {
+  etat.doutes.forEach((d, i) => {
     if (!groupes.has(d.type)) groupes.set(d.type, new Map());
     const g = groupes.get(d.type);
     const cle = norm(d.texte);
-    if (!g.has(cle)) g.set(cle, { texte: d.texte, n: 0 });
+    if (!g.has(cle)) g.set(cle, { texte: d.texte, n: 0, premier: i });
     g.get(cle).n++;
-  }
+  });
   for (const [type, termes] of groupes) {
     const bloc = el("div", "an-group");
     bloc.appendChild(el("h4", "", pick(DOUTES[type].l)));
     for (const t of [...termes.values()].sort((a, b) => b.n - a.n)) {
-      const ligne = el("label", "an-item");
+      const ligne = el("div", "an-item");
       const c = el("input");
       c.type = "checkbox";
       c.value = t.texte;
       c.dataset.type = type;
-      ligne.append(c, el("span", "an-mono", t.texte), el("span", "an-small", fmt(pick(T.occ), { n: t.n })));
+      c.setAttribute("aria-label", fmt(pick(T.itemPick), { t: t.texte }));
+      const voir = el("button", "an-term an-mono", t.texte);
+      voir.type = "button";
+      voir.dataset.d = String(t.premier);
+      voir.setAttribute("aria-label", fmt(pick(T.itemGo), { t: t.texte }));
+      const cacher = el("button", "tbtn an-itembtn", pick(T.itemHide));
+      cacher.type = "button";
+      cacher.dataset.act = "masquer";
+      cacher.dataset.d = String(t.premier);
+      const garder = el("button", "tbtn an-itembtn", pick(T.itemLeave));
+      garder.type = "button";
+      garder.dataset.act = "laisser";
+      garder.dataset.t = t.texte;
+      ligne.append(c, voir, el("span", "an-small", fmt(pick(T.occ), { n: t.n })), cacher, garder);
       bloc.appendChild(ligne);
     }
     box.appendChild(bloc);
@@ -4521,16 +5567,24 @@ function afficherRapport() {
 /** Le nombre de doutes restants, à côté du bouton de téléchargement : rien n'est bloqué, tout est dit. */
 function afficherEnAttente() {
   const n = new Set(etat.doutes.map((d) => norm(d.texte))).size;
-  $("anDoubtCount").textContent = n ? String(n) : "";
   $("anPending").hidden = !n;
   $("anPending").textContent = fmt(pick(T.pending), { n });
 }
+
+/** Le texte, ou la liste de ce qui est à vérifier, dans la même boîte. */
+function vueListe(ouverte) {
+  const avecResultat = !!etat.resultat;
+  $("anReview").hidden = !(ouverte && avecResultat);
+  $("anPreview").hidden = !avecResultat || (ouverte && avecResultat);
+  $("anPending").setAttribute("aria-expanded", ouverte && avecResultat ? "true" : "false");
+}
+const listeOuverte = () => !$("anReview").hidden;
 
 function afficherResultat() {
   const r = etat.resultat;
   const vide = !r;
   $("anEmpty").hidden = !vide;
-  $("anPreview").hidden = vide;
+  vueListe(!vide && listeOuverte());
   document.querySelector(".an-actions").hidden = vide;
   document.querySelector(".an-legend").hidden = vide;
   fermerBulle();
@@ -4553,7 +5607,7 @@ function rafraichirDoutes() {
 }
 
 /* =========================================================================
-   LA BULLE — décider d'un doute, ou masquer une sélection
+   LA BULLE — décider d'un doute, masquer une sélection, ou démasquer un mot masqué
    ========================================================================= */
 
 function placerBulle(rect) {
@@ -4568,8 +5622,16 @@ function placerBulle(rect) {
   bulle.style.top = `${Math.max(8, haut)}px`;
 }
 
+/** La bulle sert à masquer (un doute, une sélection) ou à démasquer (un mot masqué) : ses rangées suivent. */
+function modeBulle(demasquer) {
+  $("anBubbleKindRow").hidden = demasquer;
+  $("anBubbleAnon").hidden = demasquer;
+  $("anBubbleUnmask").hidden = !demasquer;
+}
+
 function ouvrirBulle(texte, type, rect) {
   etat.bulle = { texte, type };
+  modeBulle(false);
   $("anBubbleText").textContent = `« ${texte} »`;
   const meme = type ? etat.doutes.filter((x) => norm(x.texte) === norm(texte)).length : 0;
   $("anBubbleWhy").textContent = type ? `${pick(DOUTES[type].l)} · ${fmt(pick(T.occ), { n: meme })}` : pick(T.selection);
@@ -4580,10 +5642,52 @@ function ouvrirBulle(texte, type, rect) {
   $("anBubbleAnon").focus({ preventScroll: true });
 }
 
+/** La ligne de la liste qui a donné ce jeton, s'il vient d'elle — sinon, c'est un motif qui l'a trouvé. */
+function ligneDuJeton(jeton) {
+  return lignesDeLaListe().find((l) => (l.gauche.startsWith("[") ? l.gauche : `[${l.gauche}]`) === jeton) || null;
+}
+const variantesDe = (ligne) => ligne.droite.split(";").map((v) => v.trim()).filter(Boolean);
+
+/* DÉMASQUER (23/10/2026). Julien : « une option quand on clique sur un texte ou un mot qui a été
+   masqué, qu'on puisse le démasquer ». La bulle dit ce qui était là, et qui l'a masqué : la liste
+   (et ses autres graphies), un motif automatique, ou l'arrondi. Un secret ne s'y lit que si
+   « Afficher les valeurs d'origine » est coché — l'écran est peut-être partagé. */
+function ouvrirBulleMasque(span, rect) {
+  const r = etat.resultat;
+  etat.bulle = { masque: span };
+  modeBulle(true);
+  $("anBubbleIgnore").hidden = true;
+  const prefixe = (/^\[([A-Z0-9]+)_\d+\]$/.exec(span.jeton) || [])[1];
+  const secret = prefixe === "SECRET" && !$("anReveal").checked;
+  $("anBubbleText").textContent = `« ${secret ? pick(T.masked) : span.origine} » → ${span.jeton}`;
+  let pourquoi;
+  if (span.type === "nombre") pourquoi = pick(T.fromRound);
+  else {
+    const ligne = ligneDuJeton(span.jeton);
+    if (ligne) {
+      const autres = variantesDe(ligne).filter((v) => norm(v) !== norm(span.origine || ""));
+      pourquoi = autres.length ? fmt(pick(T.fromListV), { liste: autres.join(", ") }) : pick(T.fromList);
+    } else if (prefixe && RECONNU[prefixe]) pourquoi = fmt(pick(T.fromAuto), { quoi: pick(RECONNU[prefixe]) });
+    else pourquoi = fmt(pick(T.fromRegex), { quoi: prefixe || span.jeton });
+  }
+  const n = span.type === "nombre" ? 0 : (new Map(r.compte).get(span.jeton) || 0);
+  $("anBubbleWhy").textContent = n > 1 ? `${pourquoi} · ${fmt(pick(T.occ), { n })}` : pourquoi;
+  placerBulle(rect);
+  $("anBubbleUnmask").focus({ preventScroll: true });
+}
+
+/** Démasque partout : la ligne de la liste disparaît, et ce qu'elle nommait est laissé tel quel. */
+function demasquer(span) {
+  const ligne = span.type === "jeton" ? ligneDuJeton(span.jeton) : null;
+  const termes = ligne ? variantesDe(ligne) : [span.origine];
+  if (ligne) retirerLigne(ligne.i, false);
+  laisser(termes);
+}
+
 function fermerBulle() {
   $("anBubble").hidden = true;
   etat.bulle = null;
-  for (const on of $("anPreview").querySelectorAll("mark.on")) on.classList.remove("on");
+  for (const on of $("anPreview").querySelectorAll("mark.on, span.on")) on.classList.remove("on");
 }
 
 function majJeton() {
@@ -4715,7 +5819,7 @@ function toutEffacer() {
   for (const id of ["anMapStatus", "anRestMapStatus", "anStatus", "anRestStatus"]) $(id).textContent = "";
   for (const id of ["anRestPreview", "anDoubtList", "anReport", "anRepTable", "anNumTable"]) $(id).replaceChildren();
   Object.assign(etat, { resultat: null, doutes: [], correspondance: {}, doute: -1, restCorrespondance: null, restSource: null, restResultat: null });
-  etat.ignores.clear();
+  vueListe(false);
   for (const id of ["anRestOut", "anError", "anMapForget", "anProgress", "anCancel"]) $(id).hidden = true;
   afficherResultat();
   afficherListe();
@@ -4756,7 +5860,7 @@ function compatible() {
 }
 
 function cabler() {
-  onglets(["anTabReps", "anTabDoubts", "anTabReport"]);
+  onglets(["anTabReps", "anTabReport"]);
 
   // La source : on tape, on colle, on dépose — le résultat suit.
   $("anText").addEventListener("input", () => {
@@ -4832,13 +5936,18 @@ function cabler() {
     $("anStatus").textContent = pick(T.cancelled);
   });
 
-  // Le résultat : un clic, Entrée ou Espace sur un doute ouvre la bulle ; une sélection aussi.
+  // Le résultat : un clic, Entrée ou Espace sur un doute ou sur un mot masqué ouvre la bulle ; une sélection aussi.
   const ouvrir = (e) => {
-    const m = e.target.closest && e.target.closest("mark[data-d]");
+    const m = e.target.closest && e.target.closest("mark[data-d], span[data-r]");
     if (!m) return false;
     if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return false;
     e.preventDefault();
-    allerAuDoute(Number(m.dataset.d));
+    if (m.dataset.d !== undefined) { allerAuDoute(Number(m.dataset.d)); return true; }
+    const span = etat.resultat && etat.resultat.spans[Number(m.dataset.r)];
+    if (!span) return false;
+    for (const on of $("anPreview").querySelectorAll("mark.on, span.on")) on.classList.remove("on");
+    m.classList.add("on");
+    ouvrirBulleMasque(span, m.getBoundingClientRect());
     return true;
   };
   $("anPreview").addEventListener("keydown", ouvrir);
@@ -4866,34 +5975,63 @@ function cabler() {
     window.getSelection().removeAllRanges();
     masquer($("anBubbleKind").value, [b.texte]);
   });
+  // « Laisser » : le terme rejoint la ligne « laisser: » de la liste — il le reste au prochain atelier.
   $("anBubbleIgnore").addEventListener("click", () => {
     const b = etat.bulle;
-    if (!b) return;
-    etat.ignores.add(norm(b.texte));
+    if (!b || !b.texte) return;
     fermerBulle();
+    laisser([b.texte]);
     rafraichirDoutes();
+  });
+  $("anBubbleUnmask").addEventListener("click", () => {
+    const b = etat.bulle;
+    if (!b || !b.masque) return;
+    fermerBulle();
+    demasquer(b.masque);
   });
   $("anBubbleClose").addEventListener("click", fermerBulle);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("anBubble").hidden) fermerBulle(); });
   document.addEventListener("mousedown", (e) => {
-    if (!$("anBubble").hidden && !$("anBubble").contains(e.target) && !$("anPreview").contains(e.target) && e.target !== $("anText")) fermerBulle();
+    const dedans = ["anBubble", "anPreview", "anReview"].some((id) => $(id).contains(e.target));
+    if (!$("anBubble").hidden && !dedans && e.target !== $("anText")) fermerBulle();
   });
-  $("anPending").addEventListener("click", () => { if (etat.doutes.length) allerAuDoute((etat.doute + 1) % etat.doutes.length); });
+  $("anPending").addEventListener("click", () => { fermerBulle(); vueListe(!listeOuverte()); });
+  $("anReviewBack").addEventListener("click", () => { fermerBulle(); vueListe(false); });
   $("anReveal").addEventListener("change", () => { if (etat.resultat) { afficherApercu(); afficherTableaux(); } });
 
-  // La liste des doutes, dans les détails : plusieurs termes d'un coup.
+  // La liste de ce qui est à vérifier : un terme à la fois, ou plusieurs d'un coup.
   remplirGenres($("anListKind"), "personne");
   const coches = () => [...$("anDoubtList").querySelectorAll("input:checked")];
-  const majListe = () => { $("anListToken").textContent = fmt(pick(T.tokenNext), { jeton: prochainJeton(prefixeDe($("anListKind").value)) }); };
+  // Le jeton que prendra la sélection — ou la suite de jetons, un par terme coché.
+  const majListe = () => {
+    const premier = prochainJeton(prefixeDe($("anListKind").value));
+    const n = coches().length;
+    const dernier = premier.replace(/_(\d+)\]$/, (_, k) => `_${Number(k) + n - 1}]`);
+    $("anListToken").textContent = n > 1 ? fmt(pick(T.tokenRange), { de: premier, a: dernier }) : fmt(pick(T.tokenNext), { jeton: premier });
+  };
   $("anDoubtList").addEventListener("change", () => {
     const c = coches();
     if (c.length === 1) $("anListKind").value = DOUTES[c[0].dataset.type].g;
     majListe();
   });
+  $("anDoubtList").addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.act === "laisser") { laisser([b.dataset.t]); rafraichirDoutes(); return; }
+    const d = etat.doutes[Number(b.dataset.d)];
+    if (!d) return;
+    // « Masquer… » : la bulle, sous la ligne, avec le genre que le doute suggère
+    if (b.dataset.act === "masquer") { ouvrirBulle(d.texte, d.type, b.getBoundingClientRect()); return; }
+    // le terme lui-même : retour au texte, à son premier passage
+    vueListe(false);
+    allerAuDoute(Number(b.dataset.d));
+  });
   $("anListKind").addEventListener("change", majListe);
   $("anListAnon").addEventListener("click", () => { const c = coches(); if (c.length) masquer($("anListKind").value, c.map((x) => x.value)); });
   $("anListIgnore").addEventListener("click", () => {
-    for (const c of coches()) etat.ignores.add(norm(c.value));
+    const c = coches();
+    if (!c.length) return;
+    laisser(c.map((x) => x.value));
     rafraichirDoutes();
   });
 

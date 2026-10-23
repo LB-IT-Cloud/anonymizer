@@ -16,7 +16,7 @@
        any), tools.css and anonymizer.css — no font file: user text is in system
        fonts already, and the rest falls back to the system's sans-serif;
      - inlines the code: scripts/anonymizer-offline-shim.js (the little of site.js the tool needs),
-       then the engine, the Office reader, the processing and the interface, each wrapped in a
+       then the vocabulary, the engine, the Office reader, the processing and the interface, each wrapped in a
        function of its own so their names cannot collide, their `import` lines turned into reads
        of the module before them. No worker: the policy below forbids one, and the page knows how
        to do the work itself;
@@ -41,6 +41,15 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const FICHIER = "anonymizer-offline.html";
 export const EMPREINTE = `${FICHIER}.sha256`;
+/* LES DEUX PAGES, DEPUIS LE 12/10/2026. L'empreinte n'était écrite que dans la française :
+   l'anglaise la recevait parce que build-english.mjs lui recopiait le corps. Depuis le
+   prérendu, chaque jumelle porte son propre corps et plus rien ne la lui transmet — la page
+   anglaise affichait donc une empreinte périmée, c'est-à-dire la seule chose qu'elle existe
+   pour dire juste. */
+const PAGES_EMPREINTE = ["anonymizer-fr.html", "anonymizer.html"];
+
+/* Le fichier hors-ligne, lui, se construit depuis la page FRANÇAISE seule : elle est la
+   source du corps, l'anglaise en est la jumelle. Seule l'empreinte va dans les deux. */
 const PAGE = "anonymizer-fr.html";
 
 const lire = (f) => readFileSync(join(ROOT, f), "utf8").replace(/\r\n/g, "\n");
@@ -48,6 +57,7 @@ export const sha256 = (texte) => createHash("sha256").update(texte, "utf8");
 
 /* The modules, in dependency order, and the name each one is read by in the next. */
 const MODULES = [
+  ["anonymizer-words.js", "__mots"],
   ["anonymizer-engine.js", "__moteur"],
   ["anonymizer-office.js", "__office"],
   ["anonymizer-process.js", "__traitement"],
@@ -147,14 +157,17 @@ export function build() {
   ].join("\n");
 
   const empreinte = sha256(html).digest("hex");
-  const brut = readFileSync(join(ROOT, PAGE), "utf8");
   const code_ = /(<code class="an-cmd an-mono an-hash" id="anHash" translate="no">)[0-9a-f]{64}(<\/code>)/;
-  if (!code_.test(brut)) throw new Error(`${PAGE}: the fingerprint's <code id="anHash"> is not where it should be`);
-  return {
+  const sorties = {
     [FICHIER]: html,
     [EMPREINTE]: `${empreinte}  ${FICHIER}\n`,
-    [PAGE]: brut.replace(code_, (_, a, b) => a + empreinte + b),
   };
+  for (const page of PAGES_EMPREINTE) {
+    const brut = readFileSync(join(ROOT, page), "utf8");
+    if (!code_.test(brut)) throw new Error(`${page}: the fingerprint's <code id="anHash"> is not where it should be`);
+    sorties[page] = brut.replace(code_, (_, a, b) => a + empreinte + b);
+  }
+  return sorties;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

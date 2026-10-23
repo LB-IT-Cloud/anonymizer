@@ -18,7 +18,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anonymizer — anonymize a text before you hand it to an AI | LB IT Cloud</title>
-<meta name="description" content="Paste a text or drop a file — a transcript, a PowerShell or CMD script, a log, a .docx, .pptx or .xlsx — and get it back anonymized: names, e-mails, IP addresses, secrets, paths, rounded amounts. Everything happens in your browser; nothing is sent or kept.">
+<meta name="description" content="Paste a text or a file and get it back anonymized: names, e-mails, IP addresses, secrets, paths, amounts. Everything happens in your browser, nothing is sent.">
 <!-- seo:begin — written by scripts/build-english.mjs, do not edit by hand -->
 <link rel="canonical" href="https://www.lbitcloud.com/anonymizer">
 <link rel="alternate" hreflang="fr" href="https://www.lbitcloud.com/anonymizer-fr">
@@ -27,14 +27,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LB IT Cloud">
 <meta property="og:title" content="Anonymizer — anonymize a text before you hand it to an AI | LB IT Cloud">
-<meta property="og:description" content="Paste a text or drop a file — a transcript, a PowerShell or CMD script, a log, a .docx, .pptx or .xlsx — and get it back anonymized: names, e-mails, IP addresses, secrets, paths, rounded amounts. Everything happens in your browser; nothing is sent or kept.">
+<meta property="og:description" content="Paste a text or a file and get it back anonymized: names, e-mails, IP addresses, secrets, paths, amounts. Everything happens in your browser, nothing is sent.">
 <meta property="og:url" content="https://www.lbitcloud.com/anonymizer">
 <meta property="og:image" content="https://www.lbitcloud.com/img/brand/lbitcloud-logo.png">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LB IT Cloud","legalName":"LB IT Cloud SAS","url":"https://www.lbitcloud.com/","logo":"https://www.lbitcloud.com/img/brand/lbitcloud-logo.png","@id":"https://www.lbitcloud.com/#organisation"}</script>
 <!-- seo:end -->
-<link rel="icon" type="image/svg+xml" href="entris.svg">
+<link rel="icon" type="image/svg+xml" href="lbitcloud.svg">
 <!-- The reader's theme, before the first paint. It READS the remembered choice; on this page
      site.js writes nothing (data-private), so the Application tab of the developer tools stays
      empty — see site.js. -->
@@ -53,15 +54,15 @@
      que ce soit. Pas de pouce « utile / pas utile » non plus, pour la même raison. -->
 </head>
 <body>
-<header id="siteHeader"></header>
+<header id="siteHeader" class="site"><div class="wrap bar"><a class="logo" href="index.html"><svg class="lbmark" viewBox="0 0 900 217" role="img" aria-label="LB IT Cloud"><path class="lbm-d" fill-rule="evenodd" d="M-0.5 0L0 -0.5L41.8 -0.5L43.7 0L44 0.8L43.5 23L43.6 147L43.9 150.8L45 158.5L46.4 162.2L48.1 165.4L51.1 168.4L54.8 170.7L58.4 172.1L65.1 173.3L70 173.5L118 173.1L133.8 173.2L136 173.5L136.7 174L135.8 176.6L123.3 197.8L117.2 207.7L116 209.5L113.5 212L111.4 214L110.2 214.7L106.6 216.1L104 216.5L56 216.5L52.1 216.3L45.2 215.3L41.2 214.3L35.9 212.6L30.4 210.2L25.2 207.3L21.1 204.4L14.2 198.3L10.1 193.4L8.1 190.4L6.3 187.2L3.7 181.8L1.8 175.7L0.7 170.8L-0.5 162ZM531.6 52.1L534.9 51.9L543.8 52.7L550.2 54.2L556.1 56.3L562.8 59.7L569.3 64.1L571.5 66L577.5 72L577.5 73L575.8 74.6L570.6 78.1L562.5 84.7L561.8 85.1L560 85.5L557.4 83.1L551.8 78.7L548.1 76.4L544.5 75L539.7 73.8L537 73.6L530.1 73.6L525.1 74.7L522.2 75.7L518.9 77.4L514.1 80.6L510.5 84L509.2 85.7L506.8 89.3L505.2 92.7L503.6 97.1L502.6 102.1L502.4 110L502.7 114.9L503.2 117.3L505.1 123.4L508.2 129.3L512.3 134.2L516.7 137.8L521.9 140.6L527.2 142.2L534 143L540.8 142.3L546.2 140.6L551.5 138L553.9 136.4L557.8 133.2L559.6 131.4L561 130.4L562.8 131L563.9 131.7L575.8 140.3L577.7 142L577.5 144L571 150.5L565.4 154.9L560.4 157.9L555.7 160.2L550.6 162.1L545.8 163.3L539 164.5L531 164.5L528.2 164.3L521.4 163.1L515.2 161.3L510.2 159.3L505.6 156.9L500.1 153.4L494.6 148.9L492.6 146.9L487.7 140.8L485 136.5L482.3 131.2L480.2 125.3L478.8 119.7L477.8 110.9L477.7 108.1L478.7 100.2L480 93.5L481.8 87.3L483.7 83.2L486.2 78.7L489.1 74.6L493.7 69.2L499.5 64L503 61.5L507.4 58.9L512.1 56.6L516.4 54.9L521.1 53.6L525.2 52.7ZM589.9 52L592.2 51.5L611 51.5L611.7 52L611.7 96L612.2 126L612.3 153L612 160.5L611.7 162L609.8 162.5L592.2 162.5L590 162.3L589.7 162L589.5 159.8L589.5 54.2ZM877.1 52L879.2 51.5L899 51.5L899.5 52L899.5 162L899 162.5L890 162.5L879.2 162.5L877.2 162L876.6 158.8L876.5 154L876 153.4L871.5 158L868 160.5L864.7 162.2L859.4 163.9L856 164.5L848 164.5L845.4 164.1L840.6 162.9L836.3 161.2L833.1 159.5L830.6 157.9L825.5 154L823.5 152L819.6 146.8L817.7 143.8L815.7 139.8L814 135.5L812.9 131.6L811.5 123L811.7 119.1L812.6 113.2L814.5 106L816.6 101.1L818.7 97.2L822 92.5L825.5 89L830.7 85.2L833.2 83.7L837.2 81.7L842.5 80L851 78.6L853.7 78.8L860.4 80.1L864.8 81.7L867.4 83.1L871.5 86L876 90.4L876.4 90L876.5 54.2ZM348.4 55L349 54.5L368.8 54.5L371 54.6L371.4 55L371.5 149L371.2 157L371.3 159.8L371.2 162L371 162.2L368.8 162.5L350.2 162.5L348.3 162L347.8 160.5L347.5 155L348 142.9L348.1 78L347.7 64L347.8 60.2ZM384.7 55L385 54.7L387.2 54.5L467 54.4L473 54.5L473.5 55L473.5 74L473 74.7L442.7 75L441.8 75L441 75.4L440.5 77.2L440.5 162L440 162.5L418 162.5L417.5 162L417.5 76L417.2 75L417 74.8L409 74.8L386.8 75L385 74.8L384.5 74L384.5 57.2ZM659.4 79.9L663 79.5L672 79.5L674.8 79.7L680.5 81L685 82.5L687.8 83.7L691.7 85.8L697 89.5L701.5 94L702.9 95.7L705.6 99.9L707.7 103.8L709.2 107.4L710.3 111.3L711.5 118L711.4 126.9L710.2 132.7L709.3 135.8L707.6 140.1L705.8 143.3L703.4 146.9L699.3 151.8L693.9 156.4L690.8 158.3L686.2 160.7L682.5 162L678.6 163.1L670.9 164.4L664.1 164.4L657.3 163.2L653.4 162.1L648.4 160.1L643.8 157.7L638.5 154L633.5 149L632.1 147.3L629.7 143.8L627.7 139.8L626 135.5L624.9 131.6L623.8 122L624.7 113.2L625.8 109.3L627.4 104.9L628.7 102.2L630.6 99.1L633.1 95.6L634.5 94L639.5 89L643.6 86.1L647.4 83.9L651.6 82L655.3 80.8ZM722.9 82L725.2 81.5L736 81.3L745 81.4L745.5 82L745.5 125L745.6 129.9L746 132.5L747.1 135.4L748.1 137.4L751.6 140.9L754.1 142.4L756.3 143.2L761 143.6L763.9 143.4L766.4 142.9L769.1 141.6L770.9 140.4L774 137.5L775.2 135.8L776.9 132.4L777.9 129.4L778.3 127.8L778.5 125L778.5 82L779 81.5L800 81.5L800.8 82L800.5 90L800.5 116L800.9 141L800.6 156L800.9 161L800.6 162L800 162.5L779 162.4L778.6 162L778.5 159.8L778.5 154L778 153.5L772.4 159L769.4 160.9L766.7 162.2L763.7 163.3L758.9 164.4L751.1 164.5L745.3 163.2L740.9 161.6L737.7 159.8L733.6 156.9L732 155.5L728.6 150.9L726.8 147.7L724.8 142.6L723.6 136.9L722.6 128.9L722.5 125L722.6 97ZM662.6 100.1L666 99.6L670.8 99.7L675.5 101L679.5 103.1L682.4 105.1L684.1 107.3L686.3 111.2L687.9 115.6L688.4 119L688.3 125.9L687.6 129.1L686.1 132.6L683.9 136.4L680.9 139.4L677.3 141.8L673.7 143.2L668.8 144.1L666.4 144L661.5 143L657.4 141.1L655 139.5L651.1 135.4L649.2 132.3L647.9 128.6L646.8 122.8L646.7 120.1L647.9 114.4L649.7 110.2L651.6 107.1L655.1 103.6L658.2 101.7ZM850.4 100L853 99.6L858.9 99.7L862.9 100.7L866.3 102.2L869.9 104.6L872.4 107.1L874.8 110.7L876.2 114.3L877.3 119.2L877.4 122.9L876.2 128.7L874.8 132.3L872.5 136L868.5 140L865.4 141.9L861.7 143.2L856.8 144.1L854.4 144L849.4 143.1L845.2 141.3L841.7 138.7L839.9 136.7L837.5 133.1L835.8 128.7L834.7 122.9L834.7 120.1L835.9 114.4L837.3 110.8L839.6 107.1L843.1 103.6L846.8 101.3Z"></path><path class="lbm-l" fill-rule="evenodd" d="M110.5 0L111 -0.5L229 -0.5L233.8 -0.2L240.8 0.7L246.6 1.8L253.7 3.8L260.1 6.3L265.5 9L270.4 12.1L275.5 16L281 21.6L284.4 26.1L286.7 29.8L289.7 35.8L291.3 40.2L293.3 48.2L294.4 57L294.2 61.8L293.4 68.9L292 74.5L290.3 79.8L287.4 85.9L284.4 90.9L280.5 96L276.5 100L273.2 102.4L271.5 104L272 104.5L273.7 105L279.4 108.1L286.9 113.5L291.5 118.1L295.3 123.2L298.9 129.6L301.7 136.8L303.3 143.2L304.3 153L303.4 162.9L302.3 167.8L300.9 172.4L298.4 178.9L294.9 185.4L290.4 191.9L285.6 197.1L281 201.5L276.4 204.9L273.9 206.4L270 208.5L265.1 210.7L256.8 213.3L252.7 214.2L245.9 215.4L240.1 215.7L235 216.4L231 216.5L139 216.5L138.5 216L138.5 215L140.9 211.4L151.7 192.2L157.1 183.6L159.1 180.6L161.8 177.3L163.9 175.4L165.8 174.3L167.2 173.7L170 173.5L205 173.1L231 173.3L235.7 173.1L242.6 172L246.9 170.4L248.8 169.3L251.1 167.6L253.1 165.6L254.9 163.4L256.1 161.6L257.3 158.8L258.3 154.9L258.4 147.1L258.2 145.3L257.5 143L256.3 140.2L254.8 137.7L251.5 134L249.8 132.7L247.2 131.3L242.9 129.6L239.8 128.8L236 128.5L134.2 128.4L132.4 128.3L130.9 127L137.7 114.2L148.7 95.2L153.6 88.2L154.6 87.1L155.8 86.3L158.1 85.6L161 85.5L227 85.4L229.7 85.2L234.6 84.1L238.2 82.7L241.4 80.9L244.5 78L246.3 75.8L248.3 71.8L249.2 68.8L249.5 65L249.3 60.2L248.4 57.1L247.2 54.3L244.8 50.7L242.9 48.5L240.1 46.4L236.8 44.7L234.6 43.9L230.6 42.9L226 42.5L162 42.5L159.2 42.7L157.7 43.2L156.5 44L154.6 46.1L151.4 50.9L145.9 61.4L127.1 95.6L112.5 122.8L111.7 124L111 124.5L110.5 124L110.2 106L110.5 71L110.1 20Z"></path></svg></a><button class="ghost burger" id="lbBurger" aria-label="Menu" aria-expanded="false">☰</button><nav class="menu" id="lbMenu"><a href="index.html">Home</a><span class="group" data-group="1" data-open="0"><button class="groupbtn" type="button" aria-expanded="false" aria-haspopup="true">Solutions<span class="caret" aria-hidden="true">▾</span></button><span class="drop"><a href="entris.html">Entris</a><a href="exact.html">eXact</a><a href="meti.html">Meti</a></span></span><span class="group active" data-group="2" data-open="0"><a class="groupbtn grouplink" href="free-tools.html">Free tools</a><button class="groupbtn caretbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Open the sub-menu"><span class="caret" aria-hidden="true">▾</span></button><span class="drop"><a href="license-advisor.html">License Advisor</a><a href="autopilot-advisor.html">Autopilot Advisor</a><a href="csp-management-advisor.html">CSP Management Advisor</a><a href="hybrid-to-full-cloud.html">Hybrid to Full Cloud</a><a href="delivery-optimization-advisor.html">Delivery Optimization Advisor</a><a href="application-advisor.html">Application Advisor</a><a href="anonymizer.html" class="active" aria-current="page">Anonymizer</a><a href="intune-diagnostics.html">Intune Diagnostics</a><a href="mecm-health-check.html">MECM Health Check</a></span></span><a href="knowledge.html">Knowledge</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><div class="tools"><button class="ghost" id="lbLang">FR</button><button class="ghost" id="lbTheme" aria-label="Theme">☾</button></div></div></header>
 
 <main>
   <section class="pagehero an-hero">
     <div class="wrap">
-      <p class="kicker" data-i="kicker"></p>
-      <h1 data-i="h1"></h1>
-      <p class="tagline" data-i="tagline"></p>
-      <p class="sub" data-i="lead"></p>
+      <p class="kicker" data-i="kicker">Free tool</p>
+      <h1 data-i="h1">Anonymizer</h1>
+      <p class="tagline" data-i="tagline">Before you hand a text to an AI.</p>
+      <p class="sub" data-i="lead">Paste a text or drop a file: names, e-mails, IP addresses, secrets and identifiers are replaced with tokens such as [PERSON_1]. The AI's answer gets the real names back afterwards.</p>
     </div>
   </section>
 
@@ -70,8 +71,8 @@
       <!-- LE BANDEAU PERMANENT. Il informe ; il ne prouve rien — une page qui dit d'elle-même
            qu'elle n'envoie rien ne l'a pas démontré. La preuve est plus bas (#verifier), et
            elle se fait avec les outils du navigateur, pas avec ceux de la page. -->
-      <p class="an-local"><span data-i="local"></span> <a href="#verifier" data-i="localLink"></a></p>
-      <div class="notice an-compat" id="anCompat" hidden><b data-i="compatT"></b><p data-i="compatP"></p></div>
+      <p class="an-local"><span data-i="local">Nothing leaves your browser: not the text, not the names, not the mapping file — and nothing is kept once you close the tab.</span> <a href="#verifier" data-i="localLink">How to check</a></p>
+      <div class="notice an-compat" id="anCompat" hidden=""><b data-i="compatT">This browser is too old for this tool</b><p data-i="compatP">The Anonymizer needs at least Chrome or Edge 103, Firefox 114 or Safari 16.4. Nothing has been processed.</p></div>
 
       <!-- L'ESPACE DE TRAVAIL, SIMPLIFIÉ LE 09/10/2026. Julien, sur la première version : « c'est
            super compliqué, il faut être ingénieur pour l'utiliser […] je colle un truc, je veux voir
@@ -81,152 +82,176 @@
       <div class="an-work">
         <div class="an-card" id="anSource">
           <div class="an-cardhead">
-            <h2 class="an-cardtitle" data-i="srcT"></h2>
+            <h2 class="an-cardtitle" data-i="srcT">Your text</h2>
             <div class="an-cardtools">
-              <label class="tbtn" for="anFile" data-i="pick"></label>
+              <label class="tbtn" for="anFile" data-i="pick">Choose a file</label>
               <input class="an-file" type="file" id="anFile">
-              <button class="tbtn" type="button" id="anClearSrc" data-i="clearSrc"></button>
+              <button class="tbtn" type="button" id="anClearSrc" data-i="clearSrc">Clear</button>
             </div>
           </div>
           <div class="an-drop" id="anDrop">
             <!-- Les attributs qui suivent ne sont pas de la décoration : un correcteur « amélioré »
                  (Chrome, Edge), Grammarly ou LanguageTool envoie le contenu d'une zone de texte
                  à ses serveurs pour la corriger. Ils le lui interdisent. -->
-            <textarea class="an-area an-mono" id="anText" rows="16" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="pastePh" aria-labelledby="anSrcLabel"></textarea>
-            <div class="an-officecard" id="anOfficeCard" hidden>
+            <textarea class="an-area an-mono" id="anText" rows="16" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="pastePh" aria-labelledby="anSrcLabel" placeholder="Paste a transcript, a script, a log, an e-mail…
+
+Or drop a file: .txt, .ps1, .cmd, .log, .csv, .vtt, .docx, .pptx, .xlsx…"></textarea>
+            <div class="an-officecard" id="anOfficeCard" hidden="">
               <p class="an-mono" id="anFileName" translate="no"></p>
               <p class="an-small" id="anFileMeta"></p>
-              <button class="tbtn" type="button" id="anFileRemove" data-i="fileRemove"></button>
+              <button class="tbtn" type="button" id="anFileRemove" data-i="fileRemove">Remove the file</button>
             </div>
-            <p class="an-dropover" data-i="dropOver"></p>
+            <p class="an-dropover" data-i="dropOver">Drop the file here</p>
           </div>
           <p class="an-small an-fileinfo an-mono" id="anFileInfo" translate="no"></p>
-          <p class="an-small" id="anSrcLabel" data-i="srcHint"></p>
-          <div class="an-warn" id="anSrcWarn" hidden></div>
+          <p class="an-small" id="anSrcLabel" data-i="srcHint">Any text file, and .docx, .pptx, .xlsx. The old .doc, .ppt, .xls: save them in the current format first.</p>
+          <div class="an-warn" id="anSrcWarn" hidden=""></div>
         </div>
 
         <div class="an-card an-resultcard" id="anResult">
           <div class="an-cardhead">
-            <h2 class="an-cardtitle" data-i="resT"></h2>
+            <h2 class="an-cardtitle" data-i="resT">Result</h2>
             <span class="an-small" id="anStatus" role="status" aria-live="polite"></span>
           </div>
           <div class="an-resultbox">
-            <pre class="an-preview an-mono" id="anPreview" tabindex="0" translate="no"></pre>
-            <p class="an-placeholder" id="anEmpty" data-i="resEmpty"></p>
-            <!-- La bulle de décision : sur un doute cliqué, ou sur un texte sélectionné à la souris. -->
-            <div class="an-bubble" id="anBubble" role="dialog" aria-labelledby="anBubbleText" hidden>
+            <pre class="an-preview an-mono" id="anPreview" tabindex="0" translate="no" hidden=""></pre>
+            <!-- LA LISTE DE CE QUI EST À VÉRIFIER (23/10/2026), à la place du texte, quand on clique
+                 « N à vérifier » : Julien voulait tout voir d'un coup, sans dérouler le document. -->
+            <div class="an-review" id="anReview" hidden="">
+              <div class="an-reviewhead">
+                <p class="an-small" data-i="doubtsLead">Everything in orange, term by term. Click a term to see it in the text, or tick several to decide at once.</p>
+                <button class="tbtn" type="button" id="anReviewBack" data-i="reviewBack">Back to the text</button>
+              </div>
+              <div id="anDoubtList" translate="no"></div>
+              <div class="toolbar an-bar an-reviewbar">
+                <select id="anListKind" aria-label="Type"><option value="personne">a person</option><option value="societe">a company</option><option value="lieu">a place</option><option value="machine">a machine, a server</option><option value="logiciel">a piece of software</option><option value="service">a service</option><option value="autre">something else</option></select>
+                <span class="an-mono an-small" id="anListToken"></span>
+                <button class="tbtn" type="button" id="anListAnon" data-i="listAnon">Hide the selection</button>
+                <button class="tbtn" type="button" id="anListIgnore" data-i="listIgnore">Leave the selection</button>
+              </div>
+            </div>
+            <p class="an-placeholder" id="anEmpty" data-i="resEmpty">The result appears here as soon as you paste a text or drop a file.</p>
+            <!-- La bulle de décision : sur un doute cliqué, sur un texte sélectionné à la souris, ou sur
+                 un mot masqué, pour le démasquer. -->
+            <div class="an-bubble" id="anBubble" role="dialog" aria-labelledby="anBubbleText" hidden="">
               <p><b class="an-mono" id="anBubbleText" translate="no"></b> <span class="an-small" id="anBubbleWhy"></span></p>
-              <div class="an-bubblerow">
-                <label class="an-inline" for="anBubbleKind"><span data-i="kindL"></span>
+              <div class="an-bubblerow" id="anBubbleKindRow">
+                <label class="an-inline" for="anBubbleKind"><span data-i="kindL">Hide as</span>
                   <select id="anBubbleKind"></select>
                 </label>
                 <span class="an-small an-mono" id="anBubbleToken"></span>
               </div>
               <div class="an-bubblerow">
-                <button class="an-go an-small-go" type="button" id="anBubbleAnon" data-i="bubbleAnon"></button>
-                <button class="tbtn" type="button" id="anBubbleIgnore" data-i="bubbleIgnore"></button>
-                <button class="tbtn" type="button" id="anBubbleClose" data-i="bubbleClose"></button>
+                <button class="an-go an-small-go" type="button" id="anBubbleAnon" data-i="bubbleAnon">Hide everywhere</button>
+                <button class="an-go an-small-go" type="button" id="anBubbleUnmask" data-i="bubbleUnmask" hidden="">Unhide everywhere</button>
+                <button class="tbtn" type="button" id="anBubbleIgnore" data-i="bubbleIgnore">Leave it</button>
+                <button class="tbtn" type="button" id="anBubbleClose" data-i="bubbleClose">Close</button>
               </div>
             </div>
-            <progress id="anProgress" hidden></progress>
-            <div class="notice an-error" id="anError" hidden role="alert"><b data-i="errT"></b><p id="anErrorText"></p></div>
+            <progress id="anProgress" hidden=""></progress>
+            <div class="notice an-error" id="anError" hidden="" role="alert"><b data-i="errT">Nothing was anonymized</b><p id="anErrorText"></p></div>
           </div>
-          <p class="an-legend">
-            <span class="an-rep" data-i="legRep"></span>
-            <span class="an-num" data-i="legNum"></span>
-            <span class="an-doubt" data-i="legDoubt"></span>
-            <span class="an-small" data-i="legHint"></span>
+          <p class="an-legend" hidden="">
+            <span class="an-rep" data-i="legRep">replaced</span>
+            <span class="an-num" data-i="legNum">rounded</span>
+            <span class="an-doubt" data-i="legDoubt">to check</span>
+            <span class="an-small" data-i="legHint">Click an orange word to decide, a hidden word to unhide it, or select any text to hide it.</span>
           </p>
-          <div class="an-actions">
+          <div class="an-actions" hidden="">
             <button class="an-go" type="button" id="anDownload"></button>
-            <button class="tbtn" type="button" id="anCopy" data-i="copy"></button>
-            <button class="tbtn" type="button" id="anDownloadMap" data-i="downloadMap"></button>
-            <button class="tbtn an-pending" type="button" id="anPending" hidden></button>
-            <button class="tbtn danger" type="button" id="anCancel" data-i="cancel" hidden></button>
+            <button class="tbtn" type="button" id="anCopy" data-i="copy">Copy</button>
+            <button class="tbtn" type="button" id="anDownloadMap" data-i="downloadMap">Mapping</button>
+            <button class="tbtn an-pending" type="button" id="anPending" aria-controls="anReview" aria-expanded="false" hidden=""></button>
+            <button class="tbtn danger" type="button" id="anCancel" data-i="cancel" hidden="">Cancel</button>
           </div>
-          <p class="an-small" data-i="resWarn"></p>
+          <p class="an-small" data-i="resWarn">The tool does not catch everything: read the result before you share it.</p>
         </div>
       </div>
 
       <!-- CE QUI SE RÈGLE, REPLIÉ. Fermé par défaut : on n'en a pas besoin pour un premier essai. -->
       <div class="an-folds">
         <details class="an-fold" id="anFoldNames">
-          <summary><span data-i="namesT"></span> <span class="an-count" id="anNamesCount"></span></summary>
+          <summary><span data-i="namesT">Hidden names</span> <span class="an-count" id="anNamesCount"></span></summary>
           <div class="an-foldbody">
-            <p class="an-small" data-i="namesLead"></p>
-            <ul class="an-chips" id="anChips" translate="no"></ul>
+            <p class="an-small" data-i="namesLead">What you chose to hide. The list fills up as you click; you can also add a name here, or remove one.</p>
+            <ul class="an-chips" id="anChips" translate="no"><li class="an-empty">No hidden name yet: click an orange word in the result, or add one below.</li></ul>
             <div class="an-addname">
-              <label class="an-inline" for="anAddText"><span data-i="addL"></span>
-                <input class="an-mono an-addinput" id="anAddText" spellcheck="false" autocomplete="off" data-i-ph="addPh">
+              <label class="an-inline" for="anAddText"><span data-i="addL">Add</span>
+                <input class="an-mono an-addinput" id="anAddText" spellcheck="false" autocomplete="off" data-i-ph="addPh" placeholder="First Last, company, server…">
               </label>
-              <select id="anAddKind" aria-label="Type"></select>
-              <button class="tbtn" type="button" id="anAddBtn" data-i="addBtn"></button>
+              <select id="anAddKind" aria-label="Type"><option value="personne">a person</option><option value="societe">a company</option><option value="lieu">a place</option><option value="machine">a machine, a server</option><option value="logiciel">a piece of software</option><option value="service">a service</option><option value="autre">something else</option></select>
+              <button class="tbtn" type="button" id="anAddBtn" data-i="addBtn">Hide</button>
             </div>
+            <!-- Ce qu'on a laissé tel quel, ou démasqué : enregistré avec la liste (23/10/2026). -->
+            <p class="an-subtitle"><span data-i="keptT">Left as they are</span> <span class="an-count" id="anKeptCount"></span></p>
+            <p class="an-small" data-i="keptLead">What you chose to leave: these terms are no longer flagged, nor hidden. They are saved with the list.</p>
+            <ul class="an-chips" id="anKept" translate="no"><li class="an-empty">Nothing yet: « Leave it » on an orange word, or « Unhide » on a hidden word, adds it here.</li></ul>
             <div class="toolbar an-bar">
-              <label class="tbtn" for="anDicoFile" data-i="dicoLoad"></label>
+              <label class="tbtn" for="anDicoFile" data-i="dicoLoad">Load a list</label>
               <input class="an-file" type="file" id="anDicoFile" accept=".txt,text/plain">
-              <button class="tbtn" type="button" id="anDicoSave" data-i="dicoSave"></button>
-              <button class="tbtn" type="button" id="anDicoExample" data-i="dicoExample"></button>
+              <button class="tbtn" type="button" id="anDicoSave" data-i="dicoSave">Save the list</button>
+              <button class="tbtn" type="button" id="anDicoExample" data-i="dicoExample">See an example</button>
             </div>
             <details class="an-subfold">
-              <summary data-i="rawT"></summary>
-              <textarea class="an-area an-dico an-mono" id="anDico" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="dicoPh" aria-labelledby="anRawHelp"></textarea>
-              <p class="an-small" id="anRawHelp" data-i="syntaxBody"></p>
-              <ul class="an-warnlist" id="anDicoWarns" hidden></ul>
+              <summary data-i="rawT">Write the list by hand</summary>
+              <textarea class="an-area an-dico an-mono" id="anDico" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="dicoPh" aria-labelledby="anRawHelp" placeholder="[CLIENT] = client name ; other spelling
+[PERSON_1] = First Last ; First"></textarea>
+              <p class="an-small" id="anRawHelp" data-i="syntaxBody">One rule per line: <code>[TOKEN] = variant ; other variant</code>. Matching ignores case, accents and line breaks, and only takes whole words. The first variant is what restoring puts back. A regular expression: <code>regex: PREFIX = pattern</code>. What to leave as it is: <code>keep: term ; other term</code>. A line starting with <code>#</code> is a comment.</p>
+              <ul class="an-warnlist" id="anDicoWarns" hidden=""></ul>
             </details>
           </div>
         </details>
 
         <details class="an-fold">
-          <summary data-i="optT"></summary>
+          <summary data-i="optT">Settings</summary>
           <div class="an-foldbody an-cols">
             <div class="an-col">
               <fieldset class="an-set">
-                <legend data-i="autoT"></legend>
-                <label class="an-check"><input type="checkbox" id="anGAdresses" checked> <span data-i="gAdresses"></span></label>
-                <label class="an-check"><input type="checkbox" id="anGReseau" checked> <span data-i="gReseau"></span></label>
-                <label class="an-check"><input type="checkbox" id="anGTelephones" checked> <span data-i="gTelephones"></span></label>
-                <label class="an-check"><input type="checkbox" id="anGIdentifiants" checked> <span data-i="gIdentifiants"></span></label>
-                <label class="an-check"><input type="checkbox" id="anGChemins" checked> <span data-i="gChemins"></span></label>
-                <label class="an-check"><input type="checkbox" id="anGSecrets" checked> <span data-i="gSecrets"></span></label>
+                <legend data-i="autoT">Recognised without a list of names</legend>
+                <label class="an-check"><input type="checkbox" id="anGAdresses" checked=""> <span data-i="gAdresses">E-mails, web addresses and domain names (except Microsoft's and GitHub's public sites)</span></label>
+                <label class="an-check"><input type="checkbox" id="anGReseau" checked=""> <span data-i="gReseau">IP and MAC addresses</span></label>
+                <label class="an-check"><input type="checkbox" id="anGTelephones" checked=""> <span data-i="gTelephones">Phone numbers</span></label>
+                <label class="an-check"><input type="checkbox" id="anGIdentifiants" checked=""> <span data-i="gIdentifiants">DOMAIN\user accounts, GUIDs, SIDs, LDAP paths</span></label>
+                <label class="an-check"><input type="checkbox" id="anGChemins" checked=""> <span data-i="gChemins">Network paths and user names in C:\Users\…</span></label>
+                <label class="an-check"><input type="checkbox" id="anGSecrets" checked=""> <span data-i="gSecrets">Passwords, keys and tokens</span></label>
               </fieldset>
               <fieldset class="an-set">
-                <legend data-i="capsT"></legend>
-                <label class="an-check"><input type="radio" name="anCaps" value="signaler" checked> <span data-i="capsSignal"></span></label>
-                <label class="an-check"><input type="radio" name="anCaps" value="anonymiser"> <span data-i="capsAnon"></span></label>
-                <label class="an-check"><input type="radio" name="anCaps" value="ignorer"> <span data-i="capsIgnore"></span></label>
+                <legend data-i="capsT">Words in CAPITALS (« DUPONT », « ACME »)</legend>
+                <label class="an-check"><input type="radio" name="anCaps" value="signaler" checked=""> <span data-i="capsSignal">Flag them in orange</span></label>
+                <label class="an-check"><input type="radio" name="anCaps" value="anonymiser"> <span data-i="capsAnon">Hide them outright (acronyms such as SCCM or VPN aside)</span></label>
+                <label class="an-check"><input type="radio" name="anCaps" value="ignorer"> <span data-i="capsIgnore">Leave them</span></label>
               </fieldset>
             </div>
             <div class="an-col">
               <fieldset class="an-set">
-                <legend data-i="numT"></legend>
-                <label class="an-check"><input type="checkbox" id="anRound"> <span data-i="numRound"></span></label>
-                <label class="an-inline" for="anDigits"><span data-i="numDigits"></span>
+                <legend data-i="numT">Numbers</legend>
+                <label class="an-check"><input type="checkbox" id="anRound"> <span data-i="numRound">Round quantities (amounts, %, numbers of devices…)</span></label>
+                <label class="an-inline" for="anDigits"><span data-i="numDigits">Significant digits</span>
                   <select id="anDigits">
                     <option value="1">1</option>
-                    <option value="2" selected>2</option>
+                    <option value="2" selected="">2</option>
                     <option value="3">3</option>
                   </select>
                 </label>
-                <p class="an-small" data-i="numNote"></p>
+                <p class="an-small" data-i="numNote">Never years, dates, times, versions, ports or error codes. « 1,247 devices » becomes « ~1,200 devices ».</p>
               </fieldset>
               <fieldset class="an-set">
-                <legend data-i="officeT"></legend>
-                <label class="an-check"><input type="checkbox" id="anMeta" checked> <span data-i="officeMeta"></span></label>
-                <label class="an-check"><input type="checkbox" id="anImages" checked> <span data-i="officeImages"></span></label>
-                <p class="an-small" data-i="officeNote"></p>
+                <legend data-i="officeT">Word, PowerPoint, Excel files</legend>
+                <label class="an-check"><input type="checkbox" id="anMeta" checked=""> <span data-i="officeMeta">Empty the metadata (author, company, title…); comment authors become « Author 1 », « Author 2 »</span></label>
+                <label class="an-check"><input type="checkbox" id="anImages" checked=""> <span data-i="officeImages">Replace pictures with a grey block — the tool cannot read the text in a screenshot</span></label>
+                <p class="an-small" data-i="officeNote">The file's preview thumbnail is always removed.</p>
               </fieldset>
               <fieldset class="an-set">
-                <legend data-i="readT"></legend>
-                <label class="an-check"><input type="checkbox" id="anCode"> <span data-i="readCode"></span></label>
+                <legend data-i="readT">Reading</legend>
+                <label class="an-check"><input type="checkbox" id="anCode"> <span data-i="readCode">This is code: « Copy-Item » or « System.Net » are not names (usually recognised on its own)</span></label>
               </fieldset>
               <fieldset class="an-set">
-                <legend data-i="mapT"></legend>
-                <p class="an-small" data-i="mapIn"></p>
+                <legend data-i="mapT">Carry on from an earlier workshop</legend>
+                <p class="an-small" data-i="mapIn">Load an earlier workshop's mapping: the same names get the same tokens again. One mapping per client.</p>
                 <div class="toolbar an-bar">
-                  <label class="tbtn" for="anMapIn" data-i="mapLoad"></label>
+                  <label class="tbtn" for="anMapIn" data-i="mapLoad">Load a mapping (JSON)</label>
                   <input class="an-file" type="file" id="anMapIn" accept=".json,application/json">
-                  <button class="tbtn" type="button" id="anMapForget" data-i="mapForget" hidden></button>
+                  <button class="tbtn" type="button" id="anMapForget" data-i="mapForget" hidden="">Stop using it</button>
                   <span class="an-small an-mono" id="anMapStatus" translate="no"></span>
                 </div>
               </fieldset>
@@ -235,70 +260,59 @@
         </details>
 
         <details class="an-fold" id="anFoldRestore">
-          <summary data-i="restT"></summary>
+          <summary data-i="restT">Put the real names back in the AI's answer</summary>
           <div class="an-foldbody">
-            <p class="an-small" data-i="restLead"></p>
-            <textarea class="an-area an-mono" id="anRestIn" rows="7" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="restPh" aria-labelledby="anRestLabel"></textarea>
-            <p class="an-small" id="anRestLabel" data-i="restLabel"></p>
+            <p class="an-small" data-i="restLead">Paste the AI's answer — or load it from a file — and each token gets its value back.</p>
+            <textarea class="an-area an-mono" id="anRestIn" rows="7" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" data-ms-editor="false" data-i-ph="restPh" aria-labelledby="anRestLabel" placeholder="Paste the AI's answer here, with its [PERSON_1] tokens…"></textarea>
+            <p class="an-small" id="anRestLabel" data-i="restLabel">Names come back as you first hid them (« Marie » becomes « Marie Dupont » again if that is how it was added).</p>
             <div class="toolbar an-bar">
-              <label class="tbtn" for="anRestFile" data-i="restLoad"></label>
+              <label class="tbtn" for="anRestFile" data-i="restLoad">Load a file</label>
               <input class="an-file" type="file" id="anRestFile">
-              <label class="an-check"><input type="radio" name="anRestMap" value="session" checked> <span data-i="restSession"></span></label>
-              <label class="an-check"><input type="radio" name="anRestMap" value="file"> <span data-i="restFileMap"></span></label>
-              <label class="tbtn" for="anRestMapFile" data-i="mapLoad"></label>
+              <label class="an-check"><input type="radio" name="anRestMap" value="session" checked=""> <span data-i="restSession">This session's mapping</span></label>
+              <label class="an-check"><input type="radio" name="anRestMap" value="file"> <span data-i="restFileMap">Another mapping:</span></label>
+              <label class="tbtn" for="anRestMapFile" data-i="mapLoad">Load a mapping (JSON)</label>
               <input class="an-file" type="file" id="anRestMapFile" accept=".json,application/json">
               <span class="an-small an-mono" id="anRestMapStatus" translate="no"></span>
             </div>
             <div class="an-run">
-              <button class="an-go" type="button" id="anRestGo" data-i="restGo"></button>
+              <button class="an-go" type="button" id="anRestGo" data-i="restGo">Put the real names back</button>
               <span class="an-small" id="anRestStatus" role="status" aria-live="polite"></span>
             </div>
-            <div id="anRestOut" hidden>
-              <p class="an-small" data-i="restNote"></p>
+            <div id="anRestOut" hidden="">
+              <p class="an-small" data-i="restNote">In green, the values put back; in orange, the unknown tokens, left as they are, and those the AI copied loosely (« person_1 », no brackets), put back but worth a second look.</p>
               <pre class="an-preview an-mono" id="anRestPreview" tabindex="0" translate="no"></pre>
               <div class="toolbar">
-                <button class="tbtn" type="button" id="anRestCopy" data-i="copy"></button>
-                <button class="tbtn" type="button" id="anRestDownload" data-i="restDownload"></button>
+                <button class="tbtn" type="button" id="anRestCopy" data-i="copy">Copy</button>
+                <button class="tbtn" type="button" id="anRestDownload" data-i="restDownload">Download the text</button>
               </div>
             </div>
-            <p class="disclaim" data-i="mapWarn"></p>
+            <p class="disclaim" data-i="mapWarn">The mapping is what gets the real names back: keep it on your side, and never share it with the anonymized text.</p>
           </div>
         </details>
 
         <details class="an-fold" id="anFoldDetails">
-          <summary data-i="detT"></summary>
+          <summary data-i="detT">Details</summary>
           <div class="an-foldbody">
             <div class="an-tabs" role="tablist">
-              <button class="an-tab" type="button" role="tab" id="anTabReps" aria-controls="anPaneReps" aria-selected="true" data-i="tabReps"></button>
-              <button class="an-tab" type="button" role="tab" id="anTabDoubts" aria-controls="anPaneDoubts" aria-selected="false"><span data-i="tabDoubts"></span> <span class="an-count" id="anDoubtCount"></span></button>
-              <button class="an-tab" type="button" role="tab" id="anTabReport" aria-controls="anPaneReport" aria-selected="false" data-i="tabReport" hidden></button>
+              <button class="an-tab" type="button" role="tab" id="anTabReps" aria-controls="anPaneReps" aria-selected="true" data-i="tabReps" tabindex="0">Replacements</button>
+              <button class="an-tab" type="button" role="tab" id="anTabReport" aria-controls="anPaneReport" aria-selected="false" data-i="tabReport" hidden="" tabindex="-1">File report</button>
             </div>
             <div class="an-pane" id="anPaneReps" role="tabpanel" aria-labelledby="anTabReps">
-              <label class="an-check"><input type="checkbox" id="anReveal"> <span data-i="reveal"></span></label>
+              <label class="an-check"><input type="checkbox" id="anReveal"> <span data-i="reveal">Show the original values (careful if you are sharing your screen)</span></label>
               <div class="tablewrap"><table class="reftable an-table" id="anRepTable" translate="no"></table></div>
-              <div class="tablewrap"><table class="reftable an-table" id="anNumTable" translate="no" hidden></table></div>
+              <div class="tablewrap"><table class="reftable an-table" id="anNumTable" translate="no" hidden=""></table></div>
             </div>
-            <div class="an-pane" id="anPaneDoubts" role="tabpanel" aria-labelledby="anTabDoubts" hidden>
-              <p class="an-small" data-i="doubtsLead"></p>
-              <div id="anDoubtList" translate="no"></div>
-              <div class="toolbar an-bar">
-                <select id="anListKind" aria-label="Type"></select>
-                <span class="an-mono an-small" id="anListToken"></span>
-                <button class="tbtn" type="button" id="anListAnon" data-i="listAnon"></button>
-                <button class="tbtn" type="button" id="anListIgnore" data-i="listIgnore"></button>
-              </div>
-            </div>
-            <div class="an-pane" id="anPaneReport" role="tabpanel" aria-labelledby="anTabReport" hidden>
+            <div class="an-pane" id="anPaneReport" role="tabpanel" aria-labelledby="anTabReport" hidden="">
               <ul class="an-report" id="anReport"></ul>
-              <button class="tbtn" type="button" id="anDownloadText" data-i="downloadText"></button>
+              <button class="tbtn" type="button" id="anDownloadText" data-i="downloadText">Download the extracted text (.txt)</button>
             </div>
           </div>
         </details>
       </div>
 
       <div class="an-wipe">
-        <button class="tbtn danger" type="button" id="anWipe" data-i="wipe"></button>
-        <span class="an-small" data-i="wipeNote"></span>
+        <button class="tbtn danger" type="button" id="anWipe" data-i="wipe">Clear everything</button>
+        <span class="an-small" data-i="wipeNote">Empties everything and forgets the hidden names. Closing the tab does the same.</span>
       </div>
     </div>
   </section>
@@ -307,61 +321,61 @@
        constater avec son navigateur, et on dit franchement ce qui reste hors de portée. -->
   <section class="alt" id="verifier">
     <div class="wrap">
-      <p class="kicker" data-i="vKicker"></p>
-      <h2 class="title" data-i="vTitle"></h2>
-      <p class="lead" data-i="vLead"></p>
+      <p class="kicker" data-i="vKicker">Don't take our word for it</p>
+      <h2 class="title" data-i="vTitle">How to check that nothing is sent</h2>
+      <p class="lead" data-i="vLead">A page that claims it sends nothing has not proved it. Your browser can show it.</p>
       <ol class="an-steps">
-        <li data-i="v1"></li>
-        <li data-i="v2"></li>
-        <li><span data-i="v3"></span>
+        <li data-i="v1"><b>The Network tab.</b> Open the developer tools (F12), <b>Network</b> tab, tick « Preserve log », then anonymize a text or a file: no request appears after the page has loaded.</li>
+        <li data-i="v2"><b>Flight mode.</b> Load the page, turn off Wi-Fi or switch to flight mode, then use the tool: it works, since it needs nothing it does not already have.</li>
+        <li><span data-i="v3"><b>The browser's refusal.</b> In the <b>Console</b> tab of the developer tools, paste this command, which tries to reach www.lbitcloud.com:</span>
           <code class="an-cmd an-mono" id="anProbe" translate="no">fetch("https://www.lbitcloud.com/")</code>
-          <button class="tbtn" type="button" id="anProbeCopy" data-i="copyCmd"></button>
+          <button class="tbtn" type="button" id="anProbeCopy" data-i="copyCmd">Copy the command</button>
           <span class="an-small" id="anProbeStatus" role="status" aria-live="polite"></span>
-          <p class="an-note" data-i="v3b"></p>
+          <p class="an-note" data-i="v3b">The browser refuses it before it leaves, with a message quoting the rule <code>connect-src 'none'</code>: on this page it forbids any connection a script starts, to any server, ours included. The browser enforces it, not the page's code.</p>
         </li>
-        <li data-i="v4"></li>
-        <li data-i="v5"></li>
+        <li data-i="v4"><b>The headers.</b> In the Network tab, click the page itself, then « Response headers »: the <code>Content-Security-Policy</code> rule is there, with <code>connect-src 'none'</code>.</li>
+        <li data-i="v5"><b>Storage.</b> <b>Application</b> tab (Chrome, Edge) or <b>Storage</b> (Firefox): no cookie, no database, and nothing you typed. At most, the language and theme choice another page of the site remembered — this one writes nothing.</li>
       </ol>
 
       <!-- offline:begin — LA VERSION HORS LIGNE. scripts/build-anonymizer-offline.mjs fabrique le fichier à
            partir de cette page et RETIRE ce bloc de sa copie : le fichier ne peut pas contenir sa
            propre empreinte. Le script écrit ensuite l'empreinte ci-dessous ; ne pas la modifier à la main. -->
       <div class="an-offline" id="anOffline">
-        <h3 class="an-h3" data-i="offT"></h3>
-        <p class="an-offlead" data-i="offLead"></p>
-        <p><a class="an-go an-get" href="anonymizer-offline.html" download="anonymizer-offline.html" data-i="offGet"></a></p>
-        <p class="an-small" data-i="offHashL"></p>
+        <h3 class="an-h3" data-i="offT">The offline version</h3>
+        <p class="an-offlead" data-i="offLead">The same tool, in a single HTML file: download it once, open it from your disk, and it works without a connection. It no longer depends on what this site serves tomorrow — and you can check that it is the one we publish.</p>
+        <p><a class="an-go an-get" href="anonymizer-offline.html" download="anonymizer-offline.html" data-i="offGet">Download the offline version</a></p>
+        <p class="an-small" data-i="offHashL">Its SHA-256 fingerprint:</p>
         <p>
-          <code class="an-cmd an-mono an-hash" id="anHash" translate="no">aa9a36f1891c940e33d1ba6e004d98cfb183960cb3a10fdcb05adaffc9847f1f</code>
-          <button class="tbtn" type="button" id="anHashCopy" data-i="offCopy"></button>
+          <code class="an-cmd an-mono an-hash" id="anHash" translate="no">7b797e51043b7960b09970e6f3e49377bd30c137b2c2e7ba036bad1a0f56f249</code>
+          <button class="tbtn" type="button" id="anHashCopy" data-i="offCopy">Copy the fingerprint</button>
           <span class="an-small" id="anHashStatus" role="status" aria-live="polite"></span>
         </p>
-        <p class="an-small" data-i="offCheck"></p>
+        <p class="an-small" data-i="offCheck">Compute the downloaded file's own, and compare:</p>
         <ul class="an-hashcmds">
-          <li><span data-i="offWin"></span> <code class="an-cmd an-mono" translate="no">Get-FileHash .\anonymizer-offline.html -Algorithm SHA256</code></li>
-          <li><span data-i="offMac"></span> <code class="an-cmd an-mono" translate="no">shasum -a 256 anonymizer-offline.html</code></li>
-          <li><span data-i="offLin"></span> <code class="an-cmd an-mono" translate="no">sha256sum anonymizer-offline.html</code></li>
+          <li><span data-i="offWin">Windows (PowerShell)</span> <code class="an-cmd an-mono" translate="no">Get-FileHash .\anonymizer-offline.html -Algorithm SHA256</code></li>
+          <li><span data-i="offMac">macOS</span> <code class="an-cmd an-mono" translate="no">shasum -a 256 anonymizer-offline.html</code></li>
+          <li><span data-i="offLin">Linux</span> <code class="an-cmd an-mono" translate="no">sha256sum anonymizer-offline.html</code></li>
         </ul>
         <!-- Le seul lien de la page qui sort du site : là où l'empreinte et le code sont publiés
              ailleurs que chez nous. anonymizer.test.ts n'en accepte pas d'autre. -->
-        <p><a class="an-repo" href="https://github.com/LB-IT-Cloud/anonymizer" rel="noopener noreferrer" data-i="offRepo"></a></p>
-        <p class="an-small" data-i="offWhy"></p>
+        <p><a class="an-repo" href="https://github.com/LB-IT-Cloud/anonymizer" rel="noopener noreferrer" data-i="offRepo">The source code and the same fingerprint, on GitHub</a></p>
+        <p class="an-small" data-i="offWhy">A fingerprint shown by this site does not protect against a compromised site: that is why it is also published on GitHub, with the code that produces the file. For a sensitive client, keep the checked file on your own intranet.</p>
       </div>
       <!-- offline:end -->
 
-      <h3 class="an-h3" data-i="limT"></h3>
+      <h3 class="an-h3" data-i="limT">What stays out of reach</h3>
       <ul class="an-limits">
-        <li data-i="lim1"></li>
-        <li data-i="lim2"></li>
-        <li data-i="lim3"></li>
-        <li data-i="lim4"></li>
-        <li data-i="lim5"></li>
+        <li data-i="lim1"><b>The tool does not catch everything.</b> It replaces what you hide and what its patterns recognise; a forgotten name goes through. Read it, and look at the orange words.</li>
+        <li data-i="lim2"><b>Your browser's extensions</b> can read the content of a page, this one included. On a shared computer, close the tab when you are done.</li>
+        <li data-i="lim3"><b>Pictures are not read.</b> A screenshot in a document keeps what it shows, unless you have it replaced with a grey block — the default setting.</li>
+        <li data-i="lim4"><b>The page served tomorrow may differ from today's.</b> The security policy holds for the page in front of you. That is why the offline version above exists: a file you keep, which does not change, and whose fingerprint is published here and on GitHub, with the source code.</li>
+        <li data-i="lim5"><b>No promise of compliance.</b> The tool reduces the risk of sharing confidential data; it does not make a document anonymous in the GDPR sense, and the decision to share remains yours.</li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer id="siteFooter"></footer>
+<footer id="siteFooter" class="site"><div class="wrap"><span>© 2026 LB IT Cloud SAS</span><span>Entris and eXact are distributed by resellers.</span><span class="sep"></span><a href="contact.html">Contact</a><a href="product-licensing.html">Licensing</a><a href="legal-notice.html">Legal notice</a></div></footer>
 
 <!-- Un module : il importe le moteur pour la restauration, et confie le reste au Web Worker. -->
 <script type="module" src="anonymizer.js"></script>

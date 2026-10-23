@@ -166,6 +166,7 @@ window.LB_EN = {
   "exact-inventory-fr.html": "exact-inventory.html",
   "legal-notice-fr.html": "legal-notice.html",
   "product-licensing-fr.html": "product-licensing.html",
+  "free-tools-terms-fr.html": "free-tools-terms.html",
   "knowledge-fr.html": "knowledge.html",
   "wu-scan-source-kb36495448-fr.html": "wu-scan-source-kb36495448.html",
   "whfb-cloud-kerberos-trust-fr.html": "whfb-cloud-kerberos-trust.html",

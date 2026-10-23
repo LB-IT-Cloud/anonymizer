@@ -11,11 +11,15 @@
    permet de dire « coupez le réseau, l'outil fonctionne » sans exception.
    --------------------------------------------------------------------------- */
 
-import { anonymiser, anonymiserVtt, creerAnonymiseur, doutes, motsEnMajuscules } from './anonymizer-engine.js';
+import { anonymiser, anonymiserVtt, creerAnonymiseur, doutes, lireDico, motsEnMajuscules } from './anonymizer-engine.js';
 import { traiterOffice } from './anonymizer-office.js';
 
-/** Ce qu'il faut à l'interface pour montrer un remplacement : où, quoi, et de quel genre. */
-const versSpan = (r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace });
+/** Ce qu'il faut à l'interface pour montrer un remplacement : où, quoi, de quel genre, et ce qui était là. */
+const versSpan = (r) => ({ sd: r.sd, sf: r.sf, type: r.type, jeton: r.remplace, origine: r.origine });
+
+/* Les doutes ne retiennent ni ce que l'utilisateur vient de laisser dans la page, ni ce que la liste
+   dit de laisser (« laisser: … », 1.0.5) : une liste rechargée à l'atelier suivant les tait aussi. */
+const laisses = (d) => [...(d.ignorer ?? []), ...lireDico(d.dico).laisses];
 
 function traiterTexte(d) {
   const { texte, vtt, code } = d.source;
@@ -31,7 +35,7 @@ function traiterTexte(d) {
       office: false,
       texte: res.texte,
       spans: res.remplacements.map(versSpan),
-      doutes: doutes(res.texte, { majuscules: d.options.majuscules, ignorer: d.ignorer, ambigus: res.ambigus, code }),
+      doutes: doutes(res.texte, { majuscules: d.options.majuscules, ignorer: laisses(d), ambigus: res.ambigus, code }),
       correspondance: res.correspondance,
       compte: [...res.compte],
       arrondis,
@@ -96,7 +100,7 @@ async function traiterFichierOffice(d, progression) {
       texte,
       spans,
       titres: exclure,
-      doutes: doutes(texte, { majuscules: d.options.majuscules, ignorer: d.ignorer, exclure, ambigus }),
+      doutes: doutes(texte, { majuscules: d.options.majuscules, ignorer: laisses(d), exclure, ambigus }),
       rapport: r.rapport,
       correspondance: corr,
       compte: [...compte],

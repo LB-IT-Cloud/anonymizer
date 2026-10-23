@@ -29,6 +29,7 @@ The tool promises that **nothing you give it leaves your browser and nothing is 
 | File | What it is |
 |---|---|
 | `anonymizer-engine.js` | the engine: pure, no DOM, no network, no storage |
+| `anonymizer-words.js` | the everyday vocabulary that tells the doubts a word is a word — data only, written for the tool |
 | `anonymizer-office.js` | `.docx` / `.pptx` / `.xlsx` in their own format, with the browser's own ZIP compression |
 | `anonymizer-process.js`, `anonymizer-worker.js` | one request end to end, in a Web Worker (or in the page if the worker cannot start) |
 | `anonymizer.js`, `anonymizer.css` | the interface |

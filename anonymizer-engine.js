@@ -26,15 +26,26 @@
    Les caractères U+E000 et U+E001 de masquerVtt étaient INVISIBLES dans le cahier des
    charges, et une copie à l'œil les aurait perdus : sans eux, la restauration remplace
    chaque nombre du texte par une ligne de minutage. Ils sont écrits ici en \u, exprès.
+
+   Son seul import, anonymizer-words.js, est un module de données aussi pur que lui : le
+   vocabulaire courant qui dit aux doutes qu'un mot est un mot (1.0.5).
    --------------------------------------------------------------------------- */
+
+import { motCourant } from './anonymizer-words.js';
 
 /* 1.0.1 (09/10/2026) : la même mécanique, dans le modèle « Signalétique » et les palettes du site —
    une version de plus parce que le fichier hors ligne, qui embarque les styles, a changé d'empreinte.
    1.0.2 (11/10/2026) : la même mécanique encore, pour la même raison — le design d'origine remis
    par Clément, puis sans l'étiquette à code-barres ni le tirage des couleurs au hasard.
    1.0.3 (12/10/2026) : la même mécanique toujours — le bleu outremer seul et l'orange vif de
-   Le Corbusier à la place des palettes WGSN, et quatre usages de police au lieu de neuf. */
-export const VERSION = '1.0.3';
+   Le Corbusier à la place des palettes WGSN, et quatre usages de police au lieu de neuf.
+   1.0.4 (18/10/2026) : le moteur change enfin — un mot de passe écrit en phrase (« Le mot de passe
+   est … », « password for svc-backup: … ») est masqué, et les mots qui ouvrent une phrase d'e-mail
+   (« Depuis », « Répondez ») ne sont plus des doutes.
+   1.0.5 (23/10/2026) : un mot courant n'est plus un doute pour sa seule majuscule (« Computer »,
+   « Internet », « Problème », « Chine ») — anonymizer-words.js —, et la liste dit ce qu'il faut
+   laisser tel quel (« laisser: … »), que ce soit un doute ou une valeur qu'un motif masquait. */
+export const VERSION = '1.0.5';
 
 const DOMAINES_PUBLICS = [
   'microsoft.com', 'windows.net', 'office.com', 'office365.com',
@@ -81,9 +92,34 @@ const NAMESPACES = new Set(['system', 'microsoft', 'mscorlib', 'newtonsoft']);
    secrets, mais « bypass= » ou « OAuth= » n'en sont pas — les mots courts ne prennent rien devant eux. */
 const SECRETS_LONGS = String.raw`password|passwd|pwd|passphrase|secret|api_?key|access_?key|secret_?key|account_?key|private_?key|token|sas_?token`;
 const SECRETS_COURTS = String.raw`pass|auth|authorization|mdp|mot\s+de\s+passe`;
+/* Une valeur s'arrête à l'espace ; elle ne finit pas sur un point, deux-points ou une parenthèse
+   fermante, qui terminent la phrase autour d'elle : « Mot de passe : X. » garde son point. */
+const VALEUR = String.raw`[^\s"'<>;,&«»“”]`;
+const VALEUR_FIN = String.raw`[^\s"'<>;,&«»“”.:)]`;
+
+/* LES MOTS DE PASSE ÉCRITS EN PHRASE (1.0.4, 18/10/2026). Un e-mail n'écrit pas « password= » :
+   il écrit « Le mot de passe est … », « Mot de passe du compte de service : … », « The password
+   for svc-backup is … ». Le nom, jusqu'à six mots qui le précisent, puis « : » ou un verbe d'état
+   — et la valeur n'est prise que si elle a l'air d'un mot de passe : un chiffre, ou un symbole
+   qui n'est pas la ponctuation de la phrase. Sans cette condition, « le mot de passe est expiré »
+   ou « Mot de passe oublié : cliquez ici » perdraient un mot. Le prix : un mot de passe fait de
+   lettres seules, écrit en phrase, passe — la forme « Mot de passe : … » le prend toujours. Une
+   date n'est pas un mot de passe : « Password last set: 12/10/2026 » reste lisible. */
+const NOMS_PHRASE = String.raw`mot\s+de\s+passe|mdp|pass(?:word|wd|phrase)|pwd|secret`;
+const PRECISION = String.raw`[^\S\r\n]+\(?[\p{L}\p{N}_@$\\-]+(?:['’.\/][\p{L}\p{N}_@$\\-]+)*\)?`;
+const VERBE_ETAT = String.raw`est|sera|serait|était|reste|devient|c['’]est|is|was|will\s+be|would\s+be|remains|stays`
+  + String.raw`|(?:a\s+été\s+|has\s+been\s+)?(?:changé|modifié|réinitialisé|remplacé|défini|fixé|mis|set|changed|reset|updated)\s+(?:en|à|par|sur|to)`;
+const MOT_DE_PASSE_EN_PHRASE =
+  String.raw`(?<=[\s:=«“"'])(?![$(@{%])(?!\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,4}(?![\p{L}\p{N}]))`
+  + String.raw`(?=${VALEUR}*?(?:\p{N}|[#$%*+=@^_~|\\\/]|[!?]${VALEUR}))`
+  + String.raw`(?<=\b(?:${NOMS_PHRASE})(?:${PRECISION}){0,6}`
+  + String.raw`(?:[^\S\r\n]*[:=]\s*|[^\S\r\n]*,?[^\S\r\n]+(?:${VERBE_ETAT})(?:[^\S\r\n]+(?:désormais|maintenant|toujours|now|still))?[^\S\r\n]*:?[^\S\r\n]*)`
+  + String.raw`[«“"']?[^\S\r\n]*)${VALEUR}{3,}${VALEUR_FIN}`;
 const SECRET = [
   // une valeur après un nom sensible : password=…, "client_secret": "…", DbPwd=…;
-  String.raw`(?<=(?:\b[\w-]*?(?:${SECRETS_LONGS})|\b(?:${SECRETS_COURTS}))["']?\s*[:=]\s*["']?)(?![$(@{%])(?!(?:bearer|basic|negotiate|ntlm|digest)\b)[^\s"'<>;,&]{4,}`,
+  String.raw`(?<=(?:\b[\w-]*?(?:${SECRETS_LONGS})|\b(?:${SECRETS_COURTS}))["']?\s*[:=]\s*["']?)(?![$(@{%])(?!(?:bearer|basic|negotiate|ntlm|digest)\b)[^\s"'<>;,&]{3,}${VALEUR_FIN}`,
+  // le même, écrit en phrase : « Le mot de passe est … », « password for svc-backup: … »
+  MOT_DE_PASSE_EN_PHRASE,
   // PowerShell : ConvertTo-SecureString "…" -AsPlainText, -Password "…", $password = "…"
   String.raw`(?<=ConvertTo-SecureString\s+(?:-String\s+)?["'])[^"'\r\n]+(?=["'])`,
   String.raw`(?<=-(?:Password|Secret|ClientSecret|Token|ApiKey|AccessKey|Pwd)\s+["'])[^"'\r\n]+(?=["'])`,
@@ -188,18 +224,32 @@ function motifTerme(terme) {
     .join('\\s+');
 }
 
+/* CE QUI SE LAISSE TEL QUEL (1.0.5). Julien, 23/10/2026 : ce qu'on « laisse » dans la bulle doit
+   rester laissé au prochain atelier, et ce qu'on « démasque » aussi. La liste le dit d'une ligne :
+   « laisser: Computer ; Radius ; 10.0.0.1 » (« keep: » sur la page anglaise, les deux se lisent).
+   Ces termes ne sont plus des doutes, et aucun motif automatique ne les remplace — mais ce que le
+   dictionnaire nomme dedans part toujours. Une version antérieure de l'outil ignore la ligne, avec
+   un avertissement : elle n'a pas de « = ». */
+const LIGNE_LAISSER = /^(?:laisser|keep)\s*:\s*(.*)$/i;
+
 /** Lit le texte du dictionnaire. */
 export function lireDico(contenu) {
   const termes = new Map(); // clé normalisée -> jeton
   const canon = new Map(); // jeton -> valeur remise par la restauration (1re variante de la 1re ligne)
   const variantes = [];
   const regexPerso = [];
+  const laisses = [];
   const avertissements = [];
   // La même chose, structurée, pour que l'interface la dise dans la langue de la page.
   const avertissementsDetail = [];
   contenu.split(/\r?\n/).forEach((ligne, i) => {
     const lg = ligne.trim();
     if (lg === '' || lg.startsWith('#')) return;
+    const ml = LIGNE_LAISSER.exec(lg);
+    if (ml) {
+      for (const v of ml[1].split(';')) if (v.trim()) laisses.push(v.trim().normalize('NFC'));
+      return;
+    }
     const eq = lg.indexOf('=');
     if (eq < 0) {
       avertissements.push(`ligne ${i + 1} ignorée (pas de « = ») : ${lg}`);
@@ -225,7 +275,7 @@ export function lireDico(contenu) {
         if (k === 0 && !canon.has(jeton)) canon.set(jeton, t);
       });
   });
-  return { termes, canon, variantes, regexPerso, avertissements, avertissementsDetail };
+  return { termes, canon, variantes, regexPerso, laisses, avertissements, avertissementsDetail };
 }
 
 function hoteDe(valeur) {
@@ -290,17 +340,20 @@ const SIGLES = new Set((
   'NB PS OK KO FYI RAS RDV TTC HT CA PDG DG DRH DAF SAS SARL SA EURL SIRET SIREN TVA IBAN BIC RIB NIR URSSAF'
 ).split(/\s+/).map((s) => s.toUpperCase()));
 
-/** Les mots tout en majuscules d'un texte, hors sigles techniques et hors mots vus en minuscules. */
+/** Les mots tout en majuscules d'un texte, hors sigles techniques, mots vus en minuscules et mots
+    courants (1.0.5 : « ERROR », « FAILED » ou « COMPUTER » ne nomment personne — « PETIT », si). */
 export function motsEnMajuscules(texte) {
   const t = texte.replace(/\[[A-Z0-9_]+\]/g, ' ');
   const rx = /(?<![\p{L}\p{M}\p{N}_\-.\\\/$@])[\p{L}][\p{L}\p{M}]{2,}(?![\p{L}\p{M}\p{N}_]|[-.][\p{L}\p{N}])/gu;
   const mots = t.match(rx) ?? [];
   const bas = new Set(mots.filter((w) => w === w.toLowerCase()).map((w) => norm(w)));
   const vus = new Set();
+  const courants = new Set();
   for (const w of mots) {
-    if (w !== w.toUpperCase() || w === w.toLowerCase()) continue;
+    if (w !== w.toUpperCase() || w === w.toLowerCase() || vus.has(w) || courants.has(w)) continue;
     if (SIGLES.has(w) || bas.has(norm(w))) continue;
-    vus.add(w);
+    if (motCourant(w)) courants.add(w);
+    else vus.add(w);
   }
   return [...vus];
 }
@@ -444,6 +497,8 @@ export function creerAnonymiseur(dicoTexte, options = {}) {
   // Les jetons que le dictionnaire écrit lui-même : la numérotation automatique part après eux,
   // sinon un [EMAIL_1] écrit à la main et un [EMAIL_1] attribué par le moteur se mélangeraient.
   const jetonsDuDico = [...new Set(dico.termes.values())];
+  // Ce que la liste dit de laisser tel quel : aucun motif ne le remplace, le dictionnaire si.
+  const laisses = new Set(dico.laisses.map(norm));
 
   function executer(texte, correspondance = {}, { avecSuspects = true } = {}) {
     texte = texte.normalize('NFC');
@@ -486,8 +541,28 @@ export function creerAnonymiseur(dicoTexte, options = {}) {
     let out = '';
     let pos = 0;
     const pousser = (debut, fin, rep, type) => {
-      remplacements.push({ debut, fin, remplace: rep, type, sd: out.length, sf: out.length + rep.length });
+      remplacements.push({ debut, fin, remplace: rep, type, sd: out.length, sf: out.length + rep.length, origine: texte.slice(debut, fin) });
       out += rep;
+    };
+
+    /* UNE VALEUR GARDÉE N'EST PAS UNE ZONE FRANCHE : une URL publique, ou ce que la liste dit de
+       laisser. Le moteur de référence laissait une URL publique entière, et le dictionnaire n'y
+       entrait plus : « https://github.com/contoso/… » gardait le nom du client que le dictionnaire
+       venait de remplacer partout ailleurs. La valeur reste ; ce que le dictionnaire et les motifs
+       personnels trouvent dedans part — sauf ce qui est laissé, lui aussi. */
+    const garderTel = (valeur, debut) => {
+      if (!rxInterne) { out += valeur; return; }
+      let p = 0;
+      for (const s of valeur.matchAll(rxInterne)) {
+        if (s[0] === '') continue;
+        const g = nomsInternes.find((n) => s.groups[n] !== undefined);
+        if (g !== 'dico' && laisses.has(norm(s[0]))) continue;
+        out += valeur.slice(p, s.index);
+        const rep = g === 'dico' ? jetonDico(s[0]) : jetonAuto(prefixes.get(g), s[0]);
+        pousser(debut + s.index, debut + s.index + s[0].length, rep, 'jeton');
+        p = s.index + s[0].length;
+      }
+      out += valeur.slice(p);
     };
 
     for (const m of rx ? texte.matchAll(rx) : []) {
@@ -499,6 +574,10 @@ export function creerAnonymiseur(dicoTexte, options = {}) {
       pos = fin;
       if (groupe === 'dico') {
         pousser(debut, fin, jetonDico(m[0]), 'jeton');
+        continue;
+      }
+      if (laisses.has(norm(m[0]))) {
+        garderTel(m[0], debut);
         continue;
       }
       if (groupe === 'num') {
@@ -513,26 +592,8 @@ export function creerAnonymiseur(dicoTexte, options = {}) {
         continue;
       }
       const pfx = prefixes.get(groupe);
-      const laisser = (pfx === 'URL' || pfx === 'DOMAINE') && estPublic(m[0]);
-      if (!laisser) {
-        pousser(debut, fin, jetonAuto(pfx, m[0]), 'jeton');
-        continue;
-      }
-      /* UNE URL PUBLIQUE N'EST PAS UNE ZONE FRANCHE. Le moteur de référence la laissait
-         entière, et le dictionnaire n'y entrait plus : « https://github.com/contoso/… »
-         gardait le nom du client que le dictionnaire venait de remplacer partout ailleurs.
-         L'hôte reste ; ce que le dictionnaire et les motifs personnels trouvent dedans part. */
-      if (!rxInterne) { out += m[0]; continue; }
-      let p = 0;
-      for (const s of m[0].matchAll(rxInterne)) {
-        if (s[0] === '') continue;
-        out += m[0].slice(p, s.index);
-        const g = nomsInternes.find((n) => s.groups[n] !== undefined);
-        const rep = g === 'dico' ? jetonDico(s[0]) : jetonAuto(prefixes.get(g), s[0]);
-        pousser(debut + s.index, debut + s.index + s[0].length, rep, 'jeton');
-        p = s.index + s[0].length;
-      }
-      out += m[0].slice(p);
+      if ((pfx === 'URL' || pfx === 'DOMAINE') && estPublic(m[0])) garderTel(m[0], debut);
+      else pousser(debut, fin, jetonAuto(pfx, m[0]), 'jeton');
     }
     out += texte.slice(pos);
 
@@ -540,8 +601,9 @@ export function creerAnonymiseur(dicoTexte, options = {}) {
       texte: out,
       compte, // Map jeton -> nombre
       // Pour .docx/.pptx/.xlsx : positions [debut, fin[ dans le texte d'entrée normalisé en NFC, triées,
-      // sans chevauchement ; [sd, sf[ est la même chose dans le texte de sortie.
-      remplacements, // [{ debut, fin, remplace, type: 'jeton' | 'nombre', sd, sf }]
+      // sans chevauchement ; [sd, sf[ est la même chose dans le texte de sortie ; `origine`, ce qui
+      // était là (l'interface le montre quand on clique un jeton pour le démasquer).
+      remplacements, // [{ debut, fin, remplace, type: 'jeton' | 'nombre', sd, sf, origine }]
       ambigus, // [{ debut, fin, sd, sf, texte }]
       correspondance: corr, // à proposer en téléchargement (JSON), jamais stockée côté serveur
       suspects: avecSuspects ? suspects(out) : [],
@@ -718,7 +780,17 @@ const MOTS_COURANTS = new Set((
   // les mentions d'un document — et « Auteur », le nom que l'outil donne lui-même aux auteurs
   'Contact Contacts Responsable Responsables Ajouté Ajoutée Modifié Supprimé Préparé Rédigé Validé Relu Confidentiel Confidentielle Interne Brouillon ' +
   'Source Sources Postes Utilisateurs Auteur Auteurs Total Page Pages Tableau Figure Légende Sommaire Introduction Commentaire Commentaires Réponse ' +
-  'Author Authors Prepared Added Modified Deleted Confidential Internal Draft Table Contents Learn More Comment Comments Reply Version'
+  'Author Authors Prepared Added Modified Deleted Confidential Internal Draft Table Contents Learn More Comment Comments Reply Version ' +
+  /* ce qui ouvre une phrase d'e-mail (18/10/2026 : « Depuis ce matin… », « Répondez-moi sur… »).
+     Pas de règle sur la terminaison : « -ez » ferait taire Lopez ou Martinez. Ni Petit, ni Can,
+     ni Will, ni Per, ni Best, ni Hope : ce sont aussi des noms. */
+  'Depuis Pendant Malgré Concernant Afin Lors Dès Hier Demain Aujourd Maintenant Bientôt Ici Actuellement Désormais ' +
+  'Normalement Heureusement Malheureusement Également Notamment Pourtant Cependant Toutefois Néanmoins Sauf Bref Surtout ' +
+  'Vraiment Évidemment Justement Simplement Seulement Finalement Désolé Désolée Pouvez Pourriez Pourrais Pourrait Peux ' +
+  'Avez Êtes Sommes Suis Savez Sais Tenez Tiens Répondez Réponds Confirmez Indiquez Précisez Transmettez Rappelez Vérifiez ' +
+  'Utilisez Connectez Ouvrez Lancez Redémarrez Changez Saisissez Entrez Tapez Copiez Collez Supprimez Ajoutez Installez Essayez Patientez ' +
+  'Since During Hey Dear Regards Cheers Kind Could Would Should Let Respond Unfortunately Currently However Meanwhile Tonight ' +
+  'From With Without For About Regarding Following Attached Did Does Have Has Are Were Was Use Open Restart Reset Change Enter Type Copy Paste Try Wait Keep Make Sent'
 ).split(/\s+/));
 
 /* Produits, éditeurs et termes qu'un texte d'informatique écrit avec une capitale sans qu'ils
@@ -740,6 +812,13 @@ const MOTS_CONNUS = new Set((
 
 const EXCLUS_IDENTIFIANT = /^(?:KB\d+|CVE-\d+-\d+|MS\d{2}-\d+|RFC\d+|ISO\d+|SHA-?\d+|MD5|UTF-?(?:8|16|32)|x64|x86|ARM64|AMD64|Win(?:32|64)(?:_\w+)?|Windows(?:7|8|10|11|XP)|W1[01]|IPv[46]|TLS1\d*|HTTP\d|M365|O365|Office365|Microsoft365|Base64|U?Int\d+|Float\d+|H26[45]|MP[34]|Server20\d\d|SQL20\d\d|v\d.*|0x[0-9a-f]+|CIM_\w+|MSFT_\w+|Win32_\w+|ES20\d\d|ECMAScript\d*)$/i;
 const EXCLUS_COMPTE = /^(?:HK[A-Z_]+|NT|AUTHORITY|BUILTIN|SERVICE|APPPOOL|WINDOWS|SYSTEM32|PROGRAM|SOFTWARE|SYSTEM|HARDWARE|SAM|SECURITY|CONTROLSET\d*|CURRENTCONTROLSET|POLICIES|MICROSOFT|USERS|DEFAULT)$/;
+
+/** Un mot au milieu d'une phrase : ni en tête de ligne, ni après un point, deux-points ou une puce. */
+function auMilieu(texte, i) {
+  let k = i - 1;
+  while (k >= 0 && /[ \t ]/.test(texte[k])) k--;
+  return k >= 0 && !/[\n\r.!?:…•·*#>|–—)-]/.test(texte[k]);
+}
 
 /**
  * Les doutes du texte de sortie : [{ debut, fin, texte, type }], triés, sans chevauchement.
@@ -795,13 +874,54 @@ export function doutes(texte, { majuscules = 'signaler', ignorer = [], exclure =
       ajouter(m.index, m.index + m[0].length, type);
     }
   };
-  if (majuscules === 'signaler') chercherMots(motsEnMajuscules(texte), 'majuscules');
-  chercherMots(
-    suspects(texte, 1000)
-      .map((s) => s.mot)
-      .filter((w) => !MOTS_COURANTS.has(w) && !MOTS_CONNUS.has(w) && !(code && /^\p{Lu}\p{Ll}+\p{Lu}/u.test(w))),
-    'nom',
-  );
+  /* UNE ADRESSE EN CLAIR N'EST PAS UN MOT EN MINUSCULES (1.0.5). Un mot vu en minuscules ailleurs
+     n'est pas un doute — mais « karim.benali@contoso.com », qu'on peut désormais démasquer, faisait
+     taire « Karim Benali » partout. Les adresses, les URL et les noms à points ne témoignent plus. */
+  const sansAdresses = texte.replace(/[\p{L}\p{N}_.+-]+@[\p{L}\p{N}_.-]+|https?:\/\/[^\s<>"')\]]+|[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)+/gu, ' ');
+  if (majuscules === 'signaler') chercherMots(motsEnMajuscules(sansAdresses), 'majuscules');
+
+  /* LES MOTS COURANTS NE SONT PLUS DES NOMS (1.0.5). Julien, 23/10/2026 : « Computer », « Internet »,
+     « Radius », « Chine » étaient en orange pour leur seule majuscule. Un mot du vocabulaire
+     (anonymizer-words.js) n'est plus un doute — sauf là où il fait partie d'un nom :
+       - juste après un nom en doute, il en est la suite : « Karim Lumière », où Lumière est un nom
+         de famille ;
+       - au milieu d'une phrase, collé à un nom en doute, il en est une partie : « le Groupe Fabrikam » ;
+       - au milieu d'une phrase, deux mots courants qui se suivent dont l'un n'est que français ont
+         la forme d'une raison sociale : « la Société Générale ». Les suites anglaises (« Connect
+         Sync », « Shared Mailboxes ») sont la façon dont un texte d'informatique écrit les noms de
+         fonctions, et restent muettes. */
+  const nomsEnDoute = [];
+  const courants = [];
+  for (const { mot } of suspects(sansAdresses, 1000)) {
+    if (MOTS_COURANTS.has(mot) || MOTS_CONNUS.has(mot) || (code && /^\p{Lu}\p{Ll}+\p{Lu}/u.test(mot))) continue;
+    (motCourant(mot) ? courants : nomsEnDoute).push(mot);
+  }
+  chercherMots(nomsEnDoute, 'nom');
+  if (courants.length) {
+    const alt = [...new Set(courants)].sort((a, b) => b.length - a.length).map(echapper).join('|');
+    const elements = [
+      ...out.filter((d) => d.type === 'nom' || d.type === 'majuscules').map((d) => ({ debut: d.debut, fin: d.fin, nom: true })),
+      ...[...texte.matchAll(new RegExp(`${avant}(?:${alt})${apres}`, 'gu'))]
+        .map((m) => ({ debut: m.index, fin: m.index + m[0].length, mot: m[0], nom: false }))
+        .filter((e) => libre(e.debut, e.fin)),
+    ].sort((a, b) => a.debut - b.debut);
+    const garder = [];
+    for (let i = 0; i < elements.length; ) {
+      let j = i;
+      while (j + 1 < elements.length && elements[j + 1].debut === elements[j].fin + 1 && /[  ]/.test(texte[elements[j].fin])) j++;
+      const suite = elements.slice(i, j + 1);
+      i = j + 1;
+      if (suite.length < 2) continue;
+      const milieu = auMilieu(texte, suite[0].debut);
+      const avecNom = suite.some((e) => e.nom);
+      suite.forEach((e, k) => {
+        if (e.nom) return;
+        if ((k > 0 && suite[k - 1].nom) || (milieu && avecNom)) garder.push(e);
+      });
+      if (milieu && !avecNom && suite.some((e) => motCourant(e.mot) === 'fr')) garder.push(...suite);
+    }
+    for (const e of garder) ajouter(e.debut, e.fin, 'nom');
+  }
 
   out.sort((a, b) => a.debut - b.debut);
 

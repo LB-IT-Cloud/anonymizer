@@ -64,7 +64,7 @@ const D = {
   legRep:      ["remplacé", "replaced"],
   legNum:      ["arrondi", "rounded"],
   legDoubt:    ["à vérifier", "to check"],
-  legHint:     ["Cliquez un mot orange pour décider, ou sélectionnez n'importe quel texte pour le masquer.", "Click an orange word to decide, or select any text to hide it."],
+  legHint:     ["Cliquez un mot orange pour décider, un mot masqué pour le démasquer, ou sélectionnez n'importe quel texte pour le masquer.", "Click an orange word to decide, a hidden word to unhide it, or select any text to hide it."],
   copy:        ["Copier", "Copy"],
   downloadMap: ["Correspondance", "Mapping"],
   cancel:      ["Annuler", "Cancel"],
@@ -73,7 +73,9 @@ const D = {
   kindL:       ["Masquer comme", "Hide as"],
   bubbleAnon:  ["Masquer partout", "Hide everywhere"],
   bubbleIgnore: ["Laisser", "Leave it"],
+  bubbleUnmask: ["Démasquer partout", "Unhide everywhere"],
   bubbleClose: ["Fermer", "Close"],
+  reviewBack:  ["Revenir au texte", "Back to the text"],
 
   namesT:      ["Noms masqués", "Hidden names"],
   namesLead:   ["Ce que vous avez choisi de masquer. La liste se remplit avec vos clics ; vous pouvez aussi ajouter un nom ici, ou en retirer un.", "What you chose to hide. The list fills up as you click; you can also add a name here, or remove one."],
@@ -83,10 +85,12 @@ const D = {
   dicoLoad:    ["Charger une liste", "Load a list"],
   dicoSave:    ["Enregistrer la liste", "Save the list"],
   dicoExample: ["Voir un exemple", "See an example"],
+  keptT:       ["Laissés tels quels", "Left as they are"],
+  keptLead:    ["Ce que vous avez choisi de laisser : ces termes ne sont plus signalés, ni masqués. Ils sont enregistrés avec la liste.", "What you chose to leave: these terms are no longer flagged, nor hidden. They are saved with the list."],
   rawT:        ["Écrire la liste à la main", "Write the list by hand"],
   dicoPh:      ["[CLIENT] = nom du client ; autre graphie\n[PERSONNE_1] = Prénom Nom ; Prénom", "[CLIENT] = client name ; other spelling\n[PERSON_1] = First Last ; First"],
-  syntaxBody:  ["Une règle par ligne : <code>[JETON] = variante ; autre variante</code>. La comparaison ignore la casse, les accents et les retours à la ligne, et ne prend que des mots entiers. La première variante est celle que la restauration remet. Une expression régulière : <code>regex: PRÉFIXE = motif</code>. Une ligne qui commence par <code>#</code> est un commentaire.",
-                "One rule per line: <code>[TOKEN] = variant ; other variant</code>. Matching ignores case, accents and line breaks, and only takes whole words. The first variant is what restoring puts back. A regular expression: <code>regex: PREFIX = pattern</code>. A line starting with <code>#</code> is a comment."],
+  syntaxBody:  ["Une règle par ligne : <code>[JETON] = variante ; autre variante</code>. La comparaison ignore la casse, les accents et les retours à la ligne, et ne prend que des mots entiers. La première variante est celle que la restauration remet. Une expression régulière : <code>regex: PRÉFIXE = motif</code>. Ce qu'il faut laisser tel quel : <code>laisser: terme ; autre terme</code>. Une ligne qui commence par <code>#</code> est un commentaire.",
+                "One rule per line: <code>[TOKEN] = variant ; other variant</code>. Matching ignores case, accents and line breaks, and only takes whole words. The first variant is what restoring puts back. A regular expression: <code>regex: PREFIX = pattern</code>. What to leave as it is: <code>keep: term ; other term</code>. A line starting with <code>#</code> is a comment."],
 
   optT:          ["Réglages", "Settings"],
   autoT:         ["Reconnu sans liste de noms", "Recognised without a list of names"],
@@ -130,10 +134,9 @@ const D = {
 
   detT:        ["Détails", "Details"],
   tabReps:     ["Remplacements", "Replacements"],
-  tabDoubts:   ["À vérifier", "To check"],
   tabReport:   ["Rapport du fichier", "File report"],
   reveal:      ["Afficher les valeurs d'origine (attention si vous partagez votre écran)", "Show the original values (careful if you are sharing your screen)"],
-  doubtsLead:  ["Cochez plusieurs termes pour les masquer d'un coup sous le même jeton.", "Tick several terms to hide them at once under the same token."],
+  doubtsLead:  ["Tout ce qui est en orange, terme par terme. Cliquez un terme pour le voir dans le texte, ou cochez-en plusieurs pour décider d'un coup.", "Everything in orange, term by term. Click a term to see it in the text, or tick several to decide at once."],
   listAnon:    ["Masquer la sélection", "Hide the selection"],
   listIgnore:  ["Laisser la sélection", "Leave the selection"],
   downloadText: ["Télécharger le texte extrait (.txt)", "Download the extracted text (.txt)"],
@@ -231,8 +234,34 @@ const T = {
   dicoWarn:  ["Ligne {ligne} ignorée (pas de « = ») : {texte}", "Line {ligne} ignored (no « = »): {texte}"],
   dicoRegex: ["Ligne {ligne} : expression régulière invalide — {detail}", "Line {ligne}: invalid regular expression — {detail}"],
   dicoEmptyRx: ["Ligne {ligne} : l'expression correspond à du texte vide, elle remplacerait n'importe quoi", "Line {ligne}: the expression matches empty text, it would replace anything"],
-  already:   ["Déjà remplacé : sélectionnez un texte qui n'est pas encore masqué.", "Already replaced: select a text that is not hidden yet."],
-  tokenNext: ["→ {jeton}", "→ {jeton}"]
+  already:   ["Déjà remplacé : cliquez-le pour le démasquer, ou sélectionnez un texte qui n'est pas encore masqué.", "Already replaced: click it to unhide it, or select a text that is not hidden yet."],
+  tokenNext: ["→ {jeton}", "→ {jeton}"],
+  tokenRange: ["→ {de} … {a}, un par terme", "→ {de} … {a}, one per term"],
+  // ce qui est laissé tel quel, et le mot-clé de sa ligne dans la liste (les deux se lisent partout)
+  noKept:    ["Rien pour l'instant : « Laisser » sur un mot orange, ou « Démasquer » sur un mot masqué, l'ajoute ici.", "Nothing yet: « Leave it » on an orange word, or « Unhide » on a hidden word, adds it here."],
+  keepKw:    ["laisser", "keep"],
+  unkeep:    ["Ne plus laisser « {t} »", "Stop leaving « {t} »"],
+  // la liste « à vérifier », dans la carte du résultat
+  itemPick:  ["Choisir « {t} »", "Pick « {t} »"],
+  itemGo:    ["Voir « {t} » dans le texte", "Show « {t} » in the text"],
+  itemHide:  ["Masquer…", "Hide…"],
+  itemLeave: ["Laisser", "Leave it"],
+  // la bulle d'un mot masqué : d'où vient le masque
+  fromList:  ["masqué par votre liste", "hidden by your list"],
+  fromListV: ["masqué par votre liste, avec : {liste}", "hidden by your list, with: {liste}"],
+  fromAuto:  ["reconnu automatiquement : {quoi}", "recognised automatically: {quoi}"],
+  fromRegex: ["votre expression « {quoi} »", "your expression « {quoi} »"],
+  fromRound: ["arrondi", "rounded"]
+};
+
+/* Ce que chaque motif automatique reconnaît, dit à qui clique un jeton pour le démasquer. */
+const RECONNU = {
+  SECRET: ["mot de passe, clé ou jeton", "password, key or token"], URL: ["adresse web", "web address"],
+  EMAIL: ["adresse e-mail", "e-mail address"], UNC: ["chemin réseau", "network path"],
+  USER: ["nom d'utilisateur dans un chemin", "user name in a path"], DN: ["chemin LDAP", "LDAP path"],
+  COMPTE: ["compte", "account"], GUID: ["GUID", "GUID"], SID: ["SID", "SID"], IP: ["adresse IP", "IP address"],
+  IPV6: ["adresse IPv6", "IPv6 address"], MAC: ["adresse MAC", "MAC address"], TEL: ["numéro de téléphone", "phone number"],
+  DOMAINE: ["nom de domaine", "domain name"], CAPS: ["mot en majuscules", "word in capitals"]
 };
 
 const ERREURS = {
@@ -259,12 +288,15 @@ const ERREURS = {
 };
 
 /* CE QU'ON MASQUE, EN MOTS DE TOUS LES JOURS. Le préfixe du jeton s'en déduit ; personne n'a à
-   savoir ce qu'est un préfixe. */
+   savoir ce qu'est un préfixe. Un logiciel et un service depuis le 23/10/2026, à la demande de
+   Julien : l'outil maison d'un client, ou son service interne, n'est ni une machine ni une société. */
 const GENRES = [
   { k: "personne", l: ["une personne", "a person"], p: ["PERSONNE", "PERSON"] },
   { k: "societe", l: ["une société", "a company"], p: ["SOCIETE", "COMPANY"] },
   { k: "lieu", l: ["un lieu", "a place"], p: ["LIEU", "PLACE"] },
   { k: "machine", l: ["une machine, un serveur", "a machine, a server"], p: ["MACHINE", "MACHINE"] },
+  { k: "logiciel", l: ["un logiciel", "a piece of software"], p: ["LOGICIEL", "SOFTWARE"] },
+  { k: "service", l: ["un service", "a service"], p: ["SERVICE", "SERVICE"] },
   { k: "autre", l: ["autre chose", "something else"], p: ["AUTRE", "OTHER"] }
 ];
 
@@ -369,11 +401,10 @@ const etat = {
   office: null, // un fichier Office déposé : { nom, ext, taille, octets }
   enCours: null, // la source envoyée au traitement, figée au lancement
   resultat: null, // la dernière réponse
-  doutes: [], // ses doutes, moins ceux que l'utilisateur a laissés
-  ignores: new Set(),
+  doutes: [], // ses doutes, moins ceux que la liste dit de laisser
   correspondance: {}, // une correspondance rechargée d'un atelier précédent
   doute: -1,
-  bulle: null, // { texte, type } de ce qui est dans la bulle
+  bulle: null, // { texte, type } d'un doute ou d'une sélection, ou { masque } d'un mot masqué
   codeManuel: false, // la case « c'est du code » touchée à la main : on ne la devine plus
   restCorrespondance: null,
   restSource: null,
@@ -517,13 +548,56 @@ function remplirGenres(select, genre) {
   if (genre) select.value = genre;
 }
 
-/** Ajoute une ligne à la liste et recalcule : c'est ce qui évite de tout saisir à la main. */
+const propresTermes = (termes) => [...new Set(termes.map((t) => String(t).replace(/\s+/g, " ").trim()))].filter((t) => t && !/[;\r\n]/.test(t));
+
+/* Ajoute à la liste une ligne PAR TERME, et recalcule : c'est ce qui évite de tout saisir à la main.
+   Julien, 23/10/2026, après avoir coché deux noms dans la liste « à vérifier » et cliqué « Masquer » :
+   « il me les a nommés tous les deux personne 1. Il faut que chaque personne ait un identifiant
+   unique. » Deux graphies d'une même personne se regroupent dans la liste écrite à la main. */
 function masquer(genre, termes) {
-  const propres = [...new Set(termes.map((t) => t.replace(/\s+/g, " ").trim()))].filter((t) => t && !/[;\r\n]/.test(t));
+  const propres = propresTermes(termes);
   if (!propres.length) return;
-  const jeton = prochainJeton(prefixeDe(genre));
+  // Ce qu'on masque n'est plus laissé : la décision la plus récente l'emporte.
+  const masques = new Set(propres.map(norm));
+  ecrireLaisses(laissesDeLaListe().filter((t) => !masques.has(norm(t))));
   const dico = $("anDico");
-  dico.value = dico.value.replace(/\s*$/, "") + (dico.value.trim() ? "\n" : "") + `${jeton} = ${propres.join(" ; ")}\n`;
+  for (const t of propres) {
+    const jeton = prochainJeton(prefixeDe(genre));
+    dico.value = dico.value.replace(/\s*$/, "") + (dico.value.trim() ? "\n" : "") + `${jeton} = ${t}\n`;
+  }
+  apresListe();
+}
+
+/* CE QUI SE LAISSE TEL QUEL — une ligne de la liste (1.0.5). Julien, 23/10/2026 : ce qu'on laisse
+   doit l'être encore au prochain atelier. Un clic sur « Laisser », ou sur « Démasquer », l'écrit
+   dans la liste, qui s'enregistre avec le reste : « laisser: Computer ; Radius ». */
+const LIGNE_LAISSER = /^\s*(laisser|keep)\s*:/i;
+
+const laissesDeLaListe = () => lireDico($("anDico").value).laisses;
+
+/** Réécrit les termes laissés sur une seule ligne, à la place de la première, avec son mot-clé. */
+function ecrireLaisses(termes) {
+  const lignes = $("anDico").value.split(/\r?\n/);
+  const premiere = lignes.findIndex((l) => LIGNE_LAISSER.test(l));
+  const motCle = premiere >= 0 ? LIGNE_LAISSER.exec(lignes[premiere])[1].toLowerCase() : pick(T.keepKw);
+  const autres = lignes.filter((l) => !LIGNE_LAISSER.test(l));
+  const propres = propresTermes(termes);
+  if (propres.length) {
+    const ligne = `${motCle}: ${propres.join(" ; ")}`;
+    if (premiere >= 0) autres.splice(premiere, 0, ligne);
+    else {
+      while (autres.length && !autres[autres.length - 1].trim()) autres.pop();
+      autres.push(ligne, "");
+    }
+  }
+  $("anDico").value = autres.join("\n");
+}
+
+/** Laisse des termes tels quels — doutes ou valeurs démasquées — et recalcule. */
+function laisser(termes) {
+  const actuels = laissesDeLaListe();
+  const vus = new Set(actuels.map(norm));
+  ecrireLaisses([...actuels, ...propresTermes(termes).filter((t) => !vus.has(norm(t)))]);
   apresListe();
 }
 
@@ -533,7 +607,7 @@ function lignesDeLaListe() {
   const out = [];
   lignes.forEach((l, i) => {
     const t = l.trim();
-    if (!t || t.startsWith("#")) return;
+    if (!t || t.startsWith("#") || LIGNE_LAISSER.test(t)) return;
     const eq = t.indexOf("=");
     if (eq < 0) return;
     out.push({ i, gauche: t.slice(0, eq).trim(), droite: t.slice(eq + 1).trim() });
@@ -541,11 +615,22 @@ function lignesDeLaListe() {
   return out;
 }
 
-function retirerLigne(i) {
+function retirerLigne(i, recalculer = true) {
   const lignes = $("anDico").value.split(/\r?\n/);
   lignes.splice(i, 1);
   $("anDico").value = lignes.join("\n");
-  apresListe();
+  if (recalculer) apresListe();
+}
+
+function puce(cls, parties, libelle, retirer) {
+  const li = el("li", cls);
+  li.append(...parties);
+  const x = el("button", "an-chipx", "×");
+  x.type = "button";
+  x.setAttribute("aria-label", libelle);
+  x.addEventListener("click", retirer);
+  li.appendChild(x);
+  return li;
 }
 
 function afficherListe() {
@@ -553,16 +638,21 @@ function afficherListe() {
   ul.replaceChildren();
   const lignes = lignesDeLaListe();
   $("anNamesCount").textContent = lignes.length ? String(lignes.length) : "";
-  if (!lignes.length) { ul.appendChild(el("li", "an-empty", pick(T.noNames))); return; }
+  if (!lignes.length) ul.appendChild(el("li", "an-empty", pick(T.noNames)));
   for (const l of lignes) {
-    const li = el("li", "an-chip");
-    li.append(el("span", "an-mono an-chiptok", l.gauche), el("span", "an-mono", l.droite));
-    const x = el("button", "an-chipx", "×");
-    x.type = "button";
-    x.setAttribute("aria-label", fmt(pick(T.remove), { t: l.droite }));
-    x.addEventListener("click", () => retirerLigne(l.i));
-    li.appendChild(x);
-    ul.appendChild(li);
+    ul.appendChild(puce("an-chip", [el("span", "an-mono an-chiptok", l.gauche), el("span", "an-mono", l.droite)],
+      fmt(pick(T.remove), { t: l.droite }), () => retirerLigne(l.i)));
+  }
+  const laisses = laissesDeLaListe();
+  const ul2 = $("anKept");
+  ul2.replaceChildren();
+  $("anKeptCount").textContent = laisses.length ? String(laisses.length) : "";
+  if (!laisses.length) ul2.appendChild(el("li", "an-empty", pick(T.noKept)));
+  for (const t of laisses) {
+    ul2.appendChild(puce("an-chip an-keptchip", [el("span", "an-mono", t)], fmt(pick(T.unkeep), { t }), () => {
+      ecrireLaisses(laissesDeLaListe().filter((x) => norm(x) !== norm(t)));
+      apresListe();
+    }));
   }
 }
 
@@ -667,7 +757,6 @@ function lancer() {
     dico: $("anDico").value,
     correspondance: etat.correspondance,
     options: lireOptions(),
-    ignorer: [...etat.ignores],
     libelles: LIBELLES[L()]
   };
   message.source = src.type === "office"
@@ -719,16 +808,19 @@ function afficherErreur(e) {
    LE RÉSULTAT
    ========================================================================= */
 
+/* Les doutes du dernier calcul, moins ce que la liste dit de laisser : un clic sur « Laisser » les
+   retire tout de suite, sans attendre le calcul qu'il relance. */
 function doutesVisibles() {
   const r = etat.resultat;
-  etat.doutes = r ? r.doutes.filter((d) => !etat.ignores.has(norm(d.texte))) : [];
+  const laisses = new Set(laissesDeLaListe().map(norm));
+  etat.doutes = r ? r.doutes.filter((d) => !laisses.has(norm(d.texte))) : [];
   return etat.doutes;
 }
 
 function marques() {
   const r = etat.resultat;
   const toutes = [
-    ...r.spans.map((s) => ({ ...s, genre: s.type === "nombre" ? "num" : "rep" })),
+    ...r.spans.map((s, k) => ({ ...s, k, genre: s.type === "nombre" ? "num" : "rep" })),
     ...etat.doutes.map((d, i) => ({ sd: d.debut, sf: d.fin, genre: "doute", i, type: d.type })),
     ...(r.titres || []).map(([a, b]) => ({ sd: a, sf: b, genre: "titre" }))
   ].sort((a, b) => a.sd - b.sd);
@@ -761,7 +853,11 @@ function afficherApercu() {
     } else if (m.genre === "titre") {
       n = el("span", "an-title", texte);
     } else {
+      // Un mot masqué se clique aussi : sa bulle propose de le démasquer.
       n = el("span", m.genre === "num" ? "an-num" : "an-rep", texte);
+      n.tabIndex = 0;
+      n.setAttribute("role", "button");
+      n.dataset.r = String(m.k);
       const origine = m.genre === "num" ? arrondis.get(m.jeton) : corr[m.jeton];
       if (voir && origine) n.title = origine;
     }
@@ -773,28 +869,47 @@ function afficherApercu() {
   $("anPreview").replaceChildren(frag);
 }
 
+/* LA LISTE DE TOUT CE QUI EST À VÉRIFIER, dans la carte du résultat. Julien, 23/10/2026 : « est-ce
+   qu'on pourrait afficher quelque part la liste de tout ce qui est à vérifier ? Un truc centralisé,
+   comme ça on pourrait voir tout d'un coup et pas forcément dérouler tout le document. » Elle était
+   déjà là, au fond des « Détails » ; le bouton « N à vérifier » l'ouvre maintenant à la place du
+   texte. Une ligne par terme : le voir dans le texte, le masquer, le laisser — ou en cocher plusieurs. */
 function afficherListeDoutes() {
   const box = $("anDoubtList");
   box.replaceChildren();
+  $("anListToken").textContent = ""; // plus rien n'est coché
   if (!etat.doutes.length) { box.appendChild(el("p", "an-empty", pick(T.noDoubt))); return; }
   const groupes = new Map();
-  for (const d of etat.doutes) {
+  etat.doutes.forEach((d, i) => {
     if (!groupes.has(d.type)) groupes.set(d.type, new Map());
     const g = groupes.get(d.type);
     const cle = norm(d.texte);
-    if (!g.has(cle)) g.set(cle, { texte: d.texte, n: 0 });
+    if (!g.has(cle)) g.set(cle, { texte: d.texte, n: 0, premier: i });
     g.get(cle).n++;
-  }
+  });
   for (const [type, termes] of groupes) {
     const bloc = el("div", "an-group");
     bloc.appendChild(el("h4", "", pick(DOUTES[type].l)));
     for (const t of [...termes.values()].sort((a, b) => b.n - a.n)) {
-      const ligne = el("label", "an-item");
+      const ligne = el("div", "an-item");
       const c = el("input");
       c.type = "checkbox";
       c.value = t.texte;
       c.dataset.type = type;
-      ligne.append(c, el("span", "an-mono", t.texte), el("span", "an-small", fmt(pick(T.occ), { n: t.n })));
+      c.setAttribute("aria-label", fmt(pick(T.itemPick), { t: t.texte }));
+      const voir = el("button", "an-term an-mono", t.texte);
+      voir.type = "button";
+      voir.dataset.d = String(t.premier);
+      voir.setAttribute("aria-label", fmt(pick(T.itemGo), { t: t.texte }));
+      const cacher = el("button", "tbtn an-itembtn", pick(T.itemHide));
+      cacher.type = "button";
+      cacher.dataset.act = "masquer";
+      cacher.dataset.d = String(t.premier);
+      const garder = el("button", "tbtn an-itembtn", pick(T.itemLeave));
+      garder.type = "button";
+      garder.dataset.act = "laisser";
+      garder.dataset.t = t.texte;
+      ligne.append(c, voir, el("span", "an-small", fmt(pick(T.occ), { n: t.n })), cacher, garder);
       bloc.appendChild(ligne);
     }
     box.appendChild(bloc);
@@ -873,16 +988,24 @@ function afficherRapport() {
 /** Le nombre de doutes restants, à côté du bouton de téléchargement : rien n'est bloqué, tout est dit. */
 function afficherEnAttente() {
   const n = new Set(etat.doutes.map((d) => norm(d.texte))).size;
-  $("anDoubtCount").textContent = n ? String(n) : "";
   $("anPending").hidden = !n;
   $("anPending").textContent = fmt(pick(T.pending), { n });
 }
+
+/** Le texte, ou la liste de ce qui est à vérifier, dans la même boîte. */
+function vueListe(ouverte) {
+  const avecResultat = !!etat.resultat;
+  $("anReview").hidden = !(ouverte && avecResultat);
+  $("anPreview").hidden = !avecResultat || (ouverte && avecResultat);
+  $("anPending").setAttribute("aria-expanded", ouverte && avecResultat ? "true" : "false");
+}
+const listeOuverte = () => !$("anReview").hidden;
 
 function afficherResultat() {
   const r = etat.resultat;
   const vide = !r;
   $("anEmpty").hidden = !vide;
-  $("anPreview").hidden = vide;
+  vueListe(!vide && listeOuverte());
   document.querySelector(".an-actions").hidden = vide;
   document.querySelector(".an-legend").hidden = vide;
   fermerBulle();
@@ -905,7 +1028,7 @@ function rafraichirDoutes() {
 }
 
 /* =========================================================================
-   LA BULLE — décider d'un doute, ou masquer une sélection
+   LA BULLE — décider d'un doute, masquer une sélection, ou démasquer un mot masqué
    ========================================================================= */
 
 function placerBulle(rect) {
@@ -920,8 +1043,16 @@ function placerBulle(rect) {
   bulle.style.top = `${Math.max(8, haut)}px`;
 }
 
+/** La bulle sert à masquer (un doute, une sélection) ou à démasquer (un mot masqué) : ses rangées suivent. */
+function modeBulle(demasquer) {
+  $("anBubbleKindRow").hidden = demasquer;
+  $("anBubbleAnon").hidden = demasquer;
+  $("anBubbleUnmask").hidden = !demasquer;
+}
+
 function ouvrirBulle(texte, type, rect) {
   etat.bulle = { texte, type };
+  modeBulle(false);
   $("anBubbleText").textContent = `« ${texte} »`;
   const meme = type ? etat.doutes.filter((x) => norm(x.texte) === norm(texte)).length : 0;
   $("anBubbleWhy").textContent = type ? `${pick(DOUTES[type].l)} · ${fmt(pick(T.occ), { n: meme })}` : pick(T.selection);
@@ -932,10 +1063,52 @@ function ouvrirBulle(texte, type, rect) {
   $("anBubbleAnon").focus({ preventScroll: true });
 }
 
+/** La ligne de la liste qui a donné ce jeton, s'il vient d'elle — sinon, c'est un motif qui l'a trouvé. */
+function ligneDuJeton(jeton) {
+  return lignesDeLaListe().find((l) => (l.gauche.startsWith("[") ? l.gauche : `[${l.gauche}]`) === jeton) || null;
+}
+const variantesDe = (ligne) => ligne.droite.split(";").map((v) => v.trim()).filter(Boolean);
+
+/* DÉMASQUER (23/10/2026). Julien : « une option quand on clique sur un texte ou un mot qui a été
+   masqué, qu'on puisse le démasquer ». La bulle dit ce qui était là, et qui l'a masqué : la liste
+   (et ses autres graphies), un motif automatique, ou l'arrondi. Un secret ne s'y lit que si
+   « Afficher les valeurs d'origine » est coché — l'écran est peut-être partagé. */
+function ouvrirBulleMasque(span, rect) {
+  const r = etat.resultat;
+  etat.bulle = { masque: span };
+  modeBulle(true);
+  $("anBubbleIgnore").hidden = true;
+  const prefixe = (/^\[([A-Z0-9]+)_\d+\]$/.exec(span.jeton) || [])[1];
+  const secret = prefixe === "SECRET" && !$("anReveal").checked;
+  $("anBubbleText").textContent = `« ${secret ? pick(T.masked) : span.origine} » → ${span.jeton}`;
+  let pourquoi;
+  if (span.type === "nombre") pourquoi = pick(T.fromRound);
+  else {
+    const ligne = ligneDuJeton(span.jeton);
+    if (ligne) {
+      const autres = variantesDe(ligne).filter((v) => norm(v) !== norm(span.origine || ""));
+      pourquoi = autres.length ? fmt(pick(T.fromListV), { liste: autres.join(", ") }) : pick(T.fromList);
+    } else if (prefixe && RECONNU[prefixe]) pourquoi = fmt(pick(T.fromAuto), { quoi: pick(RECONNU[prefixe]) });
+    else pourquoi = fmt(pick(T.fromRegex), { quoi: prefixe || span.jeton });
+  }
+  const n = span.type === "nombre" ? 0 : (new Map(r.compte).get(span.jeton) || 0);
+  $("anBubbleWhy").textContent = n > 1 ? `${pourquoi} · ${fmt(pick(T.occ), { n })}` : pourquoi;
+  placerBulle(rect);
+  $("anBubbleUnmask").focus({ preventScroll: true });
+}
+
+/** Démasque partout : la ligne de la liste disparaît, et ce qu'elle nommait est laissé tel quel. */
+function demasquer(span) {
+  const ligne = span.type === "jeton" ? ligneDuJeton(span.jeton) : null;
+  const termes = ligne ? variantesDe(ligne) : [span.origine];
+  if (ligne) retirerLigne(ligne.i, false);
+  laisser(termes);
+}
+
 function fermerBulle() {
   $("anBubble").hidden = true;
   etat.bulle = null;
-  for (const on of $("anPreview").querySelectorAll("mark.on")) on.classList.remove("on");
+  for (const on of $("anPreview").querySelectorAll("mark.on, span.on")) on.classList.remove("on");
 }
 
 function majJeton() {
@@ -1067,7 +1240,7 @@ function toutEffacer() {
   for (const id of ["anMapStatus", "anRestMapStatus", "anStatus", "anRestStatus"]) $(id).textContent = "";
   for (const id of ["anRestPreview", "anDoubtList", "anReport", "anRepTable", "anNumTable"]) $(id).replaceChildren();
   Object.assign(etat, { resultat: null, doutes: [], correspondance: {}, doute: -1, restCorrespondance: null, restSource: null, restResultat: null });
-  etat.ignores.clear();
+  vueListe(false);
   for (const id of ["anRestOut", "anError", "anMapForget", "anProgress", "anCancel"]) $(id).hidden = true;
   afficherResultat();
   afficherListe();
@@ -1108,7 +1281,7 @@ function compatible() {
 }
 
 function cabler() {
-  onglets(["anTabReps", "anTabDoubts", "anTabReport"]);
+  onglets(["anTabReps", "anTabReport"]);
 
   // La source : on tape, on colle, on dépose — le résultat suit.
   $("anText").addEventListener("input", () => {
@@ -1184,13 +1357,18 @@ function cabler() {
     $("anStatus").textContent = pick(T.cancelled);
   });
 
-  // Le résultat : un clic, Entrée ou Espace sur un doute ouvre la bulle ; une sélection aussi.
+  // Le résultat : un clic, Entrée ou Espace sur un doute ou sur un mot masqué ouvre la bulle ; une sélection aussi.
   const ouvrir = (e) => {
-    const m = e.target.closest && e.target.closest("mark[data-d]");
+    const m = e.target.closest && e.target.closest("mark[data-d], span[data-r]");
     if (!m) return false;
     if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return false;
     e.preventDefault();
-    allerAuDoute(Number(m.dataset.d));
+    if (m.dataset.d !== undefined) { allerAuDoute(Number(m.dataset.d)); return true; }
+    const span = etat.resultat && etat.resultat.spans[Number(m.dataset.r)];
+    if (!span) return false;
+    for (const on of $("anPreview").querySelectorAll("mark.on, span.on")) on.classList.remove("on");
+    m.classList.add("on");
+    ouvrirBulleMasque(span, m.getBoundingClientRect());
     return true;
   };
   $("anPreview").addEventListener("keydown", ouvrir);
@@ -1218,34 +1396,63 @@ function cabler() {
     window.getSelection().removeAllRanges();
     masquer($("anBubbleKind").value, [b.texte]);
   });
+  // « Laisser » : le terme rejoint la ligne « laisser: » de la liste — il le reste au prochain atelier.
   $("anBubbleIgnore").addEventListener("click", () => {
     const b = etat.bulle;
-    if (!b) return;
-    etat.ignores.add(norm(b.texte));
+    if (!b || !b.texte) return;
     fermerBulle();
+    laisser([b.texte]);
     rafraichirDoutes();
+  });
+  $("anBubbleUnmask").addEventListener("click", () => {
+    const b = etat.bulle;
+    if (!b || !b.masque) return;
+    fermerBulle();
+    demasquer(b.masque);
   });
   $("anBubbleClose").addEventListener("click", fermerBulle);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("anBubble").hidden) fermerBulle(); });
   document.addEventListener("mousedown", (e) => {
-    if (!$("anBubble").hidden && !$("anBubble").contains(e.target) && !$("anPreview").contains(e.target) && e.target !== $("anText")) fermerBulle();
+    const dedans = ["anBubble", "anPreview", "anReview"].some((id) => $(id).contains(e.target));
+    if (!$("anBubble").hidden && !dedans && e.target !== $("anText")) fermerBulle();
   });
-  $("anPending").addEventListener("click", () => { if (etat.doutes.length) allerAuDoute((etat.doute + 1) % etat.doutes.length); });
+  $("anPending").addEventListener("click", () => { fermerBulle(); vueListe(!listeOuverte()); });
+  $("anReviewBack").addEventListener("click", () => { fermerBulle(); vueListe(false); });
   $("anReveal").addEventListener("change", () => { if (etat.resultat) { afficherApercu(); afficherTableaux(); } });
 
-  // La liste des doutes, dans les détails : plusieurs termes d'un coup.
+  // La liste de ce qui est à vérifier : un terme à la fois, ou plusieurs d'un coup.
   remplirGenres($("anListKind"), "personne");
   const coches = () => [...$("anDoubtList").querySelectorAll("input:checked")];
-  const majListe = () => { $("anListToken").textContent = fmt(pick(T.tokenNext), { jeton: prochainJeton(prefixeDe($("anListKind").value)) }); };
+  // Le jeton que prendra la sélection — ou la suite de jetons, un par terme coché.
+  const majListe = () => {
+    const premier = prochainJeton(prefixeDe($("anListKind").value));
+    const n = coches().length;
+    const dernier = premier.replace(/_(\d+)\]$/, (_, k) => `_${Number(k) + n - 1}]`);
+    $("anListToken").textContent = n > 1 ? fmt(pick(T.tokenRange), { de: premier, a: dernier }) : fmt(pick(T.tokenNext), { jeton: premier });
+  };
   $("anDoubtList").addEventListener("change", () => {
     const c = coches();
     if (c.length === 1) $("anListKind").value = DOUTES[c[0].dataset.type].g;
     majListe();
   });
+  $("anDoubtList").addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.act === "laisser") { laisser([b.dataset.t]); rafraichirDoutes(); return; }
+    const d = etat.doutes[Number(b.dataset.d)];
+    if (!d) return;
+    // « Masquer… » : la bulle, sous la ligne, avec le genre que le doute suggère
+    if (b.dataset.act === "masquer") { ouvrirBulle(d.texte, d.type, b.getBoundingClientRect()); return; }
+    // le terme lui-même : retour au texte, à son premier passage
+    vueListe(false);
+    allerAuDoute(Number(b.dataset.d));
+  });
   $("anListKind").addEventListener("change", majListe);
   $("anListAnon").addEventListener("click", () => { const c = coches(); if (c.length) masquer($("anListKind").value, c.map((x) => x.value)); });
   $("anListIgnore").addEventListener("click", () => {
-    for (const c of coches()) etat.ignores.add(norm(c.value));
+    const c = coches();
+    if (!c.length) return;
+    laisser(c.map((x) => x.value));
     rafraichirDoutes();
   });
 

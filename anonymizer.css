@@ -75,7 +75,7 @@ label.tbtn { display: inline-block; cursor: pointer; }
 .an-area::placeholder { color: var(--ink-3); opacity: .85; }
 #anText { min-height: 380px; }
 /* On a phone the two cards stack: each keeps room to read, not a whole screen. */
-@media (max-width: 900px) { #anText, .an-preview, .an-placeholder, .an-officecard { min-height: 240px; } }
+@media (max-width: 900px) { #anText, .an-preview, .an-review, .an-placeholder, .an-officecard { min-height: 240px; } }
 
 /* The file input is visually replaced by its label, but stays in the page and in the tab
    order: a hidden input cannot be reached from the keyboard. */
@@ -138,6 +138,10 @@ label.tbtn { display: inline-block; cursor: pointer; }
   font-weight: 700; cursor: pointer;
 }
 .an-doubt:focus-visible, .an-doubt.on { outline: 2px solid var(--warn); outline-offset: 1px; }
+/* A hidden word is clickable too: its bubble offers to unhide it (23/10/2026). */
+.an-preview .an-rep, .an-preview .an-num { cursor: pointer; }
+.an-preview .an-rep:focus-visible, .an-preview .an-rep.on { outline: 2px solid var(--a2); outline-offset: 1px; }
+.an-preview .an-num:focus-visible, .an-preview .an-num.on { outline: 2px solid var(--a3); outline-offset: 1px; }
 .an-legend > span:not(.an-small) { padding: 2px 8px; }
 .an-restored { background: var(--ok-bg); color: var(--ok); padding: 0 3px; }
 
@@ -169,6 +173,28 @@ a.an-get { display: inline-block; text-decoration: none; }
 
 .an-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
 .an-pending { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.an-pending[aria-expanded="true"] { background: var(--warn-bg); }
+
+/* EVERYTHING TO CHECK, IN ONE LIST (23/10/2026). It takes the preview's place and size, so the
+   card does not jump; its bar of group decisions stays at the bottom while the list scrolls. */
+.an-review {
+  display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--ground-2);
+  min-height: 380px; max-height: 560px; overflow: auto; padding: 10px 14px 0;
+}
+.an-reviewhead { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.an-reviewhead .an-small { flex: 1 1 220px; }
+#anDoubtList { flex: 1 0 auto; padding-bottom: 10px; }
+.an-reviewbar {
+  position: sticky; bottom: 0; margin: 0 -14px; padding: 10px 14px; flex-wrap: wrap;
+  background: var(--ground-2); border-top: 1px solid var(--line);
+}
+.an-term {
+  border: 0; background: none; padding: 0; color: var(--warn); font-weight: 700; text-align: left;
+  cursor: pointer; overflow-wrap: anywhere; min-width: 0;
+}
+.an-term:hover { text-decoration: underline; }
+.an-term:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+.an-itembtn { padding: 4px 9px; font-size: 11px; flex: none; }
 .an-resultcard > .an-small { margin-top: 10px; }
 
 /* ---- what folds away ---- */
@@ -210,6 +236,12 @@ a.an-get { display: inline-block; text-decoration: none; }
   font-size: 15px; line-height: 1; cursor: pointer; flex: none;
 }
 .an-chipx:hover { background: var(--danger-bg); color: var(--danger); }
+/* What is left as it is: the same chip, in the ink of plain text — it is neither hidden nor in doubt. */
+.an-keptchip { background: var(--ground-2); box-shadow: inset 3px 0 0 var(--ink-3); }
+.an-subtitle {
+  display: flex; align-items: center; gap: 8px; margin-top: 16px;
+  font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
+}
 .an-addname { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .an-addinput { padding: 7px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); width: min(280px, 60vw); }
 .an-addinput:focus { outline: none; border-color: var(--brand); }
@@ -240,8 +272,8 @@ a.an-get { display: inline-block; text-decoration: none; }
 
 .an-group { margin-top: 14px; }
 .an-group h4 { font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
-.an-item { display: flex; gap: 8px; align-items: center; font-size: 13px; padding: 4px 0; border-bottom: 1px solid var(--line); }
-.an-item input { accent-color: var(--warn); }
+.an-item { display: flex; gap: 8px; align-items: center; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.an-item input { accent-color: var(--warn); flex: none; }
 .an-item .an-mono { overflow-wrap: anywhere; }
 .an-item .an-small { margin-left: auto; white-space: nowrap; }
 

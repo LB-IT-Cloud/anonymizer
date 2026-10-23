@@ -30,9 +30,11 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import {
   anonymiser, anonymiserVtt, restaurer, restaurerDetail, suspects, masquerVtt, doutes, motsEnMajuscules,
-  creerAnonymiseur, GROUPES_MOTIFS, PREFIXES_AUTO,
+  creerAnonymiseur, lireDico, GROUPES_MOTIFS, PREFIXES_AUTO,
   // @ts-expect-error — a plain ES module served to the browser, no declaration file
 } from "../anonymizer-engine.js";
+// @ts-expect-error — same
+import { motCourant } from "../anonymizer-words.js";
 // @ts-expect-error — same
 import { traiterOffice, lireZip, decompresser, crc32 } from "../anonymizer-office.js";
 // @ts-expect-error — a plain ES module, no declaration file
@@ -226,6 +228,45 @@ describe("the Anonymizer engine — what the web version adds", () => {
     expect(r.texte).toContain("bypass=true ; oauth=enabled ; tokenExpiry=3600");
   });
 
+  /* 18/10/2026, with the example texts of the LinkedIn videos: « Mot de passe du compte de
+     service : … » and « Le mot de passe est … » came out in clear. Same options as that run. */
+  const enPhrase = (t: string) => anonymiser(t, "", {}, { majuscules: "signaler", nombres: false }).texte;
+
+  it("replaces a password written in a sentence, in French and in English, and keeps the sentence", () => {
+    const cas: [string, string][] = [
+      // already masked before 1.0.4 — they must stay so
+      ["Mot de passe : Pr1ntemps!2026", "Mot de passe : [SECRET_1]"],
+      ["mdp : Pr1ntemps!2026", "mdp : [SECRET_1]"],
+      ["password: Pr1ntemps!2026", "password: [SECRET_1]"],
+      // left in clear before 1.0.4
+      ["Mot de passe du compte de service : Pr1ntemps!2026", "Mot de passe du compte de service : [SECRET_1]"],
+      ["Le mot de passe est Pr1ntemps!2026", "Le mot de passe est [SECRET_1]"],
+      ["Le mot de passe du compte svc-backup est désormais « Pr1ntemps!2026 ».", "Le mot de passe du compte svc-backup est désormais « [SECRET_1] »."],
+      ["The password is Pr1ntemps!2026", "The password is [SECRET_1]"],
+      ["password for svc-backup: Pr1ntemps!2026", "password for svc-backup: [SECRET_1]"],
+      ["The password for svc-backup has been reset to Pr1ntemps!2026.", "The password for svc-backup has been reset to [SECRET_1]."],
+      // the full stop ends the sentence, not the password
+      ["Mot de passe : Pr1ntemps!2026.", "Mot de passe : [SECRET_1]."],
+    ];
+    for (const [avant, apres] of cas) expect(enPhrase(avant), avant).toBe(apres);
+    expect(anonymiser("Le mot de passe est Pr1ntemps!2026.", "").correspondance).toEqual({ "[SECRET_1]": "Pr1ntemps!2026" });
+  });
+
+  it("leaves an ordinary sentence about a password alone", () => {
+    for (const t of [
+      "Le mot de passe est expiré.",
+      "Le mot de passe est expiré depuis le 12/10/2026.",
+      "Mot de passe oublié ? Cliquez sur le lien.",
+      "Mot de passe oublié : contactez le support.",
+      "Le mot de passe est réinitialisé tous les 90 jours.",
+      "The password is expired.",
+      "The password is wrong!",
+      "The password is 14 characters long.",
+      "Password reset: completed.",
+      "Password last set: 12/10/2026",
+    ]) expect(enPhrase(t), t).toBe(t);
+  });
+
   it("recognises paths, accounts and directory identifiers", () => {
     const t = [
       `Copy-Item "${B}${B}SRV-FIC01${B}Partage${B}Clients${B}Rapport.xlsx" "C:${B}Users${B}Marie Dupont${B}Documents${B}"`,
@@ -325,8 +366,15 @@ describe("the doubts — what looks like data and was not replaced", () => {
     ].join("\n");
     const code = doutes(ps, { code: true }).map((x: { texte: string }) => x.texte);
     // « Marie Dupont » is one name, and one doubt (09/10/2026: two doubts made you decide twice).
-    expect(code).toEqual(["Storage", "Marie Dupont", "Lyon"]);
-    expect(doutes(ps).length, "the prose reading of the same script").toBeGreaterThan(code.length + 5);
+    // « Storage » was one too, until 1.0.5 knew it for an everyday word.
+    expect(code).toEqual(["Marie Dupont", "Lyon"]);
+    // The prose reading of the same script: until 1.0.5 it also doubted Copy, Item, Path, Destination,
+    // Force, Write, Host — everyday words now — and PSCredential, part of a dotted name.
+    expect(doutes(ps).map((x: { texte: string }) => x.texte), "the prose reading").toEqual(code);
+    // What only the code reading still drops: a word glued to a dash, or written in Pascal case.
+    const ligne = "Invoke-WebRequest -Uri $u -UseBasicParsing | Out-File $f -Encoding UTF8";
+    expect(doutes(ligne).map((x: { texte: string }) => x.texte)).toEqual(["WebRequest", "Uri", "UseBasicParsing"]);
+    expect(doutes(ligne, { code: true })).toEqual([]);
   });
 
   it("never doubts inside a token, in an excluded range, nor a term the user ignored", () => {
@@ -339,6 +387,92 @@ describe("the doubts — what looks like data and was not replaced", () => {
     expect(doutes("Marie DUPONT et ACME", { majuscules: "ignorer" }).map((x: { texte: string }) => x.texte)).toEqual(["Marie"]);
     expect(doutes("Marie DUPONT et ACME").map((x: { texte: string }) => x.texte)).toEqual(["Marie DUPONT", "ACME"]);
     expect(doutes("compte [CLIENT]\\jdupont").map((x: { texte: string }) => x.texte)).toEqual(["jdupont"]);
+  });
+
+  it("does not doubt the common word that opens a sentence, and still doubts the name after it", () => {
+    const texte = (t: string) => doutes(t).map((x: { texte: string }) => x.texte);
+    // 18/10/2026: « Depuis » and « Répondez » were orange in the videos' example e-mail
+    expect(texte("Depuis ce matin, Contoso ne répond plus. Répondez-moi sur Teams.")).toEqual(["Contoso"]);
+    expect(texte("Since yesterday, Contoso cannot sign in. Could you check? Regards, Paul")).toEqual(["Contoso", "Paul"]);
+    // no rule on endings: « Répondez » is a common word, « Martinez » and « Lopez » are names
+    expect(texte("Pendant la migration, Lopez a vu une erreur. Répondez à Martinez.")).toEqual(["Lopez", "Martinez"]);
+  });
+
+  /* 23/10/2026, Julien: « sur un objet computer AD, computer, il y a une majuscule à computer, du
+     coup, il le voit comme un nom propre […] Internet […] Radius […] Ping, Chine, Connect, Sync,
+     Mailboxes ». His own examples, in the kind of minutes he writes: twelve doubts out of
+     seventeen were wrong. */
+  it("does not doubt an everyday word for its capital alone — Julien's minutes, 23/10/2026", () => {
+    const t = [
+      "Compte rendu de l'atelier du 14/10 avec Marie Dupont et Karim Benali.",
+      "Contexte : migration des postes vers Intune, environ 100 Internet et 40 en VPN.",
+      "Problème : sur un objet Computer AD, l'attribut n'est pas synchronisé par Entra Connect Sync.",
+      "Authentification : le Wi-Fi passe par Radius (NPS), le Ping vers le DC répond.",
+      "Messagerie : les Mailboxes partagées restent on-premises, le site de Chine sera migré plus tard.",
+      "Prochaine étape : Karim valide avec le prestataire Fabrikam avant vendredi.",
+      "Remarque : Petit a demandé un Firewall dédié pour le Proxy.",
+    ].join("\n");
+    expect(doutes(t).map((x: { texte: string }) => x.texte)).toEqual(["Marie Dupont", "Karim Benali", "Karim", "Fabrikam", "Petit"]);
+  });
+
+  it("still doubts the name that is also a word, the surname after a first name, and a company made of French words", () => {
+    const texte = (t: string) => doutes(t).map((x: { texte: string }) => x.texte);
+    // first names and surnames that are words stay doubts — whatever form the vocabulary knows
+    expect(texte("Validé par Petit, Blanc, Berger, Pierre, Olivier, Rose, Claire et Clément.")).toEqual(
+      ["Petit", "Blanc", "Berger", "Pierre", "Olivier", "Rose", "Claire", "Clément"]);
+    expect(texte("Approved by Baker, Smith, Will, Hope, James, Peter, Gates, Jordan and Chad.")).toEqual(
+      ["Baker", "Smith", "Will", "Hope", "James", "Peter", "Gates", "Jordan", "Chad"]);
+    // a word right after a name is its surname; in mid-sentence, next to a name, it is part of it
+    expect(texte("Karim Lumière valide. Le prestataire est le Groupe Fabrikam.")).toEqual(["Karim Lumière", "Groupe Fabrikam"]);
+    // French words in a row, in mid-sentence, make a company — English ones make a feature name
+    expect(texte("Le client Crédit Agricole et la Société Générale, via Entra Connect Sync et les Shared Mailboxes.")).toEqual(
+      ["Crédit Agricole", "Société Générale"]);
+    // the same words opening a line are not a company
+    expect(texte("Problème Réseau : rien.")).toEqual([]);
+    // capitals: « ERROR » and « FAILED » are words, « DUPONT » a name, « PETIT » a name that is a word
+    expect(texte("ERROR: FAILED to connect to SERVER01 for DUPONT and PETIT.")).toEqual(["SERVER01", "DUPONT", "PETIT"]);
+  });
+
+  it("knows a word by its forms, and a country by the browser's own names", () => {
+    for (const w of ["Mailboxes", "Synchronisées", "Partagées", "Générale", "Première", "Mapped", "Logging", "Automatically",
+      "Uninstalled", "Désinstallée", "Contient", "Vérifiez", "Laissait", "Newest", "Professionnelles"]) {
+      expect(motCourant(w), w).not.toBeNull();
+    }
+    expect(motCourant("Chine")).toBe("pays");
+    expect(motCourant("Allemagne")).toBe("pays");
+    expect(motCourant("Germany")).toBe("pays");
+    for (const w of ["Karim", "Fabrikam", "Contoso", "Lopez", "Martinez", "Inès", "Lyon"]) expect(motCourant(w), w).toBeNull();
+  });
+});
+
+describe("what the list says to leave as it is", () => {
+  it("reads « laisser: » and « keep: », and no pattern replaces what they name", () => {
+    const dico = "[CLIENT] = Contoso\nlaisser: 10.0.0.1 ; support@fabrikam.com\nkeep: Radius";
+    const d = lireDico(dico);
+    expect(d.laisses).toEqual(["10.0.0.1", "support@fabrikam.com", "Radius"]);
+    expect(d.avertissements).toEqual([]);
+    const r = anonymiser("Écrire à support@fabrikam.com ou à paul@fabrikam.com, depuis 10.0.0.1 et 10.0.0.2.", dico);
+    expect(r.texte).toBe("Écrire à support@fabrikam.com ou à [EMAIL_1], depuis 10.0.0.1 et [IP_1].");
+  });
+
+  it("does not let an address left in clear silence the name it contains", () => {
+    const texte = (t: string) => doutes(t).map((x: { texte: string }) => x.texte);
+    expect(texte("Karim Benali et Marie DUPONT écrivent depuis karim.benali@contoso.com et marie.dupont@contoso.com."))
+      .toEqual(["Karim Benali", "Marie DUPONT"]);
+    // a word written in lowercase in a sentence still counts: « note » and « Note » are one word
+    expect(texte("Note : voir la note de Durand.")).toEqual(["Durand"]);
+  });
+
+  it("still lets the dictionary into what is left, as it does into a public address", () => {
+    const r = anonymiser("Voir https://intranet.contoso.com/rh", "[CLIENT] = contoso\nlaisser: https://intranet.contoso.com/rh");
+    expect(r.texte).toBe("Voir https://intranet.[CLIENT].com/rh");
+  });
+
+  it("keeps what each replacement replaced, for the interface to show before unhiding it", () => {
+    const r = anonymiser("Karim écrit à karim@contoso.com", "[PERSONNE_1] = Karim");
+    expect(r.remplacements.map((x: { origine: string; remplace: string }) => `${x.remplace}=${x.origine}`)).toEqual([
+      "[PERSONNE_1]=Karim", "[EMAIL_1]=karim@contoso.com",
+    ]);
   });
 });
 
@@ -510,7 +644,7 @@ describe("Office files, anonymized in their own format", () => {
    documentation written to prevent the call. */
 const code = (f: string) => read(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^[ \t]*\/\/.*$/gm, "");
 
-const OUTIL = ["anonymizer.js", "anonymizer-engine.js", "anonymizer-office.js", "anonymizer-process.js", "anonymizer-worker.js"];
+const OUTIL = ["anonymizer.js", "anonymizer-engine.js", "anonymizer-words.js", "anonymizer-office.js", "anonymizer-process.js", "anonymizer-worker.js"];
 const INTERDIT = [
   ["fetch(", /\bfetch\s*\(/], ["XMLHttpRequest", /XMLHttpRequest/], ["WebSocket", /WebSocket/],
   ["EventSource", /EventSource/], ["sendBeacon", /sendBeacon/], ["localStorage", /localStorage/],
@@ -536,10 +670,14 @@ describe("the Anonymizer's code", () => {
     /* The globals of a page or a worker, as they are USED — « word/document.xml » is a file name
        the Office reader has to write, not a reach for the DOM. */
     const pageOuFil = /\b(?:window|self|navigator|globalThis)\s*\.|\bdocument\s*\.\s*(?:create|query|get|body|documentElement|title|write|cookie|location|head)/;
-    for (const f of ["anonymizer-engine.js", "anonymizer-office.js"]) {
+    for (const f of ["anonymizer-engine.js", "anonymizer-words.js", "anonymizer-office.js"]) {
       expect(code(f), `${f} reaches for the page`).not.toMatch(pageOuFil);
-      expect(code(f), `${f} imports something`).not.toMatch(/^\s*import\b/m);
     }
+    // The vocabulary and the Office reader import nothing; the engine, only the vocabulary (1.0.5).
+    for (const f of ["anonymizer-words.js", "anonymizer-office.js"]) expect(code(f), `${f} imports something`).not.toMatch(/^\s*import\b/m);
+    expect(code("anonymizer-engine.js").match(/^\s*import\b.*$/gm)!.map((l) => l.trim())).toEqual([
+      "import { motCourant } from './anonymizer-words.js';",
+    ]);
     for (const f of ["anonymizer-process.js", "anonymizer-worker.js"]) {
       expect(code(f), `${f} reaches for the page, and could no longer run in the worker`).not.toMatch(/\b(?:window|navigator)\s*\.|\bdocument\s*\./);
     }
