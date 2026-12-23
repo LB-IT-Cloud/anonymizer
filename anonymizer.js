@@ -124,6 +124,7 @@ const D = {
   restPh:      ["Collez ici la réponse de l'IA, avec ses jetons [PERSONNE_1]…", "Paste the AI's answer here, with its [PERSON_1] tokens…"],
   restLabel:   ["Les noms reviennent tels que vous les avez masqués la première fois (« Marie » redevient « Marie Dupont » si c'est ainsi qu'il a été ajouté).", "Names come back as you first hid them (« Marie » becomes « Marie Dupont » again if that is how it was added)."],
   restLoad:    ["Charger un fichier", "Load a file"],
+  restMapT: ["Correspondance à utiliser", "Mapping to use"],
   restSession: ["Correspondance de cette session", "This session's mapping"],
   restFileMap: ["Une autre correspondance :", "Another mapping:"],
   restGo:      ["Remettre les vrais noms", "Put the real names back"],

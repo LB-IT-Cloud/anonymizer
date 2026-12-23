@@ -226,6 +226,56 @@ footer.site .sep { margin-left: auto; }
 .lbvb[aria-pressed="true"] { opacity: 1; background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
 .lbthumbnote { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; max-width: 560px; }
 
+/* THE DEMO-REQUEST FORM (demo-form.js), since 20/11/2026. Here rather than in site.css because the
+   product pages do not load site.css — they load the bundle — and this file is the one every page
+   loads. Tokens only, so it follows the palette and the dark theme like the header does; the
+   button is the site's .btn (site.css), restated, since that sheet is not on every page. */
+.dband { border-top: 1px solid var(--line); padding: 40px 0 38px; background: var(--ground); }
+.dband .wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+.dband-title { font: 700 22px/1.25 var(--display); color: var(--ink); margin: 0 0 8px; }
+.dband-lead { font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 680px; margin: 0 0 22px; }
+.dform { max-width: 760px; position: relative; font-family: var(--body); text-align: left; }
+.dform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.dform-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dform-wide { grid-column: 1 / -1; }
+.dform-label { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.dform-opt { font-weight: 400; color: var(--ink-3); }
+.dform input, .dform select, .dform textarea {
+  width: 100%; box-sizing: border-box; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 0;
+  background: var(--panel); color: var(--ink); font: 400 15px/1.4 var(--body);
+}
+.dform textarea { resize: vertical; min-height: 104px; }
+.dform input::placeholder, .dform textarea::placeholder { color: var(--ink-3); opacity: .85; }
+.dform input:focus, .dform select:focus, .dform textarea:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: var(--brand); }
+.dform [aria-invalid="true"] { border-color: var(--touch-ink); }
+.dform-err { font-size: 12.5px; line-height: 1.4; color: var(--touch-ink); }
+.dform-err:empty { display: none; }
+/* For robots only: off screen, never displayed to a person. */
+.dform-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.dform-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
+.dform-send {
+  --cut: 9px;
+  display: inline-flex; align-items: center; padding: 13px 22px; border: 0; cursor: pointer;
+  background: var(--plate); color: var(--on-plate);
+  font: 650 12.5px/1.1 var(--display); text-transform: uppercase; letter-spacing: .08em;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transition: background-color .12s;
+}
+@supports (corner-shape: bevel) { .dform-send { clip-path: none; border-radius: var(--cut) 0 var(--cut) 0; corner-shape: bevel; } }
+.dform-send:hover:not(:disabled) { background: color-mix(in srgb, var(--plate) 88%, var(--on-plate)); }
+.dform-send:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.dform-send:disabled { cursor: progress; opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .dform-send { transition: none; } }
+.dform-note { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); max-width: 420px; }
+.dform-note a, .dform-alt a, .dform-status a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.dform-status { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.dform-status:empty { display: none; }
+.dform-status[data-state="error"] { color: var(--touch-ink); }
+.dform-status:focus { outline: none; }
+.dform-done .dform-status { margin: 0; padding: 14px 16px; border-left: 3px solid var(--brand); background: var(--brand-soft); color: var(--ink); }
+.dform-alt { margin: 14px 0 0; font-size: 13px; color: var(--ink-3); }
+@media (max-width: 640px) { .dform-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------------------------------------------------------------
    Narrow screens: the entries move into the panel the burger opens. The
    breakpoint is 900 px because that is where five entries plus a wordmark stop
@@ -262,3 +312,75 @@ footer.site .sep { margin-left: auto; }
   }
   header.site .burger { display: inline-flex; margin-left: auto; }
 }
+
+/* L'INTERTITRE D'UN SOUS-MENU (20/11/2026) : « Outils en ligne », « Scripts ». Ce n'est pas un
+   lien, donc ni survol ni curseur de lien ; il se lit comme une étiquette, en petit. */
+header.site nav.menu .drop .drophead {
+  display: block; padding: 8px 12px 4px; font: 600 11px/1.2 var(--mono);
+  text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3);
+}
+header.site nav.menu .drop .drophead:not(:first-child) { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* LE SOMMAIRE DES PAGES LONGUES (site.js, pageToc) : à la fin de l'en-tête d'une page qui le
+   demande par `data-toc` — pages de script, pages produits. Aux jetons du thème, donc juste en
+   clair comme en sombre et sur les deux gabarits (site.css et present.css). Le bouton fixe
+   « ↑ Sommaire » n'apparaît qu'une fois le sommaire passé. */
+.pagetoc { width: 100%; max-width: 1100px; margin-top: 28px; padding: 14px 18px 16px; text-align: left;
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--brand); }
+.pagetoc-t { margin: 0 0 8px; font: 500 11.5px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.pagetoc ol { list-style: none; margin: 0; padding: 0; columns: 3 230px; column-gap: 28px; }
+.pagetoc li { break-inside: avoid; margin: 0 0 4px; }
+.pagetoc a { display: inline-block; padding: 2px 0; font-size: 14px; line-height: 1.35; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; }
+.pagetoc a:hover { color: var(--brand); border-bottom-color: var(--brand-line); }
+.pagetoc a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.pagetoc-back {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40; padding: 9px 13px;
+  font: 600 12.5px/1 var(--display); text-decoration: none; color: var(--on-plate); background: var(--plate);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18); opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity .18s, transform .18s;
+}
+.pagetoc-back.on { opacity: 1; pointer-events: auto; transform: none; }
+.pagetoc-back:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .pagetoc-back { transition: none; } }
+
+/* LES REPÈRES « NOUVEAU » ET « VERSION » (site.js, newsOf ; 07/12/2026). Julien : *« discret,
+   joli, mais visible »*. Une étiquette de rayonnage : petites capitales de la police mono, coins
+   taillés comme le reste du site, fond pâle et texte de la même couleur. « Nouveau » prend la
+   touche orange, et seulement en teinte — la touche ne porte jamais de texte sur son aplat
+   (Julien, 12/10/2026) ; une mise à jour prend le bleu de la plaque, plus calme, pour que
+   l'orange reste rare et garde sa valeur. Aux jetons du thème : juste en clair comme en sombre. */
+.newsbadge {
+  --cut: 5px;
+  display: inline-block; flex: none; vertical-align: middle;
+  padding: 3px 7px 2px; font: 600 10.5px/1.25 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.newsbadge-new { color: var(--touch-ink); background: var(--touch-soft); box-shadow: inset 0 0 0 1px var(--touch-line); }
+.newsbadge-upd { color: var(--brand); background: var(--brand-soft); box-shadow: inset 0 0 0 1px var(--brand-line); }
+
+/* Dans le menu : le point sur l'entrée qui range une page marquée, l'étiquette après le nom de
+   l'outil dans le panneau. */
+.newsdot { display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--touch); margin-left: -2px; align-self: flex-start; margin-top: -1px; }
+header.site nav.menu .drop a .newsbadge { margin-left: 8px; vertical-align: 1px; }
+
+/* Sur les cartes : dans le coin d'une carte d'outil ; à côté de la date sur une fiche Knowledge. */
+.card > .newsbadge { position: absolute; top: 16px; right: 16px; }
+.kbtop .newsbadge { margin-left: auto; }
+.kbtop .newsbadge + .kbdate { margin-left: 0; }
+#kbDates .newsbadge { margin-right: 6px; vertical-align: 1px; }
+
+/* Sous le titre de la page : une ligne pour une page nouvelle, un bandeau replié pour une mise à
+   jour, dont le résumé dit la date et le nombre de changements. */
+.newsstrip { max-width: 720px; margin: 16px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.newsstrip-new { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.newsstrip-upd { background: var(--plate-soft); border-left: 3px solid var(--brand); padding: 9px 14px; }
+.newsstrip-upd summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; cursor: pointer; list-style: none; }
+.newsstrip-upd summary::-webkit-details-marker { display: none; }
+.newsstrip-upd summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+.newsstrip-caret { color: var(--brand); font-size: 14px; line-height: 1; transition: transform .15s; }
+.newsstrip-upd[open] .newsstrip-caret { transform: rotate(180deg); }
+.newsstrip-upd ul { margin: 8px 0 2px; padding-left: 20px; }
+.newsstrip-upd li { margin: 3px 0; }
+.newsstrip-more { display: inline-block; margin-top: 4px; font-size: 14px; color: var(--brand); }
+@media (prefers-reduced-motion: reduce) { .newsstrip-caret { transition: none; } }

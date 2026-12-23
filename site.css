@@ -431,6 +431,12 @@ ul:not([class]) > li::marker { color: var(--touch); }
   width: 38px; height: 38px; color: var(--touch); box-shadow: inset 0 0 0 1.5px currentColor;
   display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
 }
+/* The families of the Free tools page: a heading, a line, and their own row of cards. */
+.toolfam + .toolfam { margin-top: 46px; }
+.toolfam h2 { font-size: 27px; font-weight: 760; font-stretch: 72%; width: fit-content; border-bottom: 2px solid var(--touch); padding-bottom: 4px; }
+.toolfam > p { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
+.toolfam .cards { margin-top: 18px; }
+.cards + .note, #toolCards + .note { margin-top: 26px; }
 .cards .card { transition: background-color .15s; }
 .cards .card:hover { background: color-mix(in srgb, var(--panel) 90%, var(--plate)); }
 @media (prefers-reduced-motion: reduce) { .cards .card { transition: none; } }

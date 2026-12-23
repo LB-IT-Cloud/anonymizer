@@ -246,6 +246,7 @@ a.an-get { display: inline-block; text-decoration: none; }
 .an-addinput { padding: 7px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); width: min(280px, 60vw); }
 .an-addinput:focus { outline: none; border-color: var(--brand); }
 .an-bar { margin-top: 10px; }
+.an-radios { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 .an-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
 @media (max-width: 900px) { .an-cols { grid-template-columns: 1fr; } }

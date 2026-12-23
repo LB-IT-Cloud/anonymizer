@@ -58,7 +58,7 @@
   display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
 }
-.panel .head h3 { font-size: 18px; font-weight: 700; letter-spacing: 0; width: fit-content; border-bottom: 2px solid var(--touch); padding-bottom: 3px; }
+.panel .head h2, .panel .head h3 { font-size: 19px; font-weight: 700; letter-spacing: 0; width: fit-content; border-bottom: 2px solid var(--touch); padding-bottom: 3px; }
 .panel .body { padding: 18px 20px 22px; }
 .panel .head .right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
 
@@ -103,9 +103,9 @@
 .prof .row:hover { background: var(--ground-2); }
 .prof .nm { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: 0; }
 /* ink-2, not ink-3: this line is what the group IS, not a footnote about it. */
-.prof .who { font-size: 13px; color: var(--ink-2); min-width: 0; }
+.prof .who { font-size: 14px; color: var(--ink-2); min-width: 0; }
 .prof .heads {
-  display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2);
+  display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2);
 }
 .prof .heads input {
   width: 78px; padding: 6px 8px; border: 1px solid var(--line);
@@ -124,7 +124,10 @@
 .proflist .prof:nth-child(4n+2) .verdict { color: var(--a2); background: var(--a2-soft); }
 .proflist .prof:nth-child(4n+3) .verdict { color: var(--a3); background: var(--a3-soft); }
 .proflist .prof:nth-child(4n+4) .verdict { color: var(--a4); background: var(--a4-soft); }
-.prof .chev { font: 500 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
+/* A real button since 22/12/2026: it was a span, and a folded group could not be opened from
+   the keyboard. The row keeps opening on a click anywhere. */
+.prof .chev { font: 500 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); white-space: nowrap; padding: 6px 4px; }
+.prof .chev:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .prof:hover .chev { color: var(--brand); }
 /* THE OPEN AREA IS TINTED, and in the group's own accent, so "which one am I
    editing" is answered by the colour of the surface rather than by remembering which
@@ -141,18 +144,17 @@
   display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
   padding: 14px 0 4px;
 }
-.qhead label { font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
+.qhead label { font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
 .qhead .pname {
   flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid var(--line);
-  background: var(--panel); font-weight: 700; font-size: 14.5px;
+  background: var(--panel); font-weight: 700; font-size: 15px;
 }
-.qhead .pname:focus { outline: none; border-color: var(--brand); }
 
 /* Named groups of questions. The rule under the title does the separating; a box
    around each group as well would be a box inside a tint inside a card. */
 .qgroup { margin-top: 18px; }
-.qgroup h4 {
-  font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+.qgroup h3 {
+  font: 500 12.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em;
   color: var(--ink-2); padding-bottom: 7px; margin-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
@@ -163,18 +165,24 @@
   background: var(--panel); border: 1px solid var(--line);
   padding: 12px 13px 13px;
 }
-.q label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 7px; line-height: 1.35; }
+.q label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 7px; line-height: 1.35; }
 /* The arrow is two hard-edged triangles drawn in --ink-3, not a shading: a gradient is the
    only image a token can colour, and an SVG in a data: URI cannot read one. */
 .q select {
   width: 100%; padding: 9px 11px; border: 1px solid var(--line);
-  background: var(--panel); font-size: 13.5px; appearance: none;
+  background-color: var(--panel); font-size: 15px; appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
-  background-position: calc(100% - 16px) 17px, calc(100% - 11px) 17px;
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
   background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 30px;
 }
-.q select:focus { outline: none; border-color: var(--brand); }
-.q .note { font-size: 11.5px; color: var(--ink-3); margin-top: 5px; line-height: 1.45; }
+.q .note { font-size: 13.5px; color: var(--ink-3); margin-top: 7px; line-height: 1.5; }
+
+/* THE FOCUS, ON EVERY FIELD OF A TOOL. It was a border one shade darker, one pixel wide: a
+   reader who moves with the keyboard could not tell which of nine fields was theirs. */
+.tool :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand);
+}
+.tool summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
 
 /* The warning is not a footnote. It says what the figures are and what they are not,
    in the same panel as the figures, because that is where somebody decides to forward
@@ -192,16 +200,42 @@
   border-left: 3px solid var(--line); padding-left: 12px;
 }
 
+/* THE SAME BLOCKS, ON THE SEVEN QUESTIONNAIRES (<main class="tool">), one size up. The
+   Knowledge articles, the scripts, the Anonymizer and the GPP editor use these classes too
+   and keep the size they were laid out with. */
+.tool .notice b { font-size: 15.5px; }
+.tool .notice p { font-size: 14px; line-height: 1.55; }
+.tool .disclaim { font-size: 13.5px; line-height: 1.55; }
+/* The line that introduces a panel stands off the questions, and reads as text. */
+.tool .panel .body > .disclaim:first-child { margin: 0 0 20px; font-size: 14.5px; color: var(--ink-2); max-width: 90ch; }
+.tool .tbtn { font-size: 13.5px; }
+.tool .reftable { font-size: 14.5px; }
+.tool .reftable th { font-size: 12px; }
+
+/* THE PROMISE, UNDER THE TITLE: the green strip the Anonymizer and the GPP editor open with. */
+.localnote {
+  max-width: 760px; margin-top: 20px; padding: 11px 15px; font-size: 14px; line-height: 1.5;
+  background: var(--ok-bg); box-shadow: inset 3px 0 0 var(--ok); color: var(--ink-2);
+}
+.localnote a { color: var(--ok); font-weight: 700; }
+
 /* Figures, named. "45 min" alone is ambiguous — per machine? per visit? for the
    whole campaign? — and a reader who has to guess cannot check the arithmetic, which
    is the only reason to show it. */
 .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
 .fig { border-left: 2px solid var(--brand-line); padding-left: 10px; }
-.fig b { display: block; font: 600 13.5px/1.35 var(--mono); font-variant-numeric: tabular-nums; }
-.fig span { display: block; font-size: 11px; color: var(--ink-3); line-height: 1.3; margin-top: 2px; }
+.fig b { display: block; font: 600 15px/1.35 var(--mono); font-variant-numeric: tabular-nums; }
+.fig span { display: block; font-size: 13px; color: var(--ink-3); line-height: 1.3; margin-top: 2px; }
 @media (max-width: 480px) { .figs { grid-template-columns: 1fr; gap: 6px; } }
 
 @media (max-width: 900px) { .prof .row { gap: 8px; } }
+/* On a phone the count gets a band of its own: beside the name, its field covered it. */
+@media (max-width: 600px) {
+  .prof .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "nm chev" "who who" "heads heads" "verdict verdict";
+  }
+}
 
 /* =========================================================================
    2. NEW WITH THE THREE MIGRATION TOOLS.
@@ -210,7 +244,50 @@
 /* One column, always: the questions, then what they produce. Side by side, the
    answer is a narrow column of figures squeezed next to the panel producing it, and
    the reading order stops matching the thinking order. */
-.toolwrap { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 36px; align-items: start; }
+.toolwrap, .advisor { display: flex; flex-direction: column; gap: 22px; }
+.tool > section:not(.pagehero):not(.alt) { padding-top: 40px; }
+/* A column of a grid, or a flex item, is as wide as its widest unbreakable content unless it is
+   told otherwise: a table of figures pushed the whole page to 987 px on a 390 px phone. */
+.toolwrap > *, .advisor > * { min-width: 0; }
+
+/* THE RESULT, IN SIGHT OF THE QUESTIONS (LBTools.dock). It hangs from a line of no height
+   placed just above the result, so it takes no room in the page: it sticks to the foot of the
+   window while the form is read, and leaves when the result itself comes up. */
+.dock { position: sticky; bottom: 0; height: 0; margin-top: -22px; z-index: 40; }
+.dock[hidden] { display: none; }
+.dock-in {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px 26px;
+  padding: 11px 18px 12px; background: var(--plate); color: var(--on-plate);
+  box-shadow: 0 0 0 1px var(--panel), 0 -10px 24px -12px rgb(0 0 0 / .35);
+  transition: transform .2s ease, visibility .2s;
+}
+.dock.rest .dock-in { transform: translateY(105%); visibility: hidden; }
+.dock-k { display: block; font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.dock-t b { display: block; font: 700 17px/1.25 var(--display); }
+.dock-f { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.dock-f li { font-size: 13px; line-height: 1.3; }
+.dock-f b { display: block; font: 700 18px/1.2 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dock-go { color: var(--on-plate); font-size: 14px; font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+.dock-go:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+/* What the keyboard brings into view stops above the bar. */
+html.has-dock { scroll-padding-bottom: 104px; }
+@media (max-width: 860px) {
+  .dock-in { grid-template-columns: minmax(0, 1fr) auto; padding: 9px 14px 10px; }
+  .dock-k { font: 500 13px/1.35 var(--body); text-transform: none; letter-spacing: 0; }
+  .dock-t b { font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .dock-f { grid-column: 1 / -1; grid-row: 2; gap: 4px 18px; flex-wrap: wrap; }
+  .dock-f li { display: flex; gap: 5px; align-items: baseline; }
+  .dock-f b { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .dock-in { transition: none; } }
+@media print { .dock { display: none; } }
+
+/* Read, not shown: what a screen reader needs and the eye already has. */
+.vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
 
 /* A NUMBER THE VISITOR HAS TO SUPPLY. Every tool on this site starts empty — no
    fleet size, no day rate, no duration is pre-filled, because a figure that arrives
@@ -218,13 +295,12 @@
    shape the answer takes; it never says what the answer is. */
 .q .num {
   width: 100%; padding: 9px 11px; border: 1px solid var(--line);
-  background: var(--panel); font-size: 13.5px; font-variant-numeric: tabular-nums;
+  background: var(--panel); font-size: 15px; font-variant-numeric: tabular-nums;
 }
-.q .num:focus { outline: none; border-color: var(--brand); }
-.q .num::placeholder { color: var(--ink-3); opacity: .8; font-variant-numeric: normal; }
+.q .num::placeholder { color: var(--ink-3); opacity: 1; font-variant-numeric: normal; }
 .q .row2 { display: flex; align-items: center; gap: 8px; }
 .q .row2 .num { flex: 1; min-width: 0; }
-.q .unit { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.q .unit { font-size: 14px; color: var(--ink-3); white-space: nowrap; }
 
 /* The questions that describe the whole project rather than one population: how many
    technicians, how many months, what a day costs. They sit above the populations
@@ -244,11 +320,11 @@
 }
 .outcome + .outcome { margin-top: 12px; }
 .outcome .rank {
-  font: 500 11px/1.45 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+  font: 500 12.5px/1.45 var(--mono); text-transform: uppercase; letter-spacing: .08em;
   color: var(--ok); margin-bottom: 8px;
 }
-.outcome h3 { width: fit-content; border-bottom: 2px solid var(--touch); padding-bottom: 3px; font-family: var(--display); font-size: 24px; font-weight: 760; font-stretch: 72%; letter-spacing: 0; line-height: 1.05; margin-bottom: 10px; }
-.outcome p { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+.outcome > h3 { width: fit-content; border-bottom: 2px solid var(--touch); padding-bottom: 3px; font-family: var(--display); font-size: 24px; font-weight: 760; font-stretch: 72%; letter-spacing: 0; line-height: 1.05; margin-bottom: 10px; }
+.outcome p { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
 .outcome p + p { margin-top: 8px; }
 .outcome.warn { box-shadow: inset 5px 0 0 var(--warn); }
 .outcome.warn .rank { color: var(--warn); }
@@ -265,7 +341,7 @@
    opinion; these are the lines somebody argues with in a meeting, so they are on the
    screen rather than in a tooltip. */
 .reasons { margin-top: 12px; display: grid; gap: 7px; }
-.reasons li { display: flex; gap: 9px; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+.reasons li { display: flex; gap: 9px; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
 .reasons li .mk { flex: none; font-weight: 800; width: 14px; text-align: center; }
 .reasons li.yes .mk { color: var(--ok); }
 .reasons li.no .mk { color: var(--danger); }
@@ -274,8 +350,8 @@
 /* The other scenarios, ranked, so the reader sees what was weighed rather than only
    what was chosen. An eliminated one keeps its line and says why. */
 .ranking { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
-.ranking h4 {
-  font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+.ranking h3 {
+  font: 500 12.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em;
   color: var(--ink-3); margin-bottom: 10px;
 }
 .ranked {
@@ -283,9 +359,9 @@
   padding: 10px 0; border-bottom: 1px solid var(--line);
 }
 .ranked:last-child { border-bottom: 0; }
-.ranked .nm { font-weight: 700; font-size: 13.5px; }
-.ranked .st { font: 600 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--ok); white-space: nowrap; }
-.ranked .rw { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
+.ranked .nm { font-weight: 700; font-size: 15px; }
+.ranked .st { font: 600 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--ok); white-space: nowrap; }
+.ranked .rw { grid-column: 1 / -1; font-size: 14px; color: var(--ink-3); line-height: 1.45; }
 .ranked.out .nm { color: var(--ink-3); }
 .ranked.out .st { color: var(--danger); }
 .ranked.mind .st { color: var(--warn); }
@@ -301,7 +377,7 @@
   display: block; font-family: var(--display); font-size: 28px; font-weight: 760; font-stretch: 72%;
   color: var(--brand); font-variant-numeric: tabular-nums; line-height: 1.05;
 }
-.kpi span { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.35; margin-top: 4px; }
+.kpi span { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.35; margin-top: 4px; }
 .kpi.alert { background: var(--warn-bg); }
 .kpi.alert b { color: var(--warn); }
 
@@ -319,17 +395,17 @@
   counter-increment: planstep; content: counter(planstep);
   width: 26px; height: 26px; display: grid; place-items: center;
   background: var(--plate); color: var(--on-plate);
-  font: 600 11.5px/1 var(--mono); font-variant-numeric: tabular-nums;
+  font: 600 12.5px/1 var(--mono); font-variant-numeric: tabular-nums;
 }
-.plan .act { display: block; font-size: 14px; font-weight: 700; line-height: 1.4; }
-.plan .why { display: block; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; margin-top: 4px; }
+.plan .act { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.plan .why { display: block; font-size: 14px; color: var(--ink-2); line-height: 1.45; margin-top: 4px; }
 .plan li.mind { border-color: color-mix(in srgb, var(--warn) 40%, transparent); background: var(--warn-bg); }
 .plan li.mind::before { background: var(--warn); color: var(--ground); }
 
 /* A small tag on a line: which axis an action belongs to, which phase a policy is in.
    Square, in the reference face — a label, not a pill. */
 .chip {
-  display: inline-block; font: 600 10.5px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .05em;
+  display: inline-block; font: 600 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .05em;
   padding: 1px 7px; background: var(--a1-soft); color: var(--a1);
   margin-right: 6px; vertical-align: 1px;
 }
@@ -342,9 +418,9 @@
    showing a blank rectangle. */
 .empty {
   border: 1px dashed var(--line); padding: 22px 20px;
-  color: var(--ink-3); font-size: 13.5px; line-height: 1.6; text-align: center;
+  color: var(--ink-2); font-size: 15px; line-height: 1.6; text-align: center;
 }
-.empty b { display: block; color: var(--ink-2); font-weight: 700; margin-bottom: 6px; font-size: 14px; }
+.empty b { display: block; color: var(--ink); font-weight: 700; margin-bottom: 6px; font-size: 16px; }
 
 .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
@@ -365,17 +441,25 @@
 }
 .tbtn:hover { background: var(--brand-line); color: var(--ink); }
 .tbtn:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-.tbtn.danger { color: var(--danger); background: var(--danger-bg); }
+/* A step towards the ink, on either theme: the red alone reads 4.07:1 on its own dark ground. */
+.tbtn.danger { color: color-mix(in srgb, var(--danger) 78%, var(--ink)); background: var(--danger-bg); }
 .tbtn.danger:hover { color: var(--danger); background: color-mix(in srgb, var(--danger) 20%, var(--panel)); }
 @media (prefers-reduced-motion: reduce) { .tbtn { transition: none; } }
 
 /* Whose plan this is, printed at the head of the exported document. Optional, and
    never sent anywhere: it is written into a file the browser hands back to you. */
 .orgin {
-  width: 150px; padding: 6px 9px; border: 1px solid var(--line);
-  background: var(--panel); font-size: 12.5px;
+  width: 210px; padding: 7px 10px; border: 1px solid var(--line);
+  background: var(--panel); font-size: 14px;
 }
-.orgin:focus { outline: none; border-color: var(--brand); }
+.orgin::placeholder { color: var(--ink-3); opacity: 1; }
+
+/* Under 16 px, iOS zooms into a field when it is touched, and does not zoom back out. */
+@media (max-width: 700px) {
+  .tool :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }
+  .tool .orgin { width: 100%; }
+  .tool .panel .head .right { margin-left: 0; }
+}
 
 /* =========================================================================
    3. THE REFERENCE HALF OF EACH PAGE — the strategy, explained.
@@ -388,7 +472,7 @@
   font-family: var(--display); font-size: 24px; font-weight: 760; font-stretch: 72%; letter-spacing: 0;
   line-height: 1.05; margin-bottom: 10px;
 }
-.ref > p { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; max-width: 76ch; }
+.ref > p { font-size: 15.5px; color: var(--ink-2); line-height: 1.6; max-width: 76ch; }
 .ref > p + p { margin-top: 10px; }
 
 .tablewrap { overflow-x: auto; margin-top: 16px; }
@@ -411,14 +495,14 @@
 }
 .pc .adv { border-left: 4px solid var(--ok); }
 .pc .dis { border-left: 4px solid var(--danger); }
-.pc h5 {
-  font: 600 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+.pc h4 {
+  font: 600 12.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em;
   margin-bottom: 9px;
 }
-.pc .adv h5 { color: var(--ok); }
-.pc .dis h5 { color: var(--danger); }
+.pc .adv h4 { color: var(--ok); }
+.pc .dis h4 { color: var(--danger); }
 .pc ul { display: grid; gap: 7px; }
-.pc li { font-size: 13px; color: var(--ink-2); line-height: 1.5; padding-left: 14px; position: relative; }
+.pc li { font-size: 14.5px; color: var(--ink-2); line-height: 1.5; padding-left: 14px; position: relative; }
 .pc li::before { content: "—"; position: absolute; left: 0; color: var(--ink-3); }
 @media (max-width: 760px) { .pc { grid-template-columns: 1fr; } }
 
@@ -428,15 +512,15 @@
   margin-top: 18px; padding: 16px 20px;
   background: var(--warn-bg);
 }
-.warnbox h5 { font: 700 15px/1.3 var(--display); color: var(--warn); margin-bottom: 6px; }
-.warnbox p { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.warnbox h4 { font: 700 16px/1.3 var(--display); color: var(--warn); margin-bottom: 6px; }
+.warnbox p { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
 .warnbox p + p { margin-top: 8px; }
 
 /* What is still open. Folded, because it is the part a first-time reader skips and
    the part a project owner opens twice a week. */
 .acc { margin-top: 16px; border: 1px solid var(--line); background: var(--panel); }
 .acc summary {
-  padding: 13px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  padding: 13px 16px; font-size: 15px; font-weight: 700; cursor: pointer;
   list-style: none; display: flex; align-items: center; gap: 8px;
 }
 .acc summary::-webkit-details-marker { display: none; }
@@ -444,8 +528,9 @@
 .acc[open] summary::after { content: "▴"; }
 .acc summary:hover { color: var(--brand); }
 .accbody { padding: 0 16px 16px; }
+.accbody p { font-size: 15px; color: var(--ink-2); line-height: 1.6; max-width: 80ch; }
 .accbody ul { display: grid; gap: 9px; }
-.accbody li { font-size: 13px; color: var(--ink-2); line-height: 1.55; padding-left: 14px; position: relative; }
+.accbody li { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; padding-left: 14px; position: relative; }
 .accbody li::before { content: "—"; position: absolute; left: 0; color: var(--ink-3); }
 .accbody li b { color: var(--ink); font-weight: 700; }
 
@@ -467,13 +552,12 @@
   flex: 1; min-width: 140px; padding: 8px 11px; border: 1px solid var(--line);
   background: var(--panel); font-size: 13.5px;
 }
-.polrow .pn:focus, .polrow .pt:focus, .polrow .ps:focus { outline: none; border-color: var(--brand); }
 .polrow .ps {
   width: 100%; min-height: 84px; resize: vertical; padding: 9px 11px;
   border: 1px solid var(--line); background: var(--panel);
-  font-family: var(--mono); font-size: 12px; line-height: 1.55;
+  font-family: var(--mono); font-size: 13px; line-height: 1.55;
 }
-.polrow .cnt { font-size: 11.5px; color: var(--ink-3); margin-top: 6px; }
+.polrow .cnt { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
 
 .conflict {
   --cut: 10px;

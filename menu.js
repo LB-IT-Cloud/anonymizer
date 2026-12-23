@@ -11,7 +11,7 @@
    « Entris » runs the Entris presentation, « eXact » runs eXact's.
 
    IT WAS FIVE UNTIL 01/09/2026, and the sixth was added knowing that. What this
-   file said, and the reason « exact-resellers-fr.html » is still not in the bar, is that a
+   file said, and the reason « partners-fr.html » is still not in the bar, is that a
    sixth entry pushes the row into its cramped layout for a page nobody arrives
    looking for. « À propos » was weighed against exactly that and put in anyway,
    Clément's call: a reader who wants to know who is behind a product they are about
@@ -95,6 +95,12 @@ window.LB_MENU = [
      séparé. Les deux ne peuvent pas être le même élément — sur un écran tactile, le premier
      contact devrait à la fois ouvrir le panneau et suivre le lien, et l'un des deux perd. */
   { file: "free-tools-fr.html", label: ["Outils gratuits", "Free tools"], children: [
+    /* LES DEUX FAMILLES PORTENT UN INTERTITRE (20/11/2026), pas deux menus : ce qui tourne dans
+       l’onglet, puis ce qui se lance chez le lecteur. Le Modern Management Advisor ouvre la
+       liste : il se situe en amont des autres, qui chiffrent chacun un chantier de sa trajectoire.
+       Un intertitre n’a pas de `file` : ce n’est pas une page, le test des outils ne le compte pas. */
+    { heading: ["Outils en ligne", "Online tools"] },
+    { file: "modern-management-advisor-fr.html", label: ["Modern Management Advisor", "Modern Management Advisor"] },
     { file: "license-advisor-fr.html", label: ["License Advisor", "License Advisor"] },
     { file: "autopilot-advisor-fr.html", label: ["Autopilot Advisor", "Autopilot Advisor"] },
     { file: "csp-management-advisor-fr.html", label: ["CSP Management Advisor", "CSP Management Advisor"] },
@@ -107,6 +113,9 @@ window.LB_MENU = [
        application une fois ; on la repaie à chaque version de l'éditeur, et c'est
        précisément ce que l'outil chiffre. */
     { file: "application-advisor-fr.html", label: ["Application Advisor", "Application Advisor"] },
+    /* HUIT DEPUIS LE 27/10/2026. Les préférences de stratégie de groupe en remédiations Intune :
+       un outil de chantier, comme les six premiers, donc avant l'Anonymizer qui sert à tous. */
+    { file: "gpp-remediation-fr.html", label: ["Intune GPP Editor", "Intune GPP Editor"] },
     /* SEPT DEPUIS LE 09/10/2026. L'Anonymizer ferme la liste des outils qui tournent dans
        l'onglet, et il n'est pas un outil de chantier : il sert à tous les autres — on y passe un
        compte rendu, un script ou un document avant de le confier à une IA. Le même nom en
@@ -118,8 +127,11 @@ window.LB_MENU = [
        dans un encart à part pour la même raison — et le test qui compte les outils les
        reconnaît à leur `kind: "script"` dans outils.js. Le health check MECM les a rejoints
        le même jour, une fois sa page en ligne. */
+    { heading: ["Scripts", "Scripts"] },
     { file: "intune-diagnostics-fr.html", label: ["Intune Diagnostics", "Intune Diagnostics"] },
-    { file: "mecm-health-check-fr.html", label: ["MECM Health Check", "MECM Health Check"] }
+    { file: "mecm-health-check-fr.html", label: ["MECM Health Check", "MECM Health Check"] },
+    /* Le troisième script, le 28/10/2026 : après les deux autres, comme eux. */
+    { file: "cloud-migration-readiness-fr.html", label: ["Cloud Migration Readiness", "Cloud Migration Readiness"] }
   ] },
   /* LA BIBLIOTHÈQUE, après les outils et avant l'entreprise : on vend, puis on montre ce
      qu'on sait, puis on dit qui on est. Un article par page, retrouvable par une recherche
@@ -133,7 +145,7 @@ window.LB_MENU = [
   { file: "about-fr.html", label: ["À propos", "About"] },
   { file: "contact-fr.html", label: ["Contact", "Contact"] }
   /* NOT listed here, on purpose:
-     — `exact-resellers-fr.html`, where to buy eXact. It is one click from the eXact page,
+     — `partners-fr.html`, where to buy eXact. It is one click from the eXact page,
        which is the only place the question comes up, and a sixth entry would push
        the bar into its cramped layout for a page nobody arrives looking for.
      — `demo.html`, la maquette cliquable. Julien, le 31/08/2026 : un visiteur seul
@@ -144,6 +156,50 @@ window.LB_MENU = [
      `siteNavigation.test.ts` vérifie qu'elles n'y reviennent pas par inadvertance. */
 ];
 
+/* LES REPÈRES « NOUVEAU » ET « VERSION » (07/12/2026) : les dates de kb-articles.js et de
+   free-tools-list.js, résumées ici parce que le menu les montre sur toutes les pages et que ces
+   deux listes n'y sont pas chargées. site.js compte les 14 jours dans le navigateur. */
+/* news:begin — written by scripts/build-english.mjs from kb-articles.js and free-tools-list.js
+   (scripts/build-news.mjs), do not edit by hand */
+window.LB_NEWS = [
+  {"f":"wu-scan-source-kb36495448-fr.html","in":"knowledge-fr.html","pub":"2026-10-05"},
+  {"f":"whfb-cloud-kerberos-trust-fr.html","in":"knowledge-fr.html","pub":"2026-10-06"},
+  {"f":"mecm-client-push-security-fr.html","in":"knowledge-fr.html","pub":"2026-10-06"},
+  {"f":"win11-feature-activation-fr.html","in":"knowledge-fr.html","pub":"2026-11-05"},
+  {"f":"unused-microsoft-365-licences-fr.html","in":"knowledge-fr.html","pub":"2026-11-20"},
+  {"f":"sccm-to-intune-migration-fr.html","in":"knowledge-fr.html","pub":"2026-11-20"},
+  {"f":"hybrid-join-to-entra-join-fr.html","in":"knowledge-fr.html","pub":"2026-11-20"},
+  {"f":"nis2-microsoft-365-audit-fr.html","in":"knowledge-fr.html","pub":"2026-11-20"},
+  {"f":"intune-reporting-gaps-fr.html","in":"knowledge-fr.html","pub":"2026-11-20"},
+  {"f":"mecm-collection-evaluation-fr.html","in":"knowledge-fr.html","pub":"2026-11-27"},
+  {"f":"intune-windows-enrollment-fr.html","in":"knowledge-fr.html","pub":"2026-12-01"},
+  {"f":"intune-windows-mdm-policies-fr.html","in":"knowledge-fr.html","pub":"2026-12-02"},
+  {"f":"entra-join-windows-fr.html","in":"knowledge-fr.html","pub":"2026-12-04"},
+  {"f":"entra-sign-in-prt-windows-fr.html","in":"knowledge-fr.html","pub":"2026-12-04"},
+  {"f":"oauth-openid-connect-entra-id-fr.html","in":"knowledge-fr.html","pub":"2026-12-04"},
+  {"f":"entra-conditional-access-fr.html","in":"knowledge-fr.html","pub":"2026-12-07"},
+  {"f":"intune-win32-app-processing-fr.html","in":"knowledge-fr.html","pub":"2026-12-07"},
+  {"f":"intune-management-extension-fr.html","in":"knowledge-fr.html","pub":"2026-12-07"},
+  {"f":"windows-delivery-optimization-fr.html","in":"knowledge-fr.html","pub":"2026-12-07"},
+  {"f":"troubleshoot-co-management-fr.html","in":"knowledge-fr.html","pub":"2026-12-07"},
+  {"f":"intune-windows-autopilot-fr.html","in":"knowledge-fr.html","pub":"2026-12-10"},
+  {"f":"intune-windows-autopilot-comparison-fr.html","in":"knowledge-fr.html","pub":"2026-12-17"},
+  {"f":"entra-app-registration-enterprise-app-managed-identity-fr.html","in":"knowledge-fr.html","pub":"2026-12-17"},
+  {"f":"modern-management-advisor-fr.html","in":"free-tools-fr.html","pub":"2026-11-20"},
+  {"f":"license-advisor-fr.html","in":"free-tools-fr.html","pub":"2026-10-05"},
+  {"f":"autopilot-advisor-fr.html","in":"free-tools-fr.html","pub":"2026-10-05"},
+  {"f":"csp-management-advisor-fr.html","in":"free-tools-fr.html","pub":"2026-10-05"},
+  {"f":"hybrid-to-full-cloud-fr.html","in":"free-tools-fr.html","pub":"2026-10-05"},
+  {"f":"delivery-optimization-advisor-fr.html","in":"free-tools-fr.html","pub":"2026-10-05"},
+  {"f":"application-advisor-fr.html","in":"free-tools-fr.html","pub":"2026-10-05"},
+  {"f":"gpp-remediation-fr.html","in":"free-tools-fr.html","pub":"2026-10-28"},
+  {"f":"anonymizer-fr.html","in":"free-tools-fr.html","pub":"2026-10-09"},
+  {"f":"intune-diagnostics-fr.html","in":"free-tools-fr.html","pub":"2026-10-05","upd":{"on":"2026-12-07","v":"1.7.1","what":[["Une section Co-gestion : si le poste est co-géré, et sinon pourquoi — client ConfigMgr, santé remontée à Intune, charges de travail comparées à la stratégie reçue.","A Co-management section: whether the device is co-managed, and if not why — ConfigMgr client, health reported to Intune, workloads compared with the policy received."],["Chaque essai d'enrôlement de CoManagementHandler.log, avec son code expliqué, et les erreurs des journaux du client.","Every enrolment attempt in CoManagementHandler.log, with its code explained, and the errors in the client's logs."],["Ce qui empêche l'enrôlement ou le client : stratégie qui le désactive, service push absent, ESP, passerelle de gestion cloud. Vingt-sept contrôles de plus : plus de cent soixante en tout.","What blocks enrolment or the client: a policy that disables it, a missing push service, the ESP, the cloud management gateway. Twenty-seven more checks: over a hundred and sixty in all."]]}},
+  {"f":"mecm-health-check-fr.html","in":"free-tools-fr.html","pub":"2026-10-05","upd":{"on":"2026-12-08","v":"1.73.7","more":"#nouveautes","what":[["Les lectures que certains sites refusent aboutissent (onglet Active Directory, charges basculées sur Intune, synchronisation des mises à jour, historique des messages d'état), et une lecture qui échoue dit pourquoi.","Reads some sites refuse now get through (Active Directory tab, workloads moved to Intune, update synchronisation, status message history), and a read that fails says why."],["Les compteurs des déploiements, des collections et du HTTPS des points de distribution sont lus correctement.","The counters of deployments, collections and distribution point HTTPS are read correctly."],["Plus de détail derrière chaque ligne (tableaux, erreurs les plus fréquentes des composants et des déploiements, machines sans client, fenêtres exactes, périmètre par famille d'OS et anneaux qui filtrent dans l'onglet Active Directory), et les seuils d'un client sain se règlent au lancement.","More detail behind each row (tables, most frequent errors of components and deployments, machines without a client, exact windows, a scope by OS family and donuts that filter in the Active Directory tab), and the thresholds of a healthy client are set at launch."]]}},
+  {"f":"cloud-migration-readiness-fr.html","in":"free-tools-fr.html","pub":"2026-10-28"}
+];
+/* news:end */
+
 /* lang-map:begin — written by scripts/build-english.mjs, do not edit by hand */
 window.LB_EN = {
   "fr.html": "index.html",
@@ -153,23 +209,50 @@ window.LB_EN = {
   "entris-fr.html": "entris.html",
   "exact-fr.html": "exact.html",
   "meti-fr.html": "meti.html",
-  "exact-resellers-fr.html": "exact-resellers.html",
+  "partners-fr.html": "partners.html",
+  "modern-management-advisor-fr.html": "modern-management-advisor.html",
   "license-advisor-fr.html": "license-advisor.html",
   "application-advisor-fr.html": "application-advisor.html",
   "autopilot-advisor-fr.html": "autopilot-advisor.html",
   "delivery-optimization-advisor-fr.html": "delivery-optimization-advisor.html",
   "hybrid-to-full-cloud-fr.html": "hybrid-to-full-cloud.html",
   "csp-management-advisor-fr.html": "csp-management-advisor.html",
+  "gpp-remediation-fr.html": "gpp-remediation.html",
   "anonymizer-fr.html": "anonymizer.html",
   "intune-diagnostics-fr.html": "intune-diagnostics.html",
   "mecm-health-check-fr.html": "mecm-health-check.html",
+  "cloud-migration-readiness-fr.html": "cloud-migration-readiness.html",
   "exact-inventory-fr.html": "exact-inventory.html",
   "legal-notice-fr.html": "legal-notice.html",
   "product-licensing-fr.html": "product-licensing.html",
+  "entris-eula-v1-7-fr.html": "entris-eula-v1-7.html",
+  "entris-agreement-v1-5-fr.html": "entris-agreement-v1-5.html",
+  "exact-eula-v1-3-fr.html": "exact-eula-v1-3.html",
+  "exact-agreement-v1-2-fr.html": "exact-agreement-v1-2.html",
   "free-tools-terms-fr.html": "free-tools-terms.html",
   "knowledge-fr.html": "knowledge.html",
   "wu-scan-source-kb36495448-fr.html": "wu-scan-source-kb36495448.html",
   "whfb-cloud-kerberos-trust-fr.html": "whfb-cloud-kerberos-trust.html",
-  "mecm-client-push-security-fr.html": "mecm-client-push-security.html"
+  "mecm-client-push-security-fr.html": "mecm-client-push-security.html",
+  "win11-feature-activation-fr.html": "win11-feature-activation.html",
+  "unused-microsoft-365-licences-fr.html": "unused-microsoft-365-licences.html",
+  "sccm-to-intune-migration-fr.html": "sccm-to-intune-migration.html",
+  "hybrid-join-to-entra-join-fr.html": "hybrid-join-to-entra-join.html",
+  "nis2-microsoft-365-audit-fr.html": "nis2-microsoft-365-audit.html",
+  "intune-reporting-gaps-fr.html": "intune-reporting-gaps.html",
+  "mecm-collection-evaluation-fr.html": "mecm-collection-evaluation.html",
+  "intune-windows-enrollment-fr.html": "intune-windows-enrollment.html",
+  "intune-windows-mdm-policies-fr.html": "intune-windows-mdm-policies.html",
+  "entra-join-windows-fr.html": "entra-join-windows.html",
+  "entra-sign-in-prt-windows-fr.html": "entra-sign-in-prt-windows.html",
+  "oauth-openid-connect-entra-id-fr.html": "oauth-openid-connect-entra-id.html",
+  "entra-conditional-access-fr.html": "entra-conditional-access.html",
+  "intune-management-extension-fr.html": "intune-management-extension.html",
+  "intune-win32-app-processing-fr.html": "intune-win32-app-processing.html",
+  "windows-delivery-optimization-fr.html": "windows-delivery-optimization.html",
+  "troubleshoot-co-management-fr.html": "troubleshoot-co-management.html",
+  "intune-windows-autopilot-fr.html": "intune-windows-autopilot.html",
+  "intune-windows-autopilot-comparison-fr.html": "intune-windows-autopilot-comparison.html",
+  "entra-app-registration-enterprise-app-managed-identity-fr.html": "entra-app-registration-enterprise-app-managed-identity.html"
 };
 /* lang-map:end */

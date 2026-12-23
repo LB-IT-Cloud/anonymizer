@@ -44,8 +44,10 @@ import { motCourant } from './anonymizer-words.js';
    (« Depuis », « Répondez ») ne sont plus des doutes.
    1.0.5 (23/10/2026) : un mot courant n'est plus un doute pour sa seule majuscule (« Computer »,
    « Internet », « Problème », « Chine ») — anonymizer-words.js —, et la liste dit ce qu'il faut
-   laisser tel quel (« laisser: … »), que ce soit un doute ou une valeur qu'un motif masquait. */
-export const VERSION = '1.0.5';
+   laisser tel quel (« laisser: … »), que ce soit un doute ou une valeur qu'un motif masquait.
+   1.0.6 (22/12/2026) : la même mécanique — les styles partagés des outils ont grandi, et le choix
+   de la correspondance porte un nom pour un lecteur d'écran. L'empreinte change avec eux. */
+export const VERSION = '1.0.6';
 
 const DOMAINES_PUBLICS = [
   'microsoft.com', 'windows.net', 'office.com', 'office365.com',

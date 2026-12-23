@@ -58,7 +58,7 @@
     rights: ["© 2026 LB IT Cloud SAS", "© 2026 LB IT Cloud SAS"],
     /* Both products, not just Entris. This line said "Entris est distribué par DMI"
        and appeared unchanged at the foot of the eXact page from the day eXact stopped
-       carrying a footer of its own — while exact-resellers-fr.html, one click away, names DMI
+       carrying a footer of its own — while partners-fr.html, one click away, names DMI
        as eXact's reseller for France, Switzerland, Belgium, Monaco and Luxembourg. */
     distrib: ["Entris et eXact sont distribués par des revendeurs.", "Entris and eXact are distributed by resellers."],
     /* This was a dead string for as long as anybody can tell: it read "Mentions légales :
@@ -70,7 +70,16 @@
        notice: the bar is what the company sells plus who it is, and a reader looking
        for licence terms looks where the legal notice is. It is also the seventh entry
        menu.js says to argue with this paragraph before adding. */
-    licences: ["Licences", "Licensing"]
+    licences: ["Licences", "Licensing"],
+    /* 19/11/2026 — DANS LE PIED, ET TOUJOURS PAS DANS LA BARRE. menu.js explique depuis le
+       01/09/2026 pourquoi la page des revendeurs n'y est pas : « une page que personne ne
+       vient chercher », accessible en un clic depuis Entris et eXact, et une sixième entrée
+       serrerait la barre. Ce raisonnement valait tant que la page répondait à « où acheter ».
+       Elle porte désormais aussi le programme partenaire, et CELUI-LÀ, un revendeur le
+       cherche — sans passer par une page produit. Le pied est l'endroit où l'on cherche ce
+       qui concerne la société plutôt que ce qu'elle vend, et il ne coûte rien à la barre.
+       L'en-tête déborde déjà vers 905 px : une septième entrée aggraverait un défaut connu. */
+    partners: ["Partenaires", "Partners"]
   };
 
   /* A PAGE THAT RECORDS NOTHING. <html data-private> is the Anonymizer (09/10/2026), whose
@@ -157,15 +166,27 @@
     return true;
   }
 
-  /** Internal links written as plain file names — in the shells and inside the dictionaries —
-      point at the French file. On an English page they are rewritten to its twin, so a
-      reader and a crawler both stay in English. Only the href changes, never the text. */
-  function localizeLinks(scope) {
-    if (lang !== "en" || !window.LB_EN) return;
+  /** Internal links are written as plain file names — in the shells and inside the dictionaries —
+      and a file name is not the address the site answers at. Two things happen here, on every
+      page, in either language, and only to the href — never to the text.
+      1. On an English page the French file is swapped for its twin, so a reader and a crawler
+         both stay in English.
+      2. The address is written the way the host serves it: no ".html", and the home page as "/".
+         Static Web Apps answers /entris.html with a 301 to /entris, and /index.html with a 301
+         to /index (a second address for the home page); 1,508 of the 1,522 internal links seen by
+         an SEO crawl of November 2026 took that detour, so each click cost a round trip and a crawler
+         followed a redirect for almost every link on the site. The prerender photographs what is
+         drawn here, so the files carry the clean address too, for a visitor without JavaScript.
+      A link with a "download" attribute keeps its file name: a route's headers, such as the
+      attachment name of the offline Anonymizer, belong to that name. */
+  function tidyLinks(scope) {
     var links = (scope || document).querySelectorAll("a[href]");
     for (var i = 0; i < links.length; i++) {
-      var m = /^(?:\.\/)?([a-z0-9-]+\.html)(#.*)?$/i.exec(links[i].getAttribute("href"));
-      if (m && window.LB_EN[m[1]]) links[i].setAttribute("href", window.LB_EN[m[1]] + (m[2] || ""));
+      var a = links[i];
+      var m = /^(?:\.\/)?([a-z0-9-]+\.html)(#.*)?$/i.exec(a.getAttribute("href"));
+      if (!m || a.hasAttribute("download")) continue;
+      var file = lang === "en" && window.LB_EN && window.LB_EN[m[1]] ? window.LB_EN[m[1]] : m[1];
+      a.setAttribute("href", (file === "index.html" ? "/" : file.replace(/\.html$/i, "")) + (m[2] || ""));
     }
   }
   /* FRENCH SPACING, since 11/10/2026 (Clément: on a phone, « Prenez le contrôle ! » left its « ! »
@@ -196,14 +217,14 @@
     watching = true;
     var queued = false;
     /* Watches what the pages draw after the first paint — the tools redraw on every answer —
-       for the links to localise and, on a French page, the spaces to hold. Changing a text
+       for the links to tidy and, on a French page, the spaces to hold. Changing a text
        node's value is not a childList mutation, so this never wakes itself up. */
     new MutationObserver(function () {
       if (queued) return;
       queued = true;
       window.requestAnimationFrame(function () {
         queued = false;
-        localizeLinks(document);
+        tidyLinks(document);
         frenchSpaces(document.body);
       });
     }).observe(document.body, { childList: true, subtree: true });
@@ -310,10 +331,124 @@
     } catch (e) { return false; }
   }
 
+  /* ---------------------------------------------------------------
+     LES REPÈRES « NOUVEAU » ET « VERSION » (07/12/2026). Julien : un tampon *« discret, joli,
+     mais visible »*, pour voir d'un coup d'œil qu'un article ou un outil vient de paraître ou
+     d'être mis à jour. Trois endroits, et ce code est le seul qui les dessine :
+       - le menu : un point sur l'entrée qui range la page (Outils gratuits, Knowledge), et
+         l'étiquette à côté de l'outil dans le panneau ;
+       - la carte de la page dans son index (knowledge.js, outils.js, par LB.news.badge) ;
+       - le haut de la page : sous le titre, une ligne « Nouveau », ou un bandeau replié qui
+         liste ce que la mise à jour change.
+     « Nouveau » est orange, et rare ; une mise à jour est bleue, plus calme. Le repère vaut 14
+     jours (Julien, 07/12/2026), comptés ICI, dans le navigateur, sur la date du jour : un
+     verdict écrit dans le fichier resterait affiché jusqu'au déploiement suivant.
+
+     RIEN N'EST GARDÉ CHEZ LE LECTEUR. Pas de « déjà vu » qui effacerait le repère une fois la
+     page ouverte : Julien ne veut *« rien qui laisse supposer à l'utilisateur qu'on le
+     traque »*. Le repère ne dépend que du calendrier, le même pour tout le monde.
+
+     Les dates viennent de LB_NEWS, le résumé que build-english.mjs écrit dans menu.js à partir
+     de kb-articles.js et free-tools-list.js. Chaque élément dessiné porte `data-news` : le
+     prérendu les retire de sa photo, qui sinon changerait avec le calendrier.
+     --------------------------------------------------------------- */
+  var NEWS = window.LB_NEWS || [];
+  var NEWS_DAYS = 14;
+  var NEWS_WORDS = {
+    fresh: ["Nouveau", "New"],
+    updated: ["Mis à jour", "Updated"],
+    version: ["Version {v}", "Version {v}"],
+    since: ["En ligne depuis le {d}", "Online since {d}"],
+    on: ["le {d}", "on {d}"],
+    count: [["1 nouveauté", "1 change"], ["{n} nouveautés", "{n} changes"]],
+    more: ["Toutes les nouveautés de cette version", "Everything new in this version"],
+    inside: ["du nouveau", "something new"]
+  };
+
+  /** Minuit local du jour ISO : comparé à minuit local aujourd'hui, le compte tombe juste
+      quel que soit le fuseau du lecteur, et Math.round absorbe les jours de 23 ou 25 heures. */
+  function newsDay(iso) {
+    var p = String(iso).split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function newsRecent(iso) {
+    var now = new Date();
+    var age = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - newsDay(iso)) / 864e5);
+    return age >= 0 && age < NEWS_DAYS;
+  }
+  function newsDate(iso) {
+    return newsDay(iso).toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  /** Ce que la page a à dire aujourd'hui : { kind: "new" | "upd", … }, ou null. Une page
+      parue depuis moins de 14 jours est « Nouveau », même si on l'a retouchée entre-temps :
+      tout ce qui change dans ses premiers jours fait partie de la nouveauté. */
+  function newsOf(file) {
+    for (var i = 0; i < NEWS.length; i++) {
+      var e = NEWS[i];
+      if (e.f !== file) continue;
+      if (newsRecent(e.pub)) return { kind: "new", on: e.pub };
+      if (e.upd && newsRecent(e.upd.on)) return { kind: "upd", on: e.upd.on, v: e.upd.v, what: e.upd.what, more: e.upd.more };
+      return null;
+    }
+    return null;
+  }
+
+  /** L'étiquette, en entier (« Version 1.73.0 ») ou courte pour le menu (« v1.73.0 »). */
+  function newsBadge(file, short) {
+    var n = newsOf(file);
+    if (!n) return "";
+    var label = n.kind === "new" ? pick(NEWS_WORDS.fresh)
+      : n.v ? (short ? "v" + n.v : pick(NEWS_WORDS.version).replace("{v}", n.v))
+      : pick(NEWS_WORDS.updated);
+    return '<span class="newsbadge newsbadge-' + n.kind + '" data-news="">' + esc(label) + "</span>";
+  }
+
+  /** Le point d'une entrée du menu qui range au moins une page marquée. */
+  function newsDot(file) {
+    var any = NEWS.some(function (e) { return e.in === file && newsOf(e.f); });
+    return any ? '<span class="newsdot" data-news="" role="img" aria-label="' + esc(pick(NEWS_WORDS.inside)) + '"></span>' : "";
+  }
+
+  /** Sous le titre de la page ouverte, si elle a un repère. Refait à chaque rendu, donc dans
+      la langue affichée. Un article nouveau n'a pas de ligne ici : sa ligne de dates le dit
+      déjà (kb-article.js). */
+  function newsStrip() {
+    var old = document.querySelectorAll(".newsstrip");
+    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    var file = null;
+    for (var j = 0; j < NEWS.length && !file; j++) if (isCurrent(NEWS[j].f)) file = NEWS[j].f;
+    var n = file && newsOf(file);
+    if (!n) return;
+    if (n.kind === "new" && document.documentElement.hasAttribute("data-kb")) return;
+    var h1 = document.querySelector(".pagehero h1");
+    if (!h1) return;
+    var tagline = h1.parentNode.querySelector(":scope > .tagline");
+    var after = tagline || h1;
+    var el;
+    if (n.kind === "new") {
+      el = document.createElement("p");
+      el.className = "newsstrip newsstrip-new";
+      el.innerHTML = newsBadge(file) + '<span class="newsstrip-t">' + esc(pick(NEWS_WORDS.since).replace("{d}", newsDate(n.on))) + "</span>";
+    } else {
+      var count = n.what.length === 1 ? pick(NEWS_WORDS.count[0]) : pick(NEWS_WORDS.count[1]).replace("{n}", n.what.length);
+      el = document.createElement("details");
+      el.className = "newsstrip newsstrip-upd";
+      el.innerHTML = "<summary>" + newsBadge(file) +
+          '<span class="newsstrip-t">' + esc(pick(NEWS_WORDS.on).replace("{d}", newsDate(n.on)) + " — " + count) + "</span>" +
+          '<span class="newsstrip-caret" aria-hidden="true">▾</span>' +
+        "</summary>" +
+        "<ul>" + n.what.map(function (w) { return "<li>" + esc(pick(w)) + "</li>"; }).join("") + "</ul>" +
+        (n.more && document.querySelector(n.more) ? '<a class="newsstrip-more" href="' + esc(n.more) + '">' + esc(pick(NEWS_WORDS.more)) + " →</a>" : "");
+    }
+    el.setAttribute("data-news", "");
+    after.parentNode.insertBefore(el, after.nextSibling);
+  }
+
   function link(p) {
     return '<a href="' + esc(root() + L(p.file)) + '"' +
       (isCurrent(p.file) ? ' class="active" aria-current="page"' : "") + ">" +
-      esc(pick(p.label)) + "</a>";
+      esc(pick(p.label)) + newsDot(p.file) + newsBadge(p.file, true) + "</a>";
   }
 
   /* An entry with `children` is a menu that opens. The button carries the state so the
@@ -337,7 +472,7 @@
              une technologie d'assistance voit un lien surligné et ne sait pas qu'il désigne
              la page ouverte — le surlignage n'existe que pour ceux qui le voient. */
           (isCurrent(p.file) ? ' aria-current="page"' : "") + ">" +
-          esc(pick(p.label)) + "</a>" +
+          esc(pick(p.label)) + newsDot(p.file) + "</a>" +
         '<button class="groupbtn caretbtn" type="button" aria-expanded="false" aria-haspopup="true"' +
           ' aria-label="' + esc(pick(["Ouvrir le sous-menu", "Open the sub-menu"])) + '">' +
           '<span class="caret" aria-hidden="true">▾</span>' +
@@ -348,7 +483,7 @@
 
     return '<span class="group' + (open ? " active" : "") + '" data-group="' + index + '" data-open="0">' +
       head +
-      '<span class="drop">' + p.children.map(link).join("") + "</span>" +
+      '<span class="drop">' + p.children.map(function (c) { return c.heading ? '<span class="drophead">' + esc(pick(c.heading)) + "</span>" : link(c); }).join("") + "</span>" +
     "</span>";
   }
 
@@ -441,6 +576,10 @@
          Contact link "Conseiller de licences" the day eXact was inserted into the
          menu ahead of it — an index into a list somebody else owns. */
       '<a href="' + esc(root() + L("contact-fr.html")) + '">' + esc(labelOf("contact-fr.html")) + "</a>" +
+      /* Juste après Contact, parce que c'est la même question posée autrement : à qui
+         s'adresser. La ligne « distribués par des revendeurs » est deux pas plus haut dans
+         ce même pied, et n'allait jusqu'ici nulle part. */
+      '<a href="' + esc(root() + L("partners-fr.html")) + '">' + esc(pick(FOOT.partners)) + "</a>" +
       /* Between Contact and the legal notice, which is the order a reader goes in:
          how to reach us, what binds us, who we are on paper. */
       '<a href="' + esc(root() + L("product-licensing-fr.html")) + '">' + esc(pick(FOOT.licences)) + "</a>" +
@@ -453,7 +592,8 @@
 
   /* THE THUMB, ON EVERY PAGE THAT HAS A FOOTER. « Cette page vous a-t-elle aidé ? », two buttons,
      no comment: the vote leaves as an Umami event (`page-feedback`, with the page and `up`/`down`)
-     and is read in Umami's dashboard — the site has no form and no database. A Knowledge article
+     and is read in Umami's dashboard — the site keeps no database. (Its one form, since 20/11/2026,
+     is the demo request — demo-form.js — and it does not store anything either.) A Knowledge article
      already carries its own, worded for an article and sent as `kb-feedback`, so it is skipped
      here. As in the article, the reader's one vote is taken only once the event really left. */
   var VOTE = {
@@ -543,9 +683,24 @@
     }
   }
 
+  /* LES CAPTURES D'ÉCRAN SUIVENT LE THÈME, depuis le 23/11/2026. `data-themed` porte la
+     racine du fichier — « img/exact/intune » — et le suffixe se décide ici. Pas de
+     `prefers-color-scheme` : le thème de ce site est celui que le lecteur a choisi, pas
+     celui de son système. Pas deux <img> masquées en CSS non plus : le navigateur
+     télécharge les deux, et une capture pèse 400 ko. */
+  function themedImages() {
+    var suffixe = theme === "dark" ? "-dark.png" : "-light.png";
+    var images = document.querySelectorAll("img[data-themed]");
+    for (var i = 0; i < images.length; i++) {
+      var voulu = images[i].getAttribute("data-themed") + suffixe;
+      if (images[i].getAttribute("src") !== voulu) images[i].setAttribute("src", voulu);
+    }
+  }
+
   function paint() {
     document.documentElement.lang = lang;
     document.documentElement.setAttribute("data-theme", theme);
+    themedImages();
     var h = document.getElementById("siteHeader");
     var f = document.getElementById("siteFooter");
     if (h) { h.className = "site"; h.innerHTML = headerHtml(); }
@@ -555,9 +710,72 @@
     /* Not `listeners.forEach(render)`: forEach would hand render the index and the array as a
        second and third argument. Harmless today, a trap the day render takes an option. */
     listeners.forEach(function (fn) { render(fn); });
-    localizeLinks(document);
+    newsStrip();
+    tidyLinks(document);
     frenchSpaces(document.body);
     watchLinks();
+    pageToc();
+  }
+
+  /* LE SOMMAIRE DES PAGES LONGUES (30/11/2026). Les pages de script et les pages produits
+     comptent sept à treize sections ; on s'y perdait. Une page le demande en posant `data-toc`
+     sur son en-tête (la section du haut) : le sommaire s'ajoute à la fin de cet en-tête (dans
+     son `.wrap` s'il en a un) — ou dans un `<nav id="pageToc" class="pagetoc">` vide que la page
+     a posé elle-même, quand la fin de l'en-tête est trop loin (Entris et eXact : avant le film
+     de l'en-tête, pas dessous) —, tiré des sections de la page telles qu'elles sont rendues — leur
+     id, et leur sur-titre court (`.kicker`) ou à défaut leur titre. Une section sans id, ou
+     marquée `data-notoc` (un bandeau d'appel à l'action), n'y figure pas. Refait après chaque
+     rendu, donc dans la langue affichée et dans le prérendu des deux jumelles. Un bouton fixe
+     « ↑ Sommaire » y ramène une fois qu'on l'a dépassé. Moins de trois entrées : rien. Les
+     articles Knowledge ont le leur (kb-article.js) et ne posent pas `data-toc`. */
+  var TOC_WORDS = ["Sommaire", "Contents"];
+  var tocWatch = null;
+  function pageToc() {
+    var host = document.querySelector("[data-toc]");
+    if (!host) return;
+    var spot = host.querySelector(".wrap") || host;
+    var items = [];
+    /* Every section of the page, not only those in <main>: the eXact page has none. The thumb
+       (#lbThumb, written above the footer by thumb()) is the site's, not the page's. */
+    document.querySelectorAll("section[id]").forEach(function (s) {
+      /* A section the page hides (`hidden`: the eXact pricing band, 22/12/2026) is not listed either:
+         its link would lead nowhere. */
+      if (s === host || host.contains(s) || s.hidden || s.hasAttribute("data-notoc") || s.id === "lbThumb" || s.closest("header, footer")) return;
+      var k = s.querySelector(".kicker"), h = s.querySelector("h2");
+      var label = ((k && k.textContent) || (h && h.textContent) || "").replace(/\s+/g, " ").trim();
+      if (label) items.push('<li><a href="#' + esc(s.id) + '">' + esc(label) + "</a></li>");
+    });
+    var nav = document.getElementById("pageToc");
+    var back = document.getElementById("pageTocBack");
+    if (items.length < 3) {
+      if (nav) nav.parentNode.removeChild(nav);
+      if (back) back.parentNode.removeChild(back);
+      return;
+    }
+    if (!nav) {
+      nav = document.createElement("nav");
+      nav.id = "pageToc";
+      nav.className = "pagetoc";
+      spot.appendChild(nav);
+    }
+    nav.setAttribute("aria-label", pick(TOC_WORDS));
+    nav.innerHTML = '<p class="pagetoc-t">' + esc(pick(TOC_WORDS)) + "</p><ol>" + items.join("") + "</ol>";
+    if (!back) {
+      back = document.createElement("a");
+      back.id = "pageTocBack";
+      back.className = "pagetoc-back";
+      back.href = "#pageToc";
+      document.body.appendChild(back);
+    }
+    back.textContent = "↑ " + pick(TOC_WORDS);
+    if (!tocWatch && "IntersectionObserver" in window) {
+      tocWatch = new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        // Shown only once the contents box has scrolled away above the viewport.
+        back.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0);
+      });
+      tocWatch.observe(nav);
+    }
   }
 
   function wire() {
@@ -667,11 +885,14 @@
     setPalette: function (next) { setPalette(next); },
     /** Send one named event to the audience measurement; false when it could not be sent. */
     track: function (name, data) { return track(name, data); },
+    /** The « Nouveau » / « Version » marks (see newsOf above): `of(file)` says what a page has
+        to tell today, `badge(file)` draws its label, empty when there is nothing to tell. */
+    news: { of: newsOf, badge: function (file) { return newsBadge(file, false); } },
     /** Register a renderer; it runs now and again on every language or theme change.
         The first run is the one that used to be the worst: it happens here, outside paint(),
         so a throw went back up into the page's own script and stopped whatever it had left
         to do after registering. Netted like the others. */
-    onChange: function (fn) { listeners.push(fn); render(fn); },
+    onChange: function (fn) { listeners.push(fn); render(fn); pageToc(); },
     /** Fill every [data-i] node from a page's own dictionary of [fr, en] pairs. */
     fill: function (dict, root) {
       var scope = root || document;
@@ -693,16 +914,48 @@
   };
   window.LB = LB;
 
+  /** Where a node is, in terms that survive a redraw: its id, or its data-* attributes and
+      those of its ancestors, up to the first ancestor that has an id. */
+  function addressOf(node) {
+    var parts = [];
+    for (var n = node; n && n.nodeType === 1 && n !== document.body; n = n.parentNode) {
+      if (n.id) { parts.unshift('[id="' + n.id.replace(/["\\]/g, "\\$&") + '"]'); break; }
+      var s = "";
+      for (var i = 0; i < n.attributes.length; i++) {
+        var a = n.attributes[i];
+        if (a.name.indexOf("data-") === 0) s += "[" + a.name + '="' + a.value.replace(/["\\]/g, "\\$&") + '"]';
+      }
+      if (s || n === node) parts.unshift(n.tagName.toLowerCase() + s);
+    }
+    return parts.join(" ");
+  }
+
+  /** For the redraws that cannot be avoided: draw, then put the focus back on the control that
+      took the place of the one it was on. */
+  function keepFocus(draw) {
+    var was = document.activeElement;
+    var address = was && was !== document.body ? addressOf(was) : "";
+    draw();
+    if (!address || document.contains(was)) return;
+    var now = document.querySelector(address);
+    if (now) now.focus({ preventScroll: true });
+  }
+  LB.keepFocus = keepFocus;
+
   /* WHAT VISITORS DO, NOT ONLY WHERE THEY LAND.
      Umami counts page views on its own; this adds the few clicks that say whether a
      tool was used: a script copied, a file exported, a mail started. One listener for
      the whole document, so buttons built later are covered and no page needs a tag.
      The payload is the page and the kind of action — never a value the visitor typed.
+     On a script page it also names the script (« Invoke-MecmHealthCheck.ps1 », read from the
+     page's own title, the same in both languages), so Umami can count one line per script.
+     The Anonymizer and the Intune GPP Editor measure nothing, on purpose (data-private).
      If Umami is blocked or has not loaded, `window.umami` is absent and this does
      nothing: the page behaves the same. */
   var TRACKED = {
     exportCsv: "export-csv", exportPdf: "export-pdf", exportTracker: "export-tracker",
-    exportConflicts: "export-conflicts", deckExportBtn: "export-pptx", copyAll: "script-copy-all"
+    exportConflicts: "export-conflicts", deckExportBtn: "export-pptx", copyAll: "script-copy-all", saveScript: "script-download",
+    saveScriptTop: "script-download" // the same file, offered under the page's title
   };
   /* Returns whether the event was actually handed to Umami. Nothing on this page depends on
      the answer, except the « utile / pas utile » thumb of a Knowledge article, which must not
@@ -718,15 +971,121 @@
     var el = event.target && event.target.closest ? event.target.closest("a,button") : null;
     if (!el) return;
     var page = location.pathname.replace(/^\/|\.html$/g, "") || "home";
-    if (el.id && TRACKED[el.id]) return track(TRACKED[el.id], { page: page });
-    if (el.hasAttribute("data-copy")) return track("script-copy-section", { page: page });
+    /* A page may carry two scripts (the MECM collections article does): the second panel's
+       buttons are `copyAll-2` / `saveScript-2`, and the name is read from the panel the click
+       came from, so each script keeps its own line in Umami. */
+    var panel = el.closest(".svpanel");
+    var named = (panel && panel.querySelector(".head h3")) || document.getElementById("scriptName");
+    var script = named ? named.textContent.trim() : "";
+    var key = el.id ? el.id.replace(/-\d+$/, "") : "";
+    if (key && TRACKED[key]) return track(TRACKED[key], script ? { page: page, script: script } : { page: page });
+    if (el.hasAttribute("data-copy")) return track("script-copy-section", script ? { page: page, script: script } : { page: page });
     var href = el.tagName === "A" ? el.getAttribute("href") || "" : "";
     if (/^mailto:/i.test(href)) return track("mailto", { page: page });
     if (/^tel:/i.test(href)) return track("tel", { page: page });
     if (/^https?:\/\//i.test(href) && el.hostname && el.hostname !== location.hostname) {
-      track("outbound", { page: page, host: el.hostname });
+      return track("outbound", { page: page, host: el.hostname });
+    }
+    if (el.tagName !== "A") return;
+    /* « Demander une démo » : a link that only scrolls to the form of its own page. `from` says
+       which one was clicked — the cover's, or one further down. */
+    if ((href === "#demo" || href === "#contact") && document.querySelector("[data-demo-form], [data-demo-band]")) {
+      return track("demo-cta", { page: page, from: el.closest('[data-deck-slide="cover"], .pagehero, header') ? "cover" : "page" });
+    }
+    /* The clickable mock-up of Entris, opened from the home page, the Entris page or the menu. */
+    if (el.hostname === location.hostname && el.pathname.replace(/\.html$/, "") === "/demo") {
+      track("mockup-open", { page: page });
     }
   });
+
+  /* WHAT THE PRODUCT PAGES ARE ACTUALLY READ FOR (22/12/2026).
+     Julien: « je ne sais pas si c'est vraiment pertinent », about the films. Nobody could tell:
+     the only thing counted on Entris, eXact and Meti was the request form once it was SENT. A page
+     of fifteen thousand pixels with thirteen films and one form at the very bottom was judged by
+     its last step alone. These events say what happens before it:
+
+       film-start       a film began to play (they start by themselves once on screen, muted)
+       film-complete    the same film reached its end, so it stayed on screen that long
+       film-pick        the reader chose a scenario in the player's list (film-player.js)
+       demo-cta         a « Demander une démo » link was clicked (above)
+       mockup-open      the clickable mock-up was opened (above)
+       scroll-depth     25, 50, 75, 100: how far down Entris, eXact, Meti or Contact is read —
+                        the pages that write their own form (data-demo-form), not the free
+                        tools, whose closing band (data-demo-band) only says seen and entered
+       demo-form-view   the form came on screen
+       demo-form-start  a field of the form was entered — never what was typed in it
+
+     Each is sent once per page view and per film or mark, and carries the page and that name or
+     number, nothing else. A film is named by its file, without language or shape. If Umami was
+     not there yet the event is not marked as sent, and the next tick tries again. */
+  function here() { return location.pathname.replace(/^\/|\.html$/g, "") || "home"; }
+  var sentOnce = {};
+  function once(key, name, data) {
+    if (sentOnce[key]) return;
+    if (track(name, data)) sentOnce[key] = 1;
+  }
+  function filmName(v) {
+    var f = v.getAttribute("data-file");
+    if (!f) {
+      var m = /([^\/?#]+?)(?:-(?:16x9|4x5))?(?:-(?:fr|en))?\.(?:mp4|webm)(?:[?#].*)?$/.exec(v.currentSrc || v.getAttribute("src") || "");
+      f = m ? m[1] : "";
+    }
+    return f.slice(0, 80);
+  }
+  function filmEvent(name, v) {
+    var f = filmName(v);
+    if (f) once(name + ":" + f, name, { page: here(), film: f });
+  }
+  /* Media events do not bubble: they are caught on the way down, for every film of every page,
+     whoever built the player. A film loops, so `ended` never fires for most of them: the end is
+     the last twentieth of its length, or its last second. */
+  document.addEventListener("playing", function (event) {
+    if (event.target && event.target.tagName === "VIDEO") filmEvent("film-start", event.target);
+  }, true);
+  document.addEventListener("timeupdate", function (event) {
+    var v = event.target;
+    if (!v || v.tagName !== "VIDEO") return;
+    filmEvent("film-start", v);
+    if (v.duration && isFinite(v.duration) && v.currentTime >= v.duration - Math.max(1, v.duration / 20)) filmEvent("film-complete", v);
+  }, true);
+  document.addEventListener("ended", function (event) {
+    if (event.target && event.target.tagName === "VIDEO") filmEvent("film-complete", event.target);
+  }, true);
+
+  function readingWatch() {
+    var hosts = document.querySelectorAll("[data-demo-form], [data-demo-band]");
+    if (!hosts.length) return;
+    var deep = !!document.querySelector("[data-demo-form]");
+    var queued = false;
+    function measure() {
+      queued = false;
+      var doc = document.documentElement;
+      var room = doc.scrollHeight - window.innerHeight;
+      if (room < window.innerHeight) return;   // a page of two screens has no depth to speak of
+      var at = (window.pageYOffset || doc.scrollTop || 0) / room * 100;
+      [25, 50, 75, 100].forEach(function (mark) {
+        if (at >= Math.min(mark, 98)) once("depth:" + mark, "scroll-depth", { page: here(), depth: mark });
+      });
+    }
+    if (deep) window.addEventListener("scroll", function () {
+      if (queued) return;
+      queued = true;
+      (window.requestAnimationFrame || window.setTimeout)(measure);
+    }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) once("form-view", "demo-form-view", { page: here() }); });
+      }, { threshold: 0.2 });
+      hosts.forEach(function (h) { seen.observe(h); });
+    }
+    document.addEventListener("focusin", function (event) {
+      var t = event.target;
+      if (!t || !t.closest || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      if (t.closest("[data-demo-form], [data-demo-band]")) once("form-start", "demo-form-start", { page: here() });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", readingWatch);
+  else readingWatch();
 
   // Loaded WITHOUT defer, so LB exists by the time a page's own inline script
   // runs — that script calls LB.onChange at parse time. The header itself does
